@@ -1,5 +1,5 @@
 ---
-/* "Tiempo y localización" (página con key 'today'), dos widgets:
+/* "Tiempo y ubicación" (página con key 'today'), dos widgets:
    - El pronóstico de esta noche y de las 6 siguientes en Congo Mirador. Lo pide el navegador a Open-Meteo al abrir la página
      y guarda el último en localStorage (ct.forecast): sin conexión se ve ese, con su fecha.
    - Un mapa (MapLibre GL, código abierto) con los lugares de la excursión y, si lo pides, tu posición precisa y la
@@ -32,6 +32,13 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
   { name: 'Puerto Concha', role: 'today.pier', lat: 9.0336, lon: -71.7502 },
   { name: 'Congo Mirador', role: 'today.stilts', ...CONGO_MIRADOR },
   { name: 'Ologá', role: 'today.stilts', lat: 9.4316, lon: -71.8350 },
+  { name: 'Santa Bárbara del Zulia', role: 'today.town', lat: 8.9995, lon: -71.9075 },
+  /* Punto aproximado: un tramo del caño La Maroma cerca de Concha (OSM no tiene el embarcadero). */
+  { name: 'Puerto La Maroma', role: 'today.pier', lat: 9.0615, lon: -71.7300 },
+  /* El río es largo: se marca su delta junto al lago ("Delta del Escalante" en OSM). */
+  { name: 'Río Escalante', role: 'today.delta', lat: 9.2173, lon: -71.7627 },
+  /* El pueblo de Encontrados, a orillas del Catatumbo (OSM no tiene el puerto aparte). */
+  { name: 'Puerto Encontrados', role: 'today.pier', lat: 9.0597, lon: -72.2351 },
 ];
 ---
 <section class="ct-section today" data-today data-lang={lang} data-t={JSON.stringify(text)}>
