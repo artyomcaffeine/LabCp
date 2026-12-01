@@ -39,6 +39,14 @@ L'escursione dura di solito due o tre giorni, con la strada fino all'imbarcadero
 Enti pubblici e aziende che lavorano per il turismo nel sud del lago:
 
 - **Turismo:** INATUR Zulia (Istituto nazionale del turismo) e la Corporación Zuliana de Turismo.
+- **Operatori turistici:** Hotel Bolívar e Fundación Grupo San Simón.
 - **Scienza e ambiente:** l'UNESUR (Universidad Nacional Experimental Sur del Lago), l'ICLAM (Istituto per la conservazione del lago di Maracaibo), il MINEC (Ministero dell'Ecosocialismo) e la [Fondazione Finnova](https://www.finnova.com/).
 - **Trasporto aereo:** l'INAC (Istituto nazionale dell'aviazione civile).
-- **Aziende:** YessTravels, Grupo San Simón, Junior Mall Hotel e Hotel Tibisay.
+- **Aziende:** YessTravels, Junior Mall Hotel e Hotel Tibisay.
+
+### Arrivare in aereo
+
+- **Aeroporto internazionale Juan Pablo Pérez Alfonzo**, a El Vigía (Mérida), a 52 km da Santa Bárbara del Zulia. Lo servono Laser, Estelar, Conviasa e Avior.
+- **Aeroporto Miguel Urdaneta Fernández**, a Santa Bárbara del Zulia (comune di Colón, Zulia). Lo serve Estelar.
+
+Rotte e orari cambiano spesso. Confermali con la compagnia aerea prima di partire.

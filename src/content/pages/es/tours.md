@@ -38,6 +38,14 @@ La excursión suele durar dos o tres días, con traslado por carretera hasta el 
 Organismos y empresas que trabajan por el turismo en el sur del lago:
 
 - **Turismo:** INATUR Zulia (Instituto Nacional de Turismo) y la Corporación Zuliana de Turismo.
+- **Operadores turísticos:** Hotel Bolívar y Fundación Grupo San Simón.
 - **Ciencia y ambiente:** la UNESUR (Universidad Nacional Experimental Sur del Lago), el ICLAM (Instituto para la Conservación del Lago de Maracaibo), el MINEC (Ministerio para el Ecosocialismo) y la [Fundación Finnova](https://www.finnova.com/).
 - **Transporte aéreo:** el INAC (Instituto Nacional de Aeronáutica Civil).
-- **Empresas:** YessTravels, Grupo San Simón, Junior Mall Hotel y Hotel Tibisay.
+- **Empresas:** YessTravels, Junior Mall Hotel y Hotel Tibisay.
+
+### Llegar en avión
+
+- **Aeropuerto Internacional Juan Pablo Pérez Alfonzo**, en El Vigía (Mérida), a 52 km de Santa Bárbara del Zulia. Vuelan Laser, Estelar, Conviasa y Avior.
+- **Aeropuerto Miguel Urdaneta Fernández**, en Santa Bárbara del Zulia (municipio Colón, Zulia). Vuela Estelar.
+
+Las rutas y horarios cambian a menudo. Confírmalos con la aerolínea antes de viajar.

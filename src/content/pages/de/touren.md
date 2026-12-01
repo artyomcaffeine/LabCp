@@ -39,6 +39,14 @@ Der Ausflug dauert meist zwei oder drei Tage, mit der Fahrt zur Anlegestelle, ei
 Behörden und Unternehmen, die sich für den Tourismus im Süden des Sees einsetzen:
 
 - **Tourismus:** INATUR Zulia (Nationales Tourismusinstitut) und die Corporación Zuliana de Turismo.
+- **Reiseveranstalter:** Hotel Bolívar und Fundación Grupo San Simón.
 - **Wissenschaft und Umwelt:** UNESUR (Universidad Nacional Experimental Sur del Lago), ICLAM (Institut zum Schutz des Maracaibo-Sees), MINEC (Ministerium für Ökosozialismus) und die [Stiftung Finnova](https://www.finnova.com/).
 - **Luftverkehr:** INAC (Nationales Institut für Zivilluftfahrt).
-- **Unternehmen:** YessTravels, Grupo San Simón, Junior Mall Hotel und Hotel Tibisay.
+- **Unternehmen:** YessTravels, Junior Mall Hotel und Hotel Tibisay.
+
+### Anreise mit dem Flugzeug
+
+- **Internationaler Flughafen Juan Pablo Pérez Alfonzo** in El Vigía (Mérida), 52 km von Santa Bárbara del Zulia. Hier fliegen Laser, Estelar, Conviasa und Avior.
+- **Flughafen Miguel Urdaneta Fernández** in Santa Bárbara del Zulia (Gemeinde Colón, Zulia). Hier fliegt Estelar.
+
+Strecken und Flugpläne ändern sich oft. Bestätige sie vor der Reise bei der Fluggesellschaft.

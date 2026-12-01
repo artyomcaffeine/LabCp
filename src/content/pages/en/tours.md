@@ -38,6 +38,14 @@ The trip usually takes two or three days, with a drive to the landing, a boat ri
 Public bodies and companies working for tourism south of the lake:
 
 - **Tourism:** INATUR Zulia (National Tourism Institute) and the Corporación Zuliana de Turismo.
+- **Tour operators:** Hotel Bolívar and Fundación Grupo San Simón.
 - **Science and environment:** UNESUR (Universidad Nacional Experimental Sur del Lago), ICLAM (Institute for the Conservation of Lake Maracaibo), MINEC (Ministry of Ecosocialism) and the [Finnova Foundation](https://www.finnova.com/).
 - **Air transport:** INAC (National Institute of Civil Aviation).
-- **Companies:** YessTravels, Grupo San Simón, Junior Mall Hotel and Hotel Tibisay.
+- **Companies:** YessTravels, Junior Mall Hotel and Hotel Tibisay.
+
+### Flying in
+
+- **Juan Pablo Pérez Alfonzo International Airport**, in El Vigía (Mérida), 52 km from Santa Bárbara del Zulia. Served by Laser, Estelar, Conviasa and Avior.
+- **Miguel Urdaneta Fernández Airport**, in Santa Bárbara del Zulia (Colón municipality, Zulia). Served by Estelar.
+
+Routes and schedules change often. Confirm them with the airline before you travel.
