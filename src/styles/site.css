@@ -51,25 +51,40 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 
 /* Título de la marca en Federo, letra art déco de carteles de viaje. El lema de debajo sigue en la mono.
    Solo en la barra superior: el pie usa .mono-brand para su propio logo.
-   Las tres medidas del bloque de texto viven aquí, para que la bandera mida lo mismo que título + lema:
-     ┌──────┐ CATATUMBO            ← --brand-title
-     │ flag │   (hueco)            ← --brand-gap
-     └──────┘ EL FARO DEL ZULIA    ← --brand-tagline */
-.ct-topbar .ct-brand { --brand-title: 15.6px; --brand-gap: 4px; --brand-tagline: 8px; }
+   Las medidas viven aquí, para que la bandera mida lo mismo que título + lema:
+     ┌──────┐ CATATUMBO          │                      ← --brand-title
+     │ flag │   (hueco)          │ ◈ CATATUMBO DIGITAL  ← --brand-gap; logo y nombre: --brand-credit
+     └──────┘ EL FARO DEL ZULIA  │                      ← --brand-tagline
+   Donde falta sitio (menú en línea estrecho, teléfonos), logo y nombre bajan bajo el lema. */
+.ct-topbar .ct-brand { --brand-title: 22px; --brand-gap: 4px; --brand-tagline: 9px; --brand-credit: 22px; }
+.ct-topbar .ct-brand-text { display: flex; align-items: center; gap: 14px; }
 .ct-topbar .ct-brand .mono-brand { font-family: var(--font-brand); font-size: var(--brand-title); font-weight: 400; letter-spacing: .06em; line-height: 1; }
 .ct-topbar .ct-brand .mono-brand small { font-family: var(--font-mono); font-weight: 400; font-size: var(--brand-tagline); margin-top: var(--brand-gap); }
 
-/* La bandera del Zulia, del alto del bloque de texto; el ancho sale de su proporción 3:2. */
+/* La bandera del Zulia, del alto de título + lema; el ancho sale de su proporción 3:2. */
 .ct-topbar .ct-brand .ct-flag { height: calc(var(--brand-title) + var(--brand-gap) + var(--brand-tagline)); width: auto; }
 
-/* El logo de "Catatumbo Digital", a la izquierda de la bandera y del mismo alto; el ancho sale de su proporción. */
-.ct-topbar .ct-brand .ct-logo { display: block; height: calc(var(--brand-title) + var(--brand-gap) + var(--brand-tagline)); width: auto; }
+/* El logo de "Catatumbo Digital" y su nombre, tras una raya fina. El ancho del logo sale de su proporción. */
+.ct-topbar .ct-brand-credit { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: var(--border-hairline) solid var(--rule); }
+.ct-topbar .ct-brand .ct-logo { display: block; height: var(--brand-credit); width: auto; }
+.ct-topbar .ct-brand-credit small { margin: 0; font-family: var(--font-mono); font-size: 9px; line-height: 1; }
 
-/* Entre 651 y 1040 px el menú en línea deja poco sitio: título y bandera ocupan lo mismo que antes
-   (título mono de ≈ 70 px y bandera de 30 × 20 px, casi el alto del texto a este tamaño). */
+/* Debajo del lema, sin raya: logo y nombre en una línea pequeña. */
+@media (max-width: 1040px) {
+  .ct-topbar .ct-brand { align-items: flex-start; }
+  .ct-topbar .ct-brand-text { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ct-topbar .ct-brand-credit { gap: 5px; padding-left: 0; border-left: 0; }
+  .ct-topbar .ct-brand-credit small { font-size: calc(var(--brand-credit) * .62); }
+}
+
+/* Entre 651 y 1040 px el menú en línea deja poco sitio: la marca encoge. En teléfonos la barra mide 60 px. */
 @media (min-width: 651px) and (max-width: 1040px) {
-  .ct-topbar .ct-brand { --brand-title: 10.2px; }
-  .ct-topbar .ct-brand .ct-flag, .ct-topbar .ct-brand .ct-logo { height: 20px; }
+  .ct-topbar .ct-brand { --brand-title: 13px; --brand-tagline: 7px; --brand-credit: 9px; }
+}
+
+@media (max-width: 650px) {
+  .ct-topbar .ct-brand { --brand-title: 19px; --brand-gap: 3px; --brand-tagline: 8px; --brand-credit: 10px; }
+  .ct-topbar .ct-brand-text { gap: 4px; }
 }
 
 .ct-menu-button .i-x { display: none; }
@@ -207,12 +222,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   .prose .photo-row > p { margin-top: 36px; }
 }
 
-/* Página de tours: la lista de operadores (TourList.astro). */
+/* Lista de hoteles (HotelList.astro). La clase .tours viene de la antigua lista de operadores. */
 .prose .tours { list-style: none; margin: 8px 0 28px; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
 .prose .tours li { margin: 0; padding: 20px 0; border-bottom: var(--border-hairline) solid var(--rule); }
 .prose .tours h3 { margin: 0 0 6px; }
-.prose .tours h3 a { color: var(--text); text-decoration: none; }
-.prose .tours h3 a:hover { color: var(--link); }
 .prose .tours p { margin: 0 0 6px; }
 .prose .tour-meta { font: 10px/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 
@@ -280,14 +293,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .to-top[data-hidden] { opacity: 0; transform: translateY(50px); visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .to-top[data-hidden] { transform: none; } }
 
-/* Los desplegables (menú en teléfonos e idioma) se despliegan hacia abajo desde la barra al abrirse y se recogen
-   hacia ella al cerrarse (is-closing, que pone y quita el script de Topbar). Se recorta en vez de moverse: así no
-   tapa la barra. Al abrir, sin relleno final, para no recortar la sombra del de idioma; al cerrar, se queda recogido
-   hasta que el script lo oculta. */
+/* Los desplegables (menú en teléfonos e idioma) se despliegan hacia abajo desde la barra al abrirse. Se recorta
+   en vez de moverse: así no tapa la barra. Sin relleno final, para no recortar la sombra del de idioma. */
 @keyframes menu-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes menu-rise { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
 .ct-nav.is-open, .lang-menu[open] ul { animation: menu-drop .25s ease-out; }
-.ct-nav.is-open.is-closing, .lang-menu[open] ul.is-closing { animation: menu-rise .15s ease-in forwards; }
 @media (prefers-reduced-motion: reduce) { .ct-nav.is-open, .lang-menu[open] ul { animation: none; } }
 
 @media (max-width: 850px) {

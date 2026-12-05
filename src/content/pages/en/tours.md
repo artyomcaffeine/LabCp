@@ -49,3 +49,5 @@ Public bodies and companies working for tourism south of the lake:
 - **Miguel Urdaneta Fernández Airport**, in Santa Bárbara del Zulia (Colón municipality, Zulia). Served by Estelar.
 
 Routes and schedules change often. Confirm them with the airline before you travel.
+
+> This list is for guidance only. We do not endorse any operator. Prices, schedules and conditions change, so confirm them directly with the operator before you travel.

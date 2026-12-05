@@ -34,24 +34,6 @@ const pages = defineCollection({
   }).refine((d) => !d.menu || d.group, { message: 'Las páginas del menú necesitan `group`.', path: ['group'] }),
 });
 
-/* Operadores de tours de la zona: una lista para los 5 idiomas, en src/content/tours.yaml.
-   Se muestra al final de la página con key 'tours' (components/TourList.astro). */
-const tours = defineCollection({
-  loader: file('./src/content/tours.yaml'),
-  schema: z.object({
-    name: z.string(),
-    url: z.url(),
-    /* Ciudad o pueblo desde donde sale la excursión. */
-    base: z.string(),
-    /* Idiomas del guía, como códigos ISO: [es, en]. */
-    langs: z.array(z.string()),
-    /* Última vez que alguien comprobó el enlace y los datos. */
-    reviewed: z.coerce.date(),
-    /* Nota corta opcional por idioma; si falta en un idioma, no se muestra. */
-    note: z.object({ es: z.string(), en: z.string(), de: z.string(), fr: z.string(), it: z.string() }).partial().optional(),
-  }),
-});
-
 /* Hoteles y posadas cerca del embarcadero: una lista para los 5 idiomas, en src/content/hotels.yaml.
    Se muestra al final de la página con key 'lodging' (components/HotelList.astro). */
 const hotels = defineCollection({
@@ -70,4 +52,4 @@ const hotels = defineCollection({
   }),
 });
 
-export const collections = { pages, tours, hotels };
+export const collections = { pages, hotels };

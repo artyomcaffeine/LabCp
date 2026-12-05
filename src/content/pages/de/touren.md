@@ -50,3 +50,5 @@ Behörden und Unternehmen, die sich für den Tourismus im Süden des Sees einset
 - **Flughafen Miguel Urdaneta Fernández** in Santa Bárbara del Zulia (Gemeinde Colón, Zulia). Hier fliegt Estelar.
 
 Strecken und Flugpläne ändern sich oft. Bestätige sie vor der Reise bei der Fluggesellschaft.
+
+> Diese Liste dient nur zur Orientierung. Wir empfehlen keinen Anbieter ausdrücklich. Preise, Zeiten und Bedingungen ändern sich; bestätige sie vor der Reise direkt beim Anbieter.
