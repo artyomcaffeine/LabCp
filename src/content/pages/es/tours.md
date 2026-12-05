@@ -49,3 +49,5 @@ Organismos y empresas que trabajan por el turismo en el sur del lago:
 - **Aeropuerto Miguel Urdaneta Fernández**, en Santa Bárbara del Zulia (municipio Colón, Zulia). Vuela Estelar.
 
 Las rutas y horarios cambian a menudo. Confírmalos con la aerolínea antes de viajar.
+
+> Esta lista es orientativa. No avalamos a ningún operador. Precios, horarios y condiciones cambian; confírmalos directamente con el operador antes de viajar.

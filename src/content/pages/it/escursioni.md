@@ -50,3 +50,5 @@ Enti pubblici e aziende che lavorano per il turismo nel sud del lago:
 - **Aeroporto Miguel Urdaneta Fernández**, a Santa Bárbara del Zulia (comune di Colón, Zulia). Lo serve Estelar.
 
 Rotte e orari cambiano spesso. Confermali con la compagnia aerea prima di partire.
+
+> Questo elenco è solo indicativo. Non raccomandiamo nessun operatore in particolare. Prezzi, orari e condizioni cambiano; confermali direttamente con l'operatore prima di partire.
