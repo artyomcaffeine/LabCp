@@ -14,6 +14,7 @@ npm run dev       # Servidor de desarrollo en http://localhost:4321
 npm run build     # Construye la web terminada en dist/
 npm run preview   # Crea `dist/` para verla tal como quedará una vez publicada
 npm run check     # Busca errores de tipos
+npm test          # Pruebas de src/lib (tests/)
 ```
 
 ## Editar el contenido
