@@ -6,7 +6,7 @@ order: 99
 menu: false
 ---
 
-*Última actualización: 27 de octubre de 2026.*
+*Última actualización: 6 de diciembre de 2026.*
 
 ## No recogemos datos personales
 
@@ -14,12 +14,12 @@ Esta guía, en la web y en la app para Android e iOS, no pide cuentas ni registr
 
 ### Qué se guarda en tu dispositivo
 
-Solo **el idioma que eliges**, para abrir la guía en ese idioma la próxima vez, y **el último pronóstico del tiempo** que descargó la página "Tiempo y ubicación", para verlo sin conexión. Se guardan en tu teléfono o en tu navegador (almacenamiento local) y nunca salen de ahí. Se borran al borrar los datos de la app o los datos de este sitio en tu navegador.
+Solo **el idioma que eliges**, para abrir la guía en ese idioma la próxima vez; **el último pronóstico del tiempo** que descargó la página "Tiempo y ubicación", para verlo sin conexión, y **la última temperatura** que se ve bajo la barra superior, para no pedirla otra vez en cada página. Se guardan en tu teléfono o en tu navegador (almacenamiento local) y nunca salen de ahí. Se borran al borrar los datos de la app o los datos de este sitio en tu navegador.
 
 ### La app
 
 - Todos los textos, fotos y fuentes van dentro de la app. Funciona sin conexión y no se conecta a ningún servidor nuestro.
-- Solo la página "Tiempo y ubicación" usa internet (ver más abajo).
+- Solo usan internet el tiempo de ahora, bajo la barra superior, y la página "Tiempo y ubicación" (ver más abajo).
 - No pide acceso a la cámara, el micrófono, los contactos ni las fotos. Pide la ubicación solo si la usas (ver más abajo).
 - Google Play y la App Store tratan sus propios datos (descargas, pagos, informes de errores) según sus políticas de privacidad.
 
@@ -27,9 +27,9 @@ Solo **el idioma que eliges**, para abrir la guía en ese idioma la próxima vez
 
 El sitio web se aloja en GitHub Pages. GitHub puede registrar datos técnicos de cada visita, como la dirección IP, por motivos de seguridad. Lo explica la [declaración de privacidad de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
 
-### El pronóstico del tiempo
+### El tiempo
 
-Al abrir "Tiempo y ubicación", tu dispositivo pide el pronóstico a [Open-Meteo](https://open-meteo.com/en/terms) para un punto fijo del lago, no para tu ubicación. Open-Meteo recibe la dirección IP de tu conexión, como cualquier sitio web al que te conectas. No le enviamos ningún otro dato.
+Tu dispositivo pide el tiempo a [Open-Meteo](https://open-meteo.com/en/terms) para un punto fijo del lago, no para tu ubicación: la temperatura de ahora, que se ve bajo la barra superior de todas las páginas, y el pronóstico, al abrir "Tiempo y ubicación". Open-Meteo recibe la dirección IP de tu conexión, como cualquier sitio web al que te conectas. No le enviamos ningún otro dato.
 
 ### Tu ubicación
 
