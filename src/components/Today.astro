@@ -88,7 +88,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
      (capacitor://) MapLibre no sabría dónde buscarlo. */
   import workerUrl from '../lib/map-worker.ts?worker&url';
   import { Basemap, loadBasemap } from '../lib/basemap';
-  import { Storm, fetchOutlook, isToday, savedOutlook, type Outlook } from '../lib/forecast';
+  import { Storm, fetchOutlook, isTonight, savedOutlook, type Outlook } from '../lib/forecast';
   import { circle, distanceKm, heading, type Point } from '../lib/geo';
   import { CONGO_MIRADOR } from '../lib/lake';
   import { LocateError, watchFix, type Fix } from '../lib/location';
@@ -173,7 +173,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
         return;
       }
 
-      title.textContent = isToday(first.date) ? t['today.tonight'] : dayOf(first.date);
+      title.textContent = isTonight(first.date) ? t['today.tonight'] : dayOf(first.date);
 
       tonight.innerHTML = `
         ${notice === Notice.Offline ? `<p class="ct-note ct-note-warning today-offline">${t['today.offline']}</p>` : ''}

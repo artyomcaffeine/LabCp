@@ -11,14 +11,16 @@ import { isStorm } from './wmo';
 const DAYS = 8;
 const API = `https://api.open-meteo.com/v1/forecast?latitude=${CONGO_MIRADOR.lat}&longitude=${CONGO_MIRADOR.lon}`
   + `&hourly=weather_code,cape,precipitation_probability,wind_speed_10m&daily=sunset`
-  + `&timezone=${encodeURIComponent(ZONE)}&forecast_days=${DAYS}`;
+  + `&timezone=${encodeURIComponent(ZONE)}&past_days=1&forecast_days=${DAYS}`;
 
 const STORE = 'ct.forecast';
 const TIMEOUT_MS = 15000;
 
-/* Una noche va de las 18:00 a las 05:59 del día siguiente, en hora del lago (la de la respuesta). */
+/* Una noche va de las 18:00 a las 05:59 del día siguiente, en hora del lago (la de la respuesta).
+   past_days=1 trae la de ayer: entre las 00:00 y las 05:59 sigue en curso. */
 const NIGHT_START = '18:00';
 const NIGHT_HOURS = 12;
+const NIGHT_END_MS = 6 * 60 * 60 * 1000;
 const NIGHTS = 7;
 
 /* Tormenta: es una estimación, no un pronóstico de rayos.
@@ -37,7 +39,7 @@ export type Storm = (typeof Storm)[keyof typeof Storm];
 /* Una noche: fecha (2026-11-09), tormenta, lluvia (%) y viento (km/h) máximos, y la puesta de sol (18:21). */
 export interface Night { date: string; storm: Storm; rain: number; wind: number; sunset: string }
 
-/* Las noches de hoy en adelante y cuándo se descargó el pronóstico (ms). */
+/* Las noches desde esta noche y cuándo se descargó el pronóstico (ms). */
 export interface Outlook { at: number; nights: Night[] }
 
 type Forecast = {
@@ -46,13 +48,15 @@ type Forecast = {
 };
 interface Saved { at: number; data: Forecast }
 
-/* La fecha de hoy en el lago, en el formato de la respuesta: 2026-11-09. */
-function today(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date());
+/* La fecha de la noche de esta noche en el lago, en el formato de la respuesta: 2026-11-09.
+   Es la de hace 6 horas: hasta las 05:59 sigue siendo la noche de ayer.
+     10-nov 02:30 → 2026-11-09     10-nov 15:00 → 2026-11-10 */
+function tonight(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date(Date.now() - NIGHT_END_MS));
 }
 
-export function isToday(date: string) {
-  return date === today();
+export function isTonight(date: string) {
+  return date === tonight();
 }
 
 function stormOf(cape: number, rain: number): Storm {
@@ -67,10 +71,10 @@ function stormOf(cape: number, rain: number): Storm {
   return Storm.Low;
 }
 
-/* Las noches del pronóstico, desde hoy. Se salta las que ya pasaron o no tienen sus 12 horas completas. */
+/* Las noches del pronóstico, desde esta noche. Se salta las que ya pasaron o no tienen sus 12 horas completas. */
 function nights(f: Forecast): Night[] {
   const h = f.hourly;
-  const from = today();
+  const from = tonight();
   const out: Night[] = [];
 
   for (const [d, date] of f.daily.time.entries()) {
