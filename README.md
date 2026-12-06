@@ -33,4 +33,4 @@ La vista previa está marcada como `noindex`, así que los buscadores no la inde
 
 ## Créditos
 
-Fotografías: Fernando Flores, Yinette Bracho Padilla, Yoser Linares y Juan Pablo Bottaro, en Wikimedia Commons (CC BY 3.0, CC BY-SA 2.0 y CC BY-SA 4.0); retratos y bandera de dominio público. Cada foto lleva su crédito. Iconos: Lucide (ISC). Tipografías: Fraunces, DM Sans, DM Mono (SIL OFL).
+Fotografías: Fernando Flores, Yinette Bracho Padilla, Yoser Linares y Juan Pablo Bottaro, en Wikimedia Commons (CC BY 3.0, CC BY-SA 2.0 y CC BY-SA 4.0); retratos y bandera de dominio público. Cada foto lleva su crédito. Faltan los de `capybara-egret.jpg` y `lightning-stilt-house-pink.jpg`, de fuente desconocida (ver `tests/credits.test.ts`). Iconos: Lucide (ISC). Tipografías: Fraunces, DM Sans, DM Mono (SIL OFL).

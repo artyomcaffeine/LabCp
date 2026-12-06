@@ -342,3 +342,9 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 
 /* Aviso de traducción en borrador (DraftNotice.astro), bajo el resumen del banner o de la portada. */
 .draft-notice { margin-top: 18px; background: none; }
+
+/* Crédito de la foto de bienvenida, sobre la foto, como en .ct-photo (bundle.css). */
+.welcome-photo { position: relative; }
+.welcome-photo figcaption { position: absolute; bottom: 12px; right: 14px; left: 14px; text-align: right; color: var(--on-photo); }
+.welcome-photo figcaption a { color: var(--on-photo-link); }
+.credit-part { white-space: nowrap; }

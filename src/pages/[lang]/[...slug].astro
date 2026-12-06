@@ -22,7 +22,7 @@ const { Content } = await render(page);
 ---
 <Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key} translation={translation}>
   <PageHeader lang={lang} title={title} description={description} group={group} translation={translation} />
-  {photo && (
+  {photo && photoCredit && (
     <figure class="ct-photo">
       <Image src={photo} alt={photoAlt ?? ''} widths={[640, 1024, 1440, 1920]} sizes="100vw" format="webp" />
       <figcaption class="mono-credit"><PhotoCredit credit={photoCredit} /></figcaption>

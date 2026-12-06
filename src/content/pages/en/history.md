@@ -6,6 +6,9 @@ group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
 photoAlt: Lightning above a tree line on the shore
+photoCredit:
+  text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
+  url: https://commons.wikimedia.org/wiki/User:Fernando_Flores
 ---
 
 ## Timeline
