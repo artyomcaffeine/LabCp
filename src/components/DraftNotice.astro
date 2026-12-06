@@ -1,0 +1,10 @@
+---
+/* Aviso de traducción en borrador, bajo el resumen de la página o de la portada. En la franja nocturna
+   (data-theme="night"), para que se lea sobre el banner oscuro y sobre la foto de la portada. */
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<p class="ct-note ct-note-warning draft-notice copy-small" data-theme="night" data-draft-notice>{t('draft.notice')}</p>

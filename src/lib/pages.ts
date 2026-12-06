@@ -2,11 +2,25 @@
    (getRelativeLocaleUrl añade la ruta base y el prefijo del idioma), así que nunca escribas '/es/…' a mano. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { LANGS, type Lang } from '../i18n/ui';
+import { DRAFT_LANGS, LANGS, type Lang } from '../i18n/ui';
 import { GROUPS, type Group } from './groups';
 
 export type Page = CollectionEntry<'pages'>;
 export type PageKey = Page['data']['key'];
+
+/* Si un texto lo revisó un hablante nativo. */
+export const Translation = { Reviewed: 'reviewed', Draft: 'draft' } as const;
+export type Translation = (typeof Translation)[keyof typeof Translation];
+
+/* Una página es borrador si lo es su Markdown (`draft_translation`) o los textos de su idioma (DRAFT_LANGS).
+   Ej.: translationOf('de') → Draft; translationOf('en', Translation.Draft) → Draft; translationOf('en') → Reviewed. */
+export function translationOf(lang: Lang, text: Translation = Translation.Reviewed): Translation {
+  if (DRAFT_LANGS.includes(lang)) {
+    return Translation.Draft;
+  }
+
+  return text;
+}
 
 /* El id de una entrada es '<lang>/<slug>', según su ruta dentro de src/content/pages. */
 export const langOf = (page: Page) => page.id.split('/')[0] as Lang;

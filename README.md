@@ -2,7 +2,7 @@
 
 Sitio web estático. Hecho con [Astro](https://astro.build).
 
-> Los textos en alemán, francés e italiano son borradores. Antes de publicarlos, un hablante nativo debe revisarlos. Están marcados con `draft_translation: true`.
+> Los textos en alemán, francés e italiano son borradores. Antes de publicarlos, un hablante nativo debe revisarlos. Están marcados con `draft_translation: true`; los textos de la interfaz de esos idiomas, con `DRAFT_LANGS` en `src/i18n/ui.ts`. Hasta entonces sus páginas llevan un aviso y `noindex`.
 
 ## Despliegue y previsualización
 

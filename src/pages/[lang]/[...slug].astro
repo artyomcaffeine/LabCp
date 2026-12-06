@@ -7,7 +7,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import HotelList from '../../components/HotelList.astro';
 import Today from '../../components/Today.astro';
-import { langOf, slugOf, type Page } from '../../lib/pages';
+import { Translation, langOf, slugOf, type Page } from '../../lib/pages';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -16,11 +16,12 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props as { page: Page };
 const lang = langOf(page);
-const { title, description, key, group, photo, photoAlt, photoCredit } = page.data;
+const { title, description, key, group, photo, photoAlt, photoCredit, draft_translation } = page.data;
+const translation = draft_translation ? Translation.Draft : Translation.Reviewed;
 const { Content } = await render(page);
 ---
-<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key}>
-  <PageHeader lang={lang} title={title} description={description} group={group} />
+<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key} translation={translation}>
+  <PageHeader lang={lang} title={title} description={description} group={group} translation={translation} />
   {photo && (
     <figure class="ct-photo">
       <Image src={photo} alt={photoAlt ?? ''} widths={[640, 1024, 1440, 1920]} sizes="100vw" format="webp" />

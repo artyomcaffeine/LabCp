@@ -339,3 +339,6 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   .prose td:first-child { font-size: 20px; white-space: normal; }
   .to-top { right: calc(5px + env(safe-area-inset-right, 0px)); width: 60px; height: 60px; }
 }
+
+/* Aviso de traducción en borrador (DraftNotice.astro), bajo el resumen del banner o de la portada. */
+.draft-notice { margin-top: 18px; background: none; }

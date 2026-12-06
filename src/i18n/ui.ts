@@ -7,6 +7,9 @@ export const LANGS = ['es', 'en', 'de', 'fr', 'it'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';
 
+/* Idiomas cuyos textos de aquí son borradores: sus páginas llevan un aviso y no se indexan (lib/pages.ts). */
+export const DRAFT_LANGS: readonly Lang[] = ['de', 'fr', 'it'];
+
 /* Cada idioma se nombra a sí mismo, para que cada visitante reconozca el suyo. */
 export const LANG_NAMES: Record<Lang, string> = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano' };
 
@@ -100,6 +103,7 @@ const es = {
   'footer.logoTagline': 'Ecosistema tecnológico del relámpago',
   'top.label': 'Arriba',
   'picker.title': 'Elige tu idioma',
+  'draft.notice': 'Esta traducción es un borrador y puede contener errores.',
 };
 
 type UI = Record<keyof typeof es, string>;
@@ -194,6 +198,7 @@ const en: UI = {
   'footer.logoTagline': 'Technology ecosystem of the lightning',
   'top.label': 'Top',
   'picker.title': 'Choose your language',
+  'draft.notice': 'This translation is a draft and may contain errors.',
 };
 
 const de: UI = {
@@ -286,6 +291,7 @@ const de: UI = {
   'footer.logoTagline': 'Technologie-Ökosystem des Blitzes',
   'top.label': 'Oben',
   'picker.title': 'Sprache wählen',
+  'draft.notice': 'Diese Übersetzung ist ein Entwurf und kann Fehler enthalten.',
 };
 
 const fr: UI = {
@@ -378,6 +384,7 @@ const fr: UI = {
   'footer.logoTagline': 'Écosystème technologique de la foudre',
   'top.label': 'Haut',
   'picker.title': 'Choisissez votre langue',
+  'draft.notice': 'Cette traduction est un brouillon et peut contenir des erreurs.',
 };
 
 const it: UI = {
@@ -470,6 +477,7 @@ const it: UI = {
   'footer.logoTagline': 'Ecosistema tecnologico del fulmine',
   'top.label': 'Su',
   'picker.title': 'Scegli la tua lingua',
+  'draft.notice': 'Questa traduzione è una bozza e può contenere errori.',
 };
 
 const UI_TEXT: Record<Lang, UI> = { es, en, de, fr, it };

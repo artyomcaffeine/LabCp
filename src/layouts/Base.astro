@@ -10,14 +10,16 @@ import Footer from '../components/Footer.astro';
 import NowWidget from '../components/NowWidget.astro';
 import ToTop from '../components/ToTop.astro';
 import type { Lang } from '../i18n/ui';
-import { alternates as findAlternates, asset, type PageKey } from '../lib/pages';
+import { Translation, alternates as findAlternates, asset, translationOf, type PageKey } from '../lib/pages';
 
-interface Props { lang: Lang; title: string; description: string; page?: PageKey }
-const { lang, title, description, page } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; page?: PageKey; translation?: Translation }
+const { lang, title, description, page, translation } = Astro.props;
 const alternates = await findAlternates(page);
 const site = Astro.site;
 /* El build de GitHub Pages es una vista previa para el cliente: que no aparezca en los buscadores. */
 const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
+/* Una traducción sin revisar tampoco: puede tener errores. */
+const draft = translationOf(lang, translation) === Translation.Draft;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -26,7 +28,7 @@ const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-{preview && <meta name="robots" content="noindex">}
+{(preview || draft) && <meta name="robots" content="noindex">}
 <meta name="theme-color" content="#142d31">
 <link rel="icon" href={asset('icons/catatumbo.svg')} type="image/svg+xml">
 <link rel="apple-touch-icon" href={asset('icons/catatumbo-192.png')}>
