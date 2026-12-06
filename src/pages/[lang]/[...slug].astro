@@ -7,10 +7,12 @@ import PageHeader from '../../components/PageHeader.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import HotelList from '../../components/HotelList.astro';
 import Today from '../../components/Today.astro';
-import { Translation, langOf, slugOf, type Page } from '../../lib/pages';
+import { Translation, assertTranslated, langOf, slugOf, type Page } from '../../lib/pages';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
+  assertTranslated(pages);
+
   return pages.map((page) => ({ params: { lang: langOf(page), slug: slugOf(page) }, props: { page } }));
 }
 

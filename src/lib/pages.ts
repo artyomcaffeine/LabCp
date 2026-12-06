@@ -34,6 +34,34 @@ const toFile = (url: string) => (app ? url.replace(/\/?$/, '/index.html') : url)
 export const homeUrl = (lang: Lang) => toFile(getRelativeLocaleUrl(lang));
 export const pageUrl = (page: Page) => toFile(getRelativeLocaleUrl(langOf(page), slugOf(page)));
 
+/* Lo que falta para que cada página exista una vez en cada idioma. Sin esto, urlOf() mandaría al inicio
+   sin avisar (p. ej. desde el selector de idioma). Cuenta toda key que esté en algún idioma.
+     ['de: falta "privacy"', 'en: "tours" está en en/tours, en/tours-2'] */
+export function translationGaps(pages: Page[]): string[] {
+  const keys = [...new Set(pages.map((p) => p.data.key))];
+
+  return LANGS.flatMap((lang) => keys.flatMap((key) => {
+    const ids = pages.filter((p) => langOf(p) === lang && p.data.key === key).map((p) => p.id);
+    if (ids.length === 0) {
+      return [`${lang}: falta "${key}"`];
+    }
+
+    if (ids.length > 1) {
+      return [`${lang}: "${key}" está en ${ids.join(', ')}`];
+    }
+
+    return [];
+  }));
+}
+
+/* Para el build si a algún idioma le falta una página o la tiene dos veces. */
+export function assertTranslated(pages: Page[]) {
+  const gaps = translationGaps(pages);
+  if (gaps.length > 0) {
+    throw new Error(`Traducciones incompletas:\n${gaps.join('\n')}`);
+  }
+}
+
 /* Las páginas del menú de un idioma, en orden. Las que tienen `menu: false` no salen. */
 export async function pagesIn(lang: Lang) {
   const all = await getCollection('pages', (p) => langOf(p) === lang && p.data.menu);
