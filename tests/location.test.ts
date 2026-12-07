@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { LocateError, watchFix } from '../src/lib/location';
+import { Geolocation } from '@capacitor/geolocation';
+import { LocateError, followFix, watchFix } from '../src/lib/location';
 
 /* The plugin, replaced by a fake whose watch callback each test drives by hand. */
 type Callback = (position: unknown, err?: unknown) => void;
@@ -23,7 +24,16 @@ const TIMEOUT = { code: 3 };
 beforeEach(() => {
   plugin.callback = null;
   plugin.clearWatch.mockClear();
+  vi.mocked(Geolocation.watchPosition).mockClear();
 });
+
+/* pageshow as the browser fires it: persisted when the page comes back from the back/forward cache. */
+function pageshow(persisted: boolean) {
+  const event = new Event('pageshow');
+  Object.defineProperty(event, 'persisted', { value: persisted });
+
+  return event;
+}
 
 describe('watchFix', () => {
   test('reports each fix', async () => {
@@ -80,5 +90,51 @@ describe('watchFix', () => {
     stop();
 
     expect(plugin.clearWatch).toHaveBeenCalledWith({ id: 'watch-1' });
+  });
+});
+
+describe('followFix', () => {
+  test('stops when the page is hidden', async () => {
+    const page = new EventTarget();
+    await followFix(vi.fn(), vi.fn(), page);
+
+    page.dispatchEvent(new Event('pagehide'));
+
+    expect(plugin.clearWatch).toHaveBeenCalledWith({ id: 'watch-1' });
+  });
+
+  test('follows again when the page comes back from the back/forward cache', async () => {
+    const page = new EventTarget();
+    const onFix = vi.fn();
+    await followFix(onFix, vi.fn(), page);
+
+    page.dispatchEvent(new Event('pagehide'));
+    page.dispatchEvent(pageshow(true));
+    await vi.waitFor(() => expect(Geolocation.watchPosition).toHaveBeenCalledTimes(2));
+    plugin.callback!(POSITION);
+
+    expect(onFix).toHaveBeenCalledWith({ lon: -71.8, lat: 9.38, accuracy: 12 });
+  });
+
+  test('does not start twice on a normal page load', async () => {
+    const page = new EventTarget();
+    await followFix(vi.fn(), vi.fn(), page);
+
+    page.dispatchEvent(pageshow(false));
+
+    expect(Geolocation.watchPosition).toHaveBeenCalledTimes(1);
+  });
+
+  test('does not come back after a failure', async () => {
+    const page = new EventTarget();
+    const onFail = vi.fn();
+    await followFix(vi.fn(), onFail, page);
+
+    plugin.callback!(null, BROWSER_DENIED);
+    page.dispatchEvent(new Event('pagehide'));
+    page.dispatchEvent(pageshow(true));
+
+    expect(onFail).toHaveBeenCalledWith(LocateError.Denied);
+    expect(Geolocation.watchPosition).toHaveBeenCalledTimes(1);
   });
 });

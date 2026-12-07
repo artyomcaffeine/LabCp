@@ -68,3 +68,25 @@ export async function watchFix(onFix: (fix: Fix) => void, onFail: (error: Locate
 
   return stop;
 }
+
+/* Como watchFix, pero solo mientras la página está a la vista. Al salir (pagehide) deja de seguirla; si se vuelve
+   con Atrás o Adelante y el navegador la saca de su caché (pageshow con persisted), la sigue otra vez: si no,
+   el punto y las distancias se quedarían congelados. Tras un fallo ya no vuelve. */
+export async function followFix(onFix: (fix: Fix) => void, onFail: (error: LocateError) => void, page: EventTarget = window) {
+  const listeners = new AbortController();
+  const fail = (error: LocateError) => {
+    listeners.abort();
+    onFail(error);
+  };
+
+  let stop = await watchFix(onFix, fail);
+
+  page.addEventListener('pagehide', () => stop(), { signal: listeners.signal });
+  page.addEventListener('pageshow', async (event) => {
+    if (!(event as PageTransitionEvent).persisted) {
+      return;
+    }
+
+    stop = await watchFix(onFix, fail);
+  }, { signal: listeners.signal });
+}

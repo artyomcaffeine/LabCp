@@ -63,7 +63,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
   import { Basemap } from '../lib/basemap';
   import { distanceKm, heading, type Point } from '../lib/geo';
   import { CONGO_MIRADOR } from '../lib/lake';
-  import { LocateError, watchFix, type Fix } from '../lib/location';
+  import { LocateError, followFix, type Fix } from '../lib/location';
   import { createMap, type MapPlace, type TourMap } from '../lib/map';
 
   type Text = Record<string, string>;
@@ -144,7 +144,6 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
     /* Tu posición: se pide al pulsar el botón y se sigue mientras la página está abierta. */
     function bindLocate(map: TourMap) {
       let here: Point | null = null;
-      let stop: (() => void) | null = null;
 
       /* La primera vez: si estás lejos del lago, el mapa va a ti; si no, te encuadra con los lugares. */
       function frame(point: Point) {
@@ -190,13 +189,11 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
 
         button.disabled = true;
         say(t['today.locating']);
-        stop = await watchFix((fix) => {
+        await followFix((fix) => {
           button.disabled = false;
           update(fix);
         }, fail);
       });
-
-      addEventListener('pagehide', () => stop?.());
     }
 
     async function start() {
