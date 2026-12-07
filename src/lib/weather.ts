@@ -44,6 +44,14 @@ function skyOf(code: number, isDay: number): Sky {
 /* Petición en curso: si se pide otra vez antes de que responda, se reutiliza en vez de repetirla. */
 let pending: Promise<Now | null> | null = null;
 
+/* Tras un fallo no se vuelve a pedir hasta pasados 5 minutos: el widget pregunta cada minuto, y sin conexión
+   cada intento podría esperar hasta 15 s. */
+const RETRY_MS = 5 * 60 * 1000;
+let retryAt = 0;
+
+/* El navegador sabe que no hay red (modo avión, sin wifi). Si no lo sabe, se intenta. */
+const offline = () => globalThis.navigator?.onLine === false;
+
 /* La temperatura y el cielo de ahora. null si no hay conexión ni lectura reciente. */
 export async function fetchNow(): Promise<Now | null> {
   const hit = cached();
@@ -51,7 +59,17 @@ export async function fetchNow(): Promise<Now | null> {
     return hit;
   }
 
-  pending ??= download().finally(() => { pending = null; });
+  if (offline() || Date.now() < retryAt) {
+    return null;
+  }
+
+  pending ??= download()
+    .then((now) => {
+      retryAt = now ? 0 : Date.now() + RETRY_MS;
+      return now;
+    })
+    .finally(() => { pending = null; });
+
   return pending;
 }
 
