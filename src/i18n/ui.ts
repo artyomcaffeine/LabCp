@@ -104,6 +104,7 @@ const es = {
   'top.label': 'Arriba',
   'picker.title': 'Elige tu idioma',
   'draft.notice': 'Esta traducción es un borrador y puede contener errores.',
+  'notFound.title': 'Página no encontrada',
 };
 
 type UI = Record<keyof typeof es, string>;
@@ -199,6 +200,7 @@ const en: UI = {
   'top.label': 'Top',
   'picker.title': 'Choose your language',
   'draft.notice': 'This translation is a draft and may contain errors.',
+  'notFound.title': 'Page not found',
 };
 
 const de: UI = {
@@ -292,6 +294,7 @@ const de: UI = {
   'top.label': 'Oben',
   'picker.title': 'Sprache wählen',
   'draft.notice': 'Diese Übersetzung ist ein Entwurf und kann Fehler enthalten.',
+  'notFound.title': 'Seite nicht gefunden',
 };
 
 const fr: UI = {
@@ -385,6 +388,7 @@ const fr: UI = {
   'top.label': 'Haut',
   'picker.title': 'Choisissez votre langue',
   'draft.notice': 'Cette traduction est un brouillon et peut contenir des erreurs.',
+  'notFound.title': 'Page introuvable',
 };
 
 const it: UI = {
@@ -478,6 +482,7 @@ const it: UI = {
   'top.label': 'Su',
   'picker.title': 'Scegli la tua lingua',
   'draft.notice': 'Questa traduzione è una bozza e può contenere errori.',
+  'notFound.title': 'Pagina non trovata',
 };
 
 const UI_TEXT: Record<Lang, UI> = { es, en, de, fr, it };

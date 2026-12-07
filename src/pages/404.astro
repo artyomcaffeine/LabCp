@@ -1,0 +1,32 @@
+---
+/* Página no encontrada. El hosting la sirve para cualquier ruta que no existe, sin saber el idioma del visitante:
+   como la raíz del sitio (pages/index.astro), lo dice en los cinco y enlaza el inicio de cada uno. */
+import '../styles/tokens.css';
+import '../styles/bundle.css';
+import '../styles/site.css';
+import { LANGS, LANG_NAMES, useTranslations } from '../i18n/ui';
+import { asset, homeUrl } from '../lib/pages';
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · Catatumbo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href={asset('icons/catatumbo.svg')} type="image/svg+xml">
+</head>
+<body>
+  <main class="ct-section picker" data-theme="night">
+    <h1 class="ct-brand-mark display-brand">404</h1>
+    <ul>
+      {LANGS.map((l) => (
+        <li lang={l}>
+          <a class="ct-text-link mono-action" href={homeUrl(l)} hreflang={l}>{LANG_NAMES[l]} <span aria-hidden="true">↘</span></a>
+          <small class="mono-eyebrow">{useTranslations(l)('notFound.title')}</small>
+        </li>
+      ))}
+    </ul>
+  </main>
+</body>
+</html>
