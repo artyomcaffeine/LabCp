@@ -7,5 +7,9 @@ import { asset } from '../lib/pages';
 
 interface Props { height?: number; class?: string }
 const { height = 48, class: cls } = Astro.props;
+
+/* Proporciones del logo: su viewBox en public/img/catatumbo-digital.svg mide 452 × 310. */
+const LOGO_WIDTH = 452;
+const LOGO_HEIGHT = 310;
 ---
-<img class={cls} src={asset('img/catatumbo-digital.svg')} width={Math.round(height * 452 / 310)} height={height} alt="" />
+<img class={cls} src={asset('img/catatumbo-digital.svg')} width={Math.round(height * LOGO_WIDTH / LOGO_HEIGHT)} height={height} alt="" />

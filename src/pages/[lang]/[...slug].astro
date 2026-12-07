@@ -7,6 +7,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import HotelList from '../../components/HotelList.astro';
 import Today from '../../components/Today.astro';
+import { FULL_WIDTHS } from '../../lib/images';
 import { Translation, assertTranslated, langOf, slugOf, type Page } from '../../lib/pages';
 
 export async function getStaticPaths() {
@@ -26,7 +27,7 @@ const { Content } = await render(page);
   <PageHeader lang={lang} title={title} description={description} group={group} translation={translation} />
   {photo && photoCredit && (
     <figure class="ct-photo">
-      <Image src={photo} alt={photoAlt ?? ''} widths={[640, 1024, 1440, 1920]} sizes="100vw" format="webp" />
+      <Image src={photo} alt={photoAlt ?? ''} widths={FULL_WIDTHS} sizes="100vw" format="webp" />
       <figcaption class="mono-credit"><PhotoCredit credit={photoCredit} /></figcaption>
     </figure>
   )}

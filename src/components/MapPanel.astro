@@ -59,6 +59,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
 </article>
 
 <script>
+  import { DEFAULT_LANG } from '../i18n/ui';
   import { Basemap } from '../lib/basemap';
   import { distanceKm, heading, type Point } from '../lib/geo';
   import { CONGO_MIRADOR } from '../lib/lake';
@@ -238,7 +239,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
     }
 
     const t: Text = JSON.parse(panel.dataset.t ?? '{}');
-    const lang = panel.dataset.lang ?? 'es';
+    const lang = panel.dataset.lang ?? DEFAULT_LANG;
 
     initMap(panel, t, lang);
   }

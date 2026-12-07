@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import heroImage from '../assets/img/catatumbo-01.jpg';
 import PhotoCredit from './PhotoCredit.astro';
 import { FERNANDO_FLORES } from '../lib/credits';
+import { FULL_WIDTHS } from '../lib/images';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { Translation, translationOf } from '../lib/pages';
 import DraftNotice from './DraftNotice.astro';
@@ -12,7 +13,7 @@ const { lang, cta } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section class="ct-hero">
-  <Picture class="ct-hero-image" src={heroImage} alt={t('hero.alt')} widths={[640, 1024, 1440, 1920]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
+  <Picture class="ct-hero-image" src={heroImage} alt={t('hero.alt')} widths={FULL_WIDTHS} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
   <div class="ct-hero-shade"></div>
   <div class="ct-hero-copy">
     <p class="ct-eyebrow mono-eyebrow">Zulia · Venezuela · 09° N</p>

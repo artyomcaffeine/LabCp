@@ -34,6 +34,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
 <ol class="nights" data-nights></ol>
 
 <script>
+  import { DEFAULT_LANG } from '../i18n/ui';
   import { Storm, fetchOutlook, isTonight, savedOutlook, updatedAt, type Outlook } from '../lib/forecast';
 
   type Text = Record<string, string>;
@@ -135,7 +136,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
     }
 
     const t: Text = JSON.parse(panel.dataset.t ?? '{}');
-    const lang = panel.dataset.lang ?? 'es';
+    const lang = panel.dataset.lang ?? DEFAULT_LANG;
 
     initForecast(panel, list, t, lang);
   }
