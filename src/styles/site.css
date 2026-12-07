@@ -359,3 +359,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 @media (scripting: none) {
   #menu-toggle { display: none; }
 }
+
+/* El atributo hidden siempre oculta, aunque la clase del elemento fije su display (.ct-button: inline-flex).
+   Si no, el botón «Mostrar mi ubicación» se ve antes de que el mapa cargue, y pulsarlo no hace nada. */
+[hidden] { display: none !important; }
