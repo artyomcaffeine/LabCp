@@ -12,6 +12,12 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time: a newer push waits for the running deploy instead of racing it,
+# and replaces any older run still waiting. Not cancelled midway, so Pages is never half-published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
