@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { Storm, fetchOutlook, isTonight, savedOutlook } from '../src/lib/forecast';
+import { stubStorage } from './storage-stub';
 
 const ZONE = 'America/Caracas';
 const STORE = 'ct.forecast';
@@ -55,16 +56,6 @@ function serve(weather: Weather = () => ({})) {
 /* Lake time is UTC−4: '2026-11-10T02:30' → 2026-11-10T06:30Z. */
 function setLakeTime(local: string) {
   vi.setSystemTime(new Date(`${local}:00-04:00`));
-}
-
-/* localStorage is not in Node: a Map behind the same three methods. */
-function stubStorage() {
-  const items = new Map<string, string>();
-  vi.stubGlobal('localStorage', {
-    getItem: (k: string) => items.get(k) ?? null,
-    setItem: (k: string, v: string) => { items.set(k, v); },
-    removeItem: (k: string) => { items.delete(k); },
-  });
 }
 
 beforeEach(() => {
