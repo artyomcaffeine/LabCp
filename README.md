@@ -27,7 +27,7 @@ npm test          # Pruebas de src/lib (tests/)
 
 1. Sube esta carpeta a un repositorio de GitHub.
 2. En GitHub, ve a **Settings → Pages → Source** y elige **GitHub Actions**.
-3. Listo: `.github/workflows/deploy.yml` publica `https://<usuario>.github.io/<repo>/` con cada push a `main`.
+3. Listo: `.github/workflows/deploy.yml` publica `https://<usuario>.github.io/<repo>/` con cada push a `main` que pasa CI (`.github/workflows/ci.yml`).
 
 La vista previa está marcada como `noindex`, así que los buscadores no la indexan. Para el hosting final, ejecuta `npm run build` y sube `dist/` a cualquier hosting estático.
 
