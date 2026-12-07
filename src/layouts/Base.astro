@@ -35,6 +35,8 @@ const draft = translationOf(lang, translation) === Translation.Draft;
 {site && alternates.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href}>)}
 <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin>
+{/* Sin JavaScript, el botón del menú no abre nada: en su lugar se ve el enlace al mapa del sitio (Topbar.astro). */}
+<noscript><style>#menu-toggle { display: none; }</style></noscript>
 </head>
 <body>
   <Topbar lang={lang} current={page} alternates={alternates} />

@@ -15,7 +15,7 @@ const privacy = await urlOf('privacy', lang);
     <span><b class="mono-brand">{t('footer.logoName')}</b><small class="mono-credit">{t('footer.logoTagline')}</small></span>
   </a>
   <!-- Mapa del sitio, como el pie de kyoto.travel: una columna por grupo del menú. -->
-  <nav class="footer-nav" aria-label={t('footer.nav')}>
+  <nav class="footer-nav" id="site-map" aria-label={t('footer.nav')}>
     {nav.map(({ group, pages }) => (
       <div class="footer-group">
         <p class="mono-eyebrow">{t(`group.${group}`)}</p>
