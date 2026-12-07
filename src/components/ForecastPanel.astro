@@ -17,12 +17,14 @@ const KEYS: UIKey[] = ['today.tonight', 'today.storm', 'today.rain', 'today.wind
 const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
 ---
 <div class="ct-index mono-eyebrow today-weather">{t('today.index')}</div>
-<article class="ct-panel" aria-live="polite" data-forecast data-lang={lang} data-t={JSON.stringify(text)}>
+<article class="ct-panel" data-forecast data-lang={lang} data-t={JSON.stringify(text)}>
   <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('today.where')}</span><Icon name="bolt" size={20} /></div>
   <h2 class="ct-panel-title display-panel" data-title>{t('today.tonight')}</h2>
   <div data-tonight>
     <div class="ct-skeleton"><i></i><i></i><i></i><span data-status>{t('today.nojs')}</span></div>
   </div>
+  <!-- Lo que oye un lector de pantalla al llegar el pronóstico, en una línea: el panel entero no es región viva. -->
+  <p class="sr-only" role="status" data-announce></p>
   <p class="ct-panel-refresh">
     <span data-updated></span>
     <span>{t('today.source')}: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span>
@@ -51,6 +53,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
     const tonight = panel.querySelector<HTMLElement>('[data-tonight]')!;
     const updated = panel.querySelector<HTMLElement>('[data-updated]')!;
     const title = panel.querySelector<HTMLElement>('[data-title]')!;
+    const announcer = panel.querySelector<HTMLElement>('[data-announce]')!;
 
     const day = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
     const stamp = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -58,10 +61,20 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
     const speed = new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilometer-per-hour', maximumFractionDigits: 0 });
     const dayOf = (date: string) => day.format(new Date(`${date}T00:00Z`));
 
+    /* Una línea para el lector de pantalla. Solo si cambia: el guardado y el recién descargado suelen decir lo mismo. */
+    function announce(message: string) {
+      if (announcer.textContent === message) {
+        return;
+      }
+
+      announcer.textContent = message;
+    }
+
     /* Mientras no hay pronóstico: el esqueleto de la tarjeta, con un mensaje. */
     function status(message: string) {
       tonight.innerHTML = SKELETON;
       tonight.querySelector('span')!.textContent = message;
+      announce(message);
     }
 
     /* Esta noche, en grande; las siguientes, en la lista. */
@@ -97,6 +110,10 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
         </li>`).join('');
 
       updated.textContent = `${t['today.updated']}: ${stamp.format(outlook.at)}`;
+
+      /* Ej.: "Esta noche: Tormenta Probable", con el aviso de sin conexión delante si toca. */
+      const offline = notice === Notice.Offline ? `${t['today.offline']} ` : '';
+      announce(`${offline}${title.textContent}: ${t['today.storm']} ${t[`today.${first.storm}`]}`);
     }
 
     const saved = savedOutlook();

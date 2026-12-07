@@ -50,7 +50,7 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
         <li data-lat={p.lat} data-lon={p.lon} data-name={p.name}>
           <button type="button">
             <span>{String(i + 1).padStart(2, '0')}</span>
-            <p><strong>{p.name}</strong> {t(p.role)}<small data-away></small></p>
+            <span class="legend-text"><strong>{p.name}</strong> {t(p.role)}<small data-away></small></span>
           </button>
         </li>
       ))}
