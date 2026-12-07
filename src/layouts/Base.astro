@@ -10,6 +10,8 @@ import Footer from '../components/Footer.astro';
 import NowWidget from '../components/NowWidget.astro';
 import ToTop from '../components/ToTop.astro';
 import type { Lang } from '../i18n/ui';
+import { scriptHash } from '../lib/csp';
+import toTop from '../scripts/to-top.js?raw';
 import { Translation, alternates as findAlternates, asset, translationOf, type PageKey } from '../lib/pages';
 
 interface Props { lang: Lang; title: string; description: string; page?: PageKey; translation?: Translation }
@@ -20,6 +22,8 @@ const site = Astro.site;
 const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
 /* Una traducción sin revisar tampoco: puede tener errores. */
 const draft = translationOf(lang, translation) === Translation.Draft;
+/* El script en línea de ToTop, permitido en la CSP (astro.config.mjs). */
+Astro.csp?.insertScriptHash(scriptHash(toTop));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -35,8 +39,6 @@ const draft = translationOf(lang, translation) === Translation.Draft;
 {site && alternates.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href}>)}
 <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin>
-{/* Sin JavaScript, el botón del menú no abre nada: en su lugar se ve el enlace al mapa del sitio (Topbar.astro). */}
-<noscript><style>#menu-toggle { display: none; }</style></noscript>
 </head>
 <body>
   <Topbar lang={lang} current={page} alternates={alternates} />

@@ -3,6 +3,7 @@
    también funciona, y el desplazamiento suave ya lo pone site.css. */
 import Icon from './Icon.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
+import toTop from '../scripts/to-top.js?raw';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,18 +14,5 @@ const t = useTranslations(lang);
   {t('top.label')}
 </a>
 
-<script is:inline>
-  /* Se oculta arriba del todo, donde no hace falta, y aparece al bajar media pantalla. Corre justo después del
-     enlace, antes de pintar: no parpadea. */
-  (function () {
-    var SHOW_AFTER_SCREENS = 0.5;
-    var link = document.querySelector('[data-to-top]');
-
-    function update() {
-      link.toggleAttribute('data-hidden', scrollY < innerHeight * SHOW_AFTER_SCREENS);
-    }
-
-    update();
-    addEventListener('scroll', update, { passive: true });
-  })();
-</script>
+{/* Su hash en la CSP lo añade Base.astro: cuando se pinta este componente, el <head> ya está escrito. */}
+<script is:inline set:html={toTop}></script>

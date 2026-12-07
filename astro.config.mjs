@@ -23,4 +23,20 @@ export default defineConfig({
     locales: ['es', 'en', 'de', 'fr', 'it'],
     routing: { prefixDefaultLocale: true },
   },
+  /* Content-Security-Policy en un <meta> de cada página: GitHub Pages y la app no permiten cabeceras.
+     Astro añade los hashes de sus scripts y estilos; nada más puede ejecutarse, aunque llegue por
+     innerHTML. Fuera del sitio solo se piden el mapa (OpenFreeMap) y el tiempo (Open-Meteo).
+     data: y blob: son los iconos de los controles y las imágenes internas de MapLibre. */
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "connect-src 'self' https://tiles.openfreemap.org https://api.open-meteo.com",
+        "img-src 'self' data: blob:",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ],
+    },
+  },
 });

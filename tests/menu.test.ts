@@ -1,6 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import Base from '../src/layouts/Base.astro';
 import Footer from '../src/components/Footer.astro';
 import Topbar from '../src/components/Topbar.astro';
 
@@ -29,10 +29,10 @@ describe('phone menu without JavaScript', () => {
     expect(html).toMatch(new RegExp(`<nav [^>]*id="${SITE_MAP}"`));
   });
 
-  test('the JavaScript button is hidden', async () => {
-    const html = await render(Base, { lang: 'es', title: 'T', description: 'D' });
-    const head = /<head>([\s\S]*?)<\/head>/.exec(html)?.[1] ?? '';
+  /* A media query, not <noscript><style>: the Content-Security-Policy blocks inline styles. */
+  test('the JavaScript button is hidden', () => {
+    const css = readFileSync('src/styles/site.css', 'utf8');
 
-    expect(head).toMatch(/<noscript><style>[^<]*#menu-toggle\s*\{\s*display:\s*none/);
+    expect(css).toMatch(/@media \(scripting: none\) \{\s*#menu-toggle \{ display: none; \}/);
   });
 });

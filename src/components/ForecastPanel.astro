@@ -93,12 +93,15 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
           <span class="display-figure">${t[`today.${first.storm}`]}</span>
           <span class="ct-reading-label copy-small">${t['today.storm']}</span>
         </div>
-        <div class="ct-meter" aria-hidden="true"><span style="width: ${METER_WIDTH[first.storm]}%"></span></div>
+        <div class="ct-meter" aria-hidden="true"><span></span></div>
         <dl class="ct-reading-grid mono-data">
           <div><dt>${t['today.rain']}</dt><dd>${percent.format(first.rain / 100)}</dd></div>
           <div><dt>${t['today.wind']}</dt><dd>${speed.format(first.wind)}</dd></div>
           <div><dt>${t['today.sunset']}</dt><dd>${first.sunset}</dd></div>
         </dl>`;
+
+      /* Por CSSOM, no con style="…": la CSP bloquea los atributos style del HTML. */
+      tonight.querySelector<HTMLElement>('.ct-meter span')!.style.width = `${METER_WIDTH[first.storm]}%`;
 
       list.innerHTML = rest.map((n) => `
         <li>
