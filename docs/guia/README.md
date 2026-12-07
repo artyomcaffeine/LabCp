@@ -52,8 +52,9 @@ src/
 public/                   archivos que se copian tal cual (iconos, SVG)
 assets/                   dibujos fuente del icono y del splash de la app
 android/, ios/            proyectos nativos generados por Capacitor
-.github/workflows/        el despliegue automático a GitHub Pages
-CLAUDE.md, PLAN.md        reglas del proyecto y plan de trabajo vivo
+tests/                    pruebas automáticas (Vitest)
+.github/workflows/        el despliegue a GitHub Pages y las comprobaciones de cada pull request
+CLAUDE.md                 reglas de código, para personas y asistentes de IA
 ```
 
 Si cambias la arquitectura del proyecto, actualiza también esta guía.

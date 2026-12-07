@@ -21,7 +21,7 @@ const KEYS: UIKey[] = ['today.locating', 'today.denied', 'today.unavailable', 't
   'today.accuracy', 'today.mapOffline', 'today.mapError', 'today.zoomIn', 'today.zoomOut', 'today.credits',
   'today.gestureTouch', 'today.gestureWheel', 'today.gestureMac'];
 const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
-/* Lugares de referencia (OpenStreetMap; por confirmar sobre el terreno, ver PLAN.md). */
+/* Lugares de referencia (OpenStreetMap; por confirmar sobre el terreno). */
 const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
   { name: 'Puerto Concha', role: 'today.pier', lat: 9.0336, lon: -71.7502 },
   { name: 'Congo Mirador', role: 'today.stilts', ...CONGO_MIRADOR },

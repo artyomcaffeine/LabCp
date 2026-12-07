@@ -7,7 +7,7 @@ import { photoRows } from './src/lib/photo-rows.ts';
    así que no hay que editar nada aquí. Sin la variable, el sitio se compila para la raíz (/),
    que es lo que necesitan el hosting final y la app.
    Solo el usuario va en minúsculas (el dominio github.io siempre lo está): la ruta del repo
-   distingue mayúsculas, así que se deja tal cual (/LabCatatumboProject/). */
+   distingue mayúsculas, así que se deja tal cual (/LabCp/). */
 const pages = process.env.PUBLIC_DEPLOY_TARGET === 'pages';
 const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
 

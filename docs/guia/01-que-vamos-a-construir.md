@@ -24,11 +24,11 @@ Un solo código que produce una carpeta de archivos estáticos (`dist/`). Esa ca
 
 ## Lo que este proyecto decidió no hacer (todavía)
 
-Base de datos, cuentas de usuario o notificaciones. No es que estén mal: cada una añade servidor, coste o permisos. El proyecto avanza por fases y estas quedan para más adelante (ver `PLAN.md`). Aprende a decir "esto no entra en esta fase" y a anotarlo en el plan.
+Base de datos, cuentas de usuario o notificaciones. No es que estén mal: cada una añade servidor, coste o permisos. El proyecto avanza por fases y estas quedan para más adelante. Aprende a decir "esto no entra en esta fase" y a anotarlo como pendiente.
 
 ## Las tres reglas que lo sostienen todo
 
-1. **Nunca escribas a mano una URL interna.** Todos los enlaces pasan por funciones (`src/lib/pages.ts`). El mismo código se publica bajo `/LabCatatumboProject/` en GitHub Pages, bajo `/` en la app, y la app además necesita que los enlaces terminen en `index.html`. Solo una función puede adaptarse a los tres casos.
+1. **Nunca escribas a mano una URL interna.** Todos los enlaces pasan por funciones (`src/lib/pages.ts`). El mismo código se publica bajo `/LabCp/` en GitHub Pages, bajo `/` en la app, y la app además necesita que los enlaces terminen en `index.html`. Solo una función puede adaptarse a los tres casos.
 2. **Nada imprescindible puede depender de internet.** Ni fuentes de Google Fonts, ni imágenes de otra web, ni vídeos incrustados. Los enlaces a otras webs sí están permitidos: el usuario decide abrirlos. Un dato en vivo (de una API pública) puede pedirse con `fetch`, pero la página tiene que funcionar igual sin él (capítulo 4).
 3. **Un cambio para la app no puede romper la web** (ni al revés). Por eso, tras cada cambio se compilan y se revisan las dos.
 

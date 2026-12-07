@@ -6,7 +6,7 @@ Cada push a `main` compila el sitio y lo publica en `https://<usuario>.github.io
 
 ## 5.1 · El problema de la ruta base
 
-En GitHub Pages el sitio no vive en la raíz del dominio, sino en una subcarpeta con el nombre del repositorio: `https://artyomcaffeine.github.io/LabCatatumboProject/`. En la app, en cambio, vive en `/`. El mismo código tiene que funcionar en los dos casos.
+En GitHub Pages el sitio no vive en la raíz del dominio, sino en una subcarpeta con el nombre del repositorio: `https://artyomcaffeine.github.io/LabCp/`. En la app, en cambio, vive en `/`. El mismo código tiene que funcionar en los dos casos.
 
 Astro lo resuelve con `base`. En `astro.config.mjs`:
 
@@ -72,7 +72,7 @@ En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Acti
 ## Errores que nos pasaron de verdad
 
 1. **"Ensure GitHub Pages has been enabled" (404 al desplegar).** El build salía bien, pero el paso `deploy` fallaba: Pages no estaba activado. Solución: el paso 5.3, y volver a lanzar el workflow (botón **Re-run jobs** en la pestaña Actions).
-2. **La página cargaba sin estilos y todos los enlaces daban 404.** La configuración pasaba el nombre del repo a minúsculas (`/labcatatumboproject/`), pero GitHub publica en `/LabCatatumboProject/` y **la ruta distingue mayúsculas**. Solución: solo el usuario va en minúsculas (el dominio), el nombre del repo se deja tal cual. Lección: después de publicar, comprueba la web de verdad (estilos, fotos, enlaces), no solo que el workflow salga en verde.
+2. **La página cargaba sin estilos y todos los enlaces daban 404.** La configuración pasaba el nombre del repo a minúsculas (`/labcp/`), pero GitHub publica en `/LabCp/` y **la ruta distingue mayúsculas**. Solución: solo el usuario va en minúsculas (el dominio), el nombre del repo se deja tal cual. Lección: después de publicar, comprueba la web de verdad (estilos, fotos, enlaces), no solo que el workflow salga en verde.
 
 ## Ejercicio
 
