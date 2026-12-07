@@ -1,5 +1,13 @@
 apply plugin: 'com.android.application'
 
+// Versión de la app: la de package.json. Cada versión publicada en la tienda necesita un
+// versionCode mayor, así que se calcula de ella: "1.2.3" → versionName "1.2.3", versionCode 10203.
+def VERSION_PART = 100 // Dos cifras para minor y para patch.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = appVersion.tokenize('.').collect { it as int }
+assert minor < VERSION_PART && patch < VERSION_PART : "Versión ${appVersion}: minor y patch deben ser menores que ${VERSION_PART}"
+def appVersionCode = (major * VERSION_PART + minor) * VERSION_PART + patch
+
 android {
     namespace = "com.catatumbodigital.guia"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +15,8 @@ android {
         applicationId "com.catatumbodigital.guia"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
