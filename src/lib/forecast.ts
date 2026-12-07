@@ -61,6 +61,11 @@ export function isTonight(date: string) {
   return date === tonight();
 }
 
+/* Cuándo se descargó el pronóstico, para "Actualizado: …", en hora del lago como el resto del panel. Ej.: 7 dic, 15:00. */
+export function updatedAt(at: number, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(at);
+}
+
 function stormOf(cape: number, rain: number): Storm {
   if (cape >= CAPE_HIGH && rain >= RAIN_HIGH) {
     return Storm.High;

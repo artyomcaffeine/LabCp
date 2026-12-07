@@ -34,7 +34,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
 <ol class="nights" data-nights></ol>
 
 <script>
-  import { Storm, fetchOutlook, isTonight, savedOutlook, type Outlook } from '../lib/forecast';
+  import { Storm, fetchOutlook, isTonight, savedOutlook, updatedAt, type Outlook } from '../lib/forecast';
 
   type Text = Record<string, string>;
 
@@ -56,7 +56,6 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
     const announcer = panel.querySelector<HTMLElement>('[data-announce]')!;
 
     const day = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-    const stamp = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     const percent = new Intl.NumberFormat(lang, { style: 'percent' });
     const speed = new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilometer-per-hour', maximumFractionDigits: 0 });
     const dayOf = (date: string) => day.format(new Date(`${date}T00:00Z`));
@@ -109,7 +108,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
           <span><small>${t['today.sunset']}</small>${n.sunset}</span>
         </li>`).join('');
 
-      updated.textContent = `${t['today.updated']}: ${stamp.format(outlook.at)}`;
+      updated.textContent = `${t['today.updated']}: ${updatedAt(outlook.at, lang)}`;
 
       /* Ej.: "Esta noche: Tormenta Probable", con el aviso de sin conexión delante si toca. */
       const offline = notice === Notice.Offline ? `${t['today.offline']} ` : '';

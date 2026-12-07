@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { Storm, fetchOutlook, isTonight, savedOutlook } from '../src/lib/forecast';
+import { Storm, fetchOutlook, isTonight, savedOutlook, updatedAt } from '../src/lib/forecast';
 import { stubStorage } from './storage-stub';
 
 const ZONE = 'America/Caracas';
@@ -169,5 +169,13 @@ describe('savedOutlook', () => {
 
     expect(saved?.at).toBe(at);
     expect(saved?.nights[0].date).toBe('2026-11-10');
+  });
+});
+
+describe('updatedAt', () => {
+  /* The panel says "Congo Mirador · hora de Venezuela": the time is lake time, wherever the visitor is.
+     2026-12-07 19:00 UTC is 15:00 at the lake. */
+  test('shows lake time', () => {
+    expect(updatedAt(Date.UTC(2026, 11, 7, 19, 0), 'es')).toBe('7 dic, 15:00');
   });
 });
