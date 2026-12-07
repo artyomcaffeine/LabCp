@@ -17,7 +17,9 @@ export default defineConfig({
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
   /* Fotos de las páginas Markdown al lado del texto, alternando de lado (src/lib/photo-rows.ts). */
-  markdown: { processor: satteri({ hastPlugins: [photoRows] }) },
+  /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
+     bloquearía. */
+  markdown: { processor: satteri({ hastPlugins: [photoRows] }), syntaxHighlight: false },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en', 'de', 'fr', 'it'],
