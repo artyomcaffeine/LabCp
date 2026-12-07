@@ -1,6 +1,6 @@
 ---
 /* Una sola plantilla para todas las páginas Markdown de src/content/pages: banner, foto opcional, texto. */
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -8,10 +8,10 @@ import PhotoCredit from '../../components/PhotoCredit.astro';
 import HotelList from '../../components/HotelList.astro';
 import Today from '../../components/Today.astro';
 import { FULL_WIDTHS } from '../../lib/images';
-import { Translation, assertTranslated, langOf, slugOf, type Page } from '../../lib/pages';
+import { Translation, allPages, assertTranslated, langOf, slugOf, type Page } from '../../lib/pages';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages');
+  const pages = await allPages();
   assertTranslated(pages);
 
   return pages.map((page) => ({ params: { lang: langOf(page), slug: slugOf(page) }, props: { page } }));

@@ -62,6 +62,9 @@ export function assertTranslated(pages: Page[]) {
   }
 }
 
+/* Todas las páginas, en todos los idiomas: para generar sus rutas. */
+export const allPages = () => getCollection('pages');
+
 /* Las páginas del menú de un idioma, en orden. Las que tienen `menu: false` no salen. */
 export async function pagesIn(lang: Lang) {
   const all = await getCollection('pages', (p) => langOf(p) === lang && p.data.menu);
