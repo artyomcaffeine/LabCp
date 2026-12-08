@@ -93,7 +93,7 @@ const MENU_ICON = 'M4 5h16M4 12h16M4 19h16';
   });
 
   /* Como el idioma, se cierra al pulsar fuera o con Escape (que devuelve el foco al botón). Con un grupo abierto,
-     Escape cierra primero el grupo (más abajo): este aviso va antes, así lo ve todavía abierto. */
+     Escape cierra primero el grupo (más abajo): este listener se registra antes, así lo ve todavía abierto. */
   document.addEventListener('click', (e) => {
     const target = e.target as Node;
     if (!nav.classList.contains('is-open') || nav.contains(target) || button.contains(target)) {

@@ -10,13 +10,13 @@ import { photoRows } from './src/lib/photo-rows.ts';
    que es lo que necesitan el hosting final y la app.
    Solo el usuario va en minúsculas (el dominio github.io siempre lo está): la ruta del repo
    distingue mayúsculas, así que se deja tal cual (/LabCp/). */
-/* SITE_URL es el dominio del hosting final (SITE_URL=https://ejemplo.com npm run build): sin él, la web no lleva
-   los <link rel="alternate" hreflang> que dicen a los buscadores dónde está cada página en otro idioma. */
 const pages = process.env.PUBLIC_DEPLOY_TARGET === 'pages';
 const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
 
 export default defineConfig({
   output: 'static',
+  /* SITE_URL es el dominio del hosting final (SITE_URL=https://ejemplo.com npm run build): sin él, la web no lleva
+     los <link rel="alternate" hreflang> que dicen a los buscadores dónde está cada página en otro idioma. */
   site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
