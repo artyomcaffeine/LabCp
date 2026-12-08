@@ -13,5 +13,5 @@ test('has one heading, named Catatumbo', async () => {
   const headings = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) ?? [];
 
   expect(headings).toHaveLength(1);
-  expect(headings[0].replace(/<span aria-hidden="true">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').trim()).toBe('Catatumbo');
+  expect(headings[0]!.replace(/<span aria-hidden="true">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').trim()).toBe('Catatumbo');
 });
