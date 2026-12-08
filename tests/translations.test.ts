@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { assertTranslated, translationGaps, type Page } from '../src/lib/pages';
+import { assertTranslated, type Page } from '../src/lib/pages';
 
 const PAGES = 'src/content/pages';
 
@@ -11,7 +11,17 @@ const page = (id: string, key: string) => ({ id, data: { key } }) as unknown as 
 /* The same page in all five languages. */
 const everywhere = (key: string, slug = key) => ['es', 'en', 'de', 'fr', 'it'].map((lang) => page(`${lang}/${slug}`, key));
 
-describe('translationGaps', () => {
+/* The gaps assertTranslated reports, one per line after its heading, or [] when it passes. */
+function translationGaps(pages: Page[]) {
+  try {
+    assertTranslated(pages);
+    return [];
+  } catch (err) {
+    return (err as Error).message.split('\n').slice(1);
+  }
+}
+
+describe('assertTranslated', () => {
   test('is empty when every key is in every language once', () => {
     expect(translationGaps([...everywhere('lightning'), ...everywhere('history')])).toEqual([]);
   });
@@ -27,17 +37,11 @@ describe('translationGaps', () => {
 
     expect(translationGaps(pages)).toEqual(['en: "lightning" está en en/lightning, en/lightning-2']);
   });
-});
 
-describe('assertTranslated', () => {
-  test('throws with every gap', () => {
+  test('names every gap in its error', () => {
     const pages = everywhere('lightning').filter((p) => !p.id.startsWith('it/'));
 
-    expect(() => assertTranslated(pages)).toThrow('it: falta "lightning"');
-  });
-
-  test('passes when complete', () => {
-    expect(() => assertTranslated(everywhere('lightning'))).not.toThrow();
+    expect(() => assertTranslated(pages)).toThrow('Traducciones incompletas:\nit: falta "lightning"');
   });
 });
 

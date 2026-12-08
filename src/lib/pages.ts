@@ -37,7 +37,7 @@ export const pageUrl = (page: Page) => toFile(getRelativeLocaleUrl(langOf(page),
 /* Lo que falta para que cada página exista una vez en cada idioma. Sin esto, urlOf() mandaría al inicio
    sin avisar (p. ej. desde el selector de idioma). Cuenta toda key que esté en algún idioma.
      ['de: falta "privacy"', 'en: "tours" está en en/tours, en/tours-2'] */
-export function translationGaps(pages: Page[]): string[] {
+function translationGaps(pages: Page[]): string[] {
   const keys = [...new Set(pages.map((p) => p.data.key))];
 
   return LANGS.flatMap((lang) => keys.flatMap((key) => {
