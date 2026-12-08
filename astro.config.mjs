@@ -12,6 +12,10 @@ import { photoRows } from './src/lib/photo-rows.ts';
    Solo el usuario va en minúsculas (el dominio github.io siempre lo está): la ruta del repo
    distingue mayúsculas, así que se deja tal cual (/LabCp/). */
 const pages = process.env.PUBLIC_DEPLOY_TARGET === 'pages';
+
+/* MapLibre pesa 1,1 MB minificado y no se puede partir: se descarga solo cuando el mapa va a verse
+   (MapPanel.astro). El aviso de Vite salta por encima de este tamaño: un trozo nuevo más grande sí avisa. */
+const MAPLIBRE_KB = 1200;
 const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
 
 export default defineConfig({
@@ -21,7 +25,8 @@ export default defineConfig({
   site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
-  /* Fotos de las páginas Markdown al lado del texto, alternando de lado (src/lib/photo-rows.ts). */
+  /* Créditos de las fotos Markdown con enlace a su licencia (src/lib/licence-links.ts), y fotos al lado del texto,
+     alternando de lado (src/lib/photo-rows.ts). */
   /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
      bloquearía. */
   markdown: { processor: satteri({ hastPlugins: [licenceLinks, photoRows] }), syntaxHighlight: false },
@@ -47,4 +52,5 @@ export default defineConfig({
       ],
     },
   },
+  vite: { build: { chunkSizeWarningLimit: MAPLIBRE_KB } },
 });
