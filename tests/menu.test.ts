@@ -33,6 +33,6 @@ describe('phone menu without JavaScript', () => {
   test('the JavaScript button is hidden', () => {
     const css = readFileSync('src/styles/site.css', 'utf8');
 
-    expect(css).toMatch(/@media\s*\(\s*scripting:\s*none\s*\)\s*\{[^}]*#menu-toggle\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media\s*\(\s*scripting:\s*none\s*\)\s*\{(?:[^{}]*\{[^}]*\})*[^{}]*#menu-toggle\s*\{[^}]*display:\s*none/);
   });
 });
