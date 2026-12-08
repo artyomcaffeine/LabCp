@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { DEFAULT_LANG, LANGS } from './src/i18n/ui.ts';
 import { HOSTS } from './src/lib/hosts.ts';
 import { photoRows } from './src/lib/photo-rows.ts';
 
@@ -14,16 +15,19 @@ const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY
 
 export default defineConfig({
   output: 'static',
-  site: pages ? `https://${owner.toLowerCase()}.github.io` : undefined,
+  /* SITE_URL es el dominio del hosting final (SITE_URL=https://ejemplo.com npm run build): sin él, la web no lleva
+     los <link rel="alternate" hreflang> que dicen a los buscadores dónde está cada página en otro idioma. */
+  site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
   /* Fotos de las páginas Markdown al lado del texto, alternando de lado (src/lib/photo-rows.ts). */
   /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
      bloquearía. */
   markdown: { processor: satteri({ hastPlugins: [photoRows] }), syntaxHighlight: false },
+  /* Los idiomas salen de src/i18n/ui.ts: uno nuevo se añade solo allí. */
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en', 'de', 'fr', 'it'],
+    defaultLocale: DEFAULT_LANG,
+    locales: [...LANGS],
     routing: { prefixDefaultLocale: true },
   },
   /* Content-Security-Policy en un <meta> de cada página: GitHub Pages y la app no permiten cabeceras.

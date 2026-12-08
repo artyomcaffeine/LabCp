@@ -60,4 +60,4 @@ grep -rhoE '<(link|script|img|source|iframe)[^>]*(src|href)="https?://[^"]*' dis
 grep -rhoE 'url\(https?://[^)]*' dist --include=*.css
 ```
 
-(Hazlo con `npm run build` normal: el build de GitHub Pages añade a propósito enlaces `hreflang` absolutos, que no son recursos.)
+(Hazlo con `npm run build` normal, sin `SITE_URL`: el build de GitHub Pages y el que lleva `SITE_URL` añaden a propósito enlaces `hreflang` absolutos, que no son recursos.)

@@ -30,7 +30,7 @@ npm run check:csp # Tras el build: lo que la Content-Security-Policy bloquearía
 2. En GitHub, ve a **Settings → Pages → Source** y elige **GitHub Actions**.
 3. Listo: `.github/workflows/deploy.yml` publica `https://<usuario>.github.io/<repo>/` con cada push a `main` que pasa CI (`.github/workflows/ci.yml`).
 
-La vista previa está marcada como `noindex`, así que los buscadores no la indexan. Para el hosting final, ejecuta `npm run build` y sube `dist/` a cualquier hosting estático.
+La vista previa está marcada como `noindex`, así que los buscadores no la indexan. Para el hosting final, ejecuta `SITE_URL=https://<dominio> npm run build` y sube `dist/` a cualquier hosting estático. Con `SITE_URL`, cada página dice a los buscadores dónde está en los otros idiomas (`hreflang`).
 
 ## Créditos
 

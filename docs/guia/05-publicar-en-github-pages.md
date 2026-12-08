@@ -16,7 +16,7 @@ const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY
 
 export default defineConfig({
   output: 'static',
-  site: pages ? `https://${owner.toLowerCase()}.github.io` : undefined,
+  site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   // …
 });
@@ -24,6 +24,7 @@ export default defineConfig({
 
 - GitHub Actions define `GITHUB_REPOSITORY` (`"usuario/Repo"`), así que no hay nombres escritos a mano.
 - Solo el build de Pages pone `PUBLIC_DEPLOY_TARGET=pages`. Sin la variable, la base es `/` (la app y un hosting propio).
+- `site` da las URL absolutas de los enlaces `hreflang`. En Pages sale de `GITHUB_REPOSITORY`; para el hosting final, compila con `SITE_URL=https://<dominio>`. La app no lo necesita.
 - Como todos los enlaces pasan por `getRelativeLocaleUrl` y `asset()` (capítulo 3), la base se añade sola en todas partes.
 - Ese build también añade `<meta name="robots" content="noindex">` (`Base.astro`): es una vista previa y no debe salir en los buscadores.
 

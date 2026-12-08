@@ -29,10 +29,12 @@ Los tests automáticos (`tests/`) cubren `src/lib` y los componentes con lógica
 1. `npm run check`: 0 errores.
 2. `npm test`: todos en verde. Si arreglas un fallo, primero escribe el test que lo reproduce.
 3. `npm run build`: la web compila. Mira los avisos.
-4. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
-5. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
-6. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
-7. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
+4. `npm run check:csp`: nada de lo construido lo bloquea la Content-Security-Policy (un script o estilo en línea sin su hash).
+5. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
+   Si tocas la barra superior, prueba sus menús en móvil (no hay tests de navegador): Escape y pulsar fuera cierran el menú; con un grupo abierto, Escape cierra solo el grupo y la segunda vez el menú.
+6. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
+7. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
+8. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
 
 Cuando no puedas probar algo (por ejemplo, iOS sin Mac), dilo y anótalo como pendiente. "Debería funcionar" no es una verificación.
 
@@ -48,7 +50,7 @@ Cuando una herramienta se comporta raro, busca su código en `node_modules/` ant
 ## 7.5 · Lista final para un proyecto como este
 
 - [ ] Astro estático (`output: 'static'`, `trailingSlash: 'always'`), `npm run check` limpio.
-- [ ] Idiomas en `astro.config.mjs` y en `ui.ts`, con prefijo para todos.
+- [ ] Idiomas en `ui.ts`, que también lee `astro.config.mjs`, con prefijo para todos.
 - [ ] Contenido en una colección con esquema y `key` común entre idiomas.
 - [ ] Textos de interfaz tipados contra el idioma principal.
 - [ ] Todos los enlaces internos con funciones; archivos de `public/` con `asset()`.
