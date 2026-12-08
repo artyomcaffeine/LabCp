@@ -4,8 +4,15 @@ apply plugin: 'com.android.application'
 // versionCode mayor, así que se calcula de ella: "1.2.3" → versionName "1.2.3", versionCode 10203.
 def VERSION_PART = 100 // Dos cifras para minor y para patch.
 def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
-def (major, minor, patch) = appVersion.tokenize('.').collect { it as int }
-assert minor < VERSION_PART && patch < VERSION_PART : "Versión ${appVersion}: minor y patch deben ser menores que ${VERSION_PART}"
+// Solo x.y.z: con "1.2" o "1.0.0-beta.1" el error de Gradle no diría qué pasa.
+def parts = appVersion =~ /^(\d+)\.(\d+)\.(\d+)$/
+if (!parts.matches()) {
+    throw new GradleException("Versión \"${appVersion}\" en package.json: tiene que ser x.y.z, p. ej. 1.2.3")
+}
+def (major, minor, patch) = (1..3).collect { parts.group(it) as int }
+if (minor >= VERSION_PART || patch >= VERSION_PART) {
+    throw new GradleException("Versión ${appVersion}: minor y patch deben ser menores que ${VERSION_PART}")
+}
 def appVersionCode = (major * VERSION_PART + minor) * VERSION_PART + patch
 
 android {
