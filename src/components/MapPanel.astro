@@ -175,9 +175,17 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
         frame(here);
       }
 
+      /* También al volver a la página (followFix): sin posición, las distancias viejas se borran y el botón vuelve
+         a pedirla, en vez de centrar el mapa en la última. */
       function fail(error: LocateError) {
         say(error === LocateError.Denied ? t['today.denied'] : t['today.unavailable']);
         button.disabled = false;
+        button.textContent = t['today.locate'];
+        here = null;
+
+        for (const p of places) {
+          p.away.textContent = '';
+        }
       }
 
       button.hidden = false;
