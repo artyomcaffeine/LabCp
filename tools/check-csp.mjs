@@ -1,6 +1,8 @@
 /* Comprueba el build (dist/) contra su Content-Security-Policy, como haría el navegador: cada página tiene su <meta>,
-   y cada <script> y <style> en línea tiene su hash en script-src o style-src. Los atributos style="…" no se permiten.
+   y cada <script> y <style> en línea tiene su hash en script-src o style-src. Los atributos style="…", onclick="…"
+   (cualquier on…) y los enlaces javascript: no se permiten.
    Sin esto, un script en línea nuevo (is:inline) pasa los tests y el build, y en la web publicada no se ejecuta.
+   No ve lo que los scripts crean después (innerHTML, como la lista de ForecastPanel): ahí, estilos por CSSOM o clases.
 
      npm run build && npm run check:csp      →  "CSP: 82 páginas, todo permitido"  o la lista de lo bloqueado */
 import { createHash } from 'node:crypto';
@@ -12,6 +14,9 @@ const META = /<meta http-equiv="content-security-policy" content="([^"]*)"/;
 
 /* Tipos de <script> que el navegador no ejecuta: la CSP no los mira. */
 const DATA_TYPES = ['application/json', 'application/ld+json'];
+
+/* Cuánto del código bloqueado se muestra en el aviso. */
+const EXCERPT = 40;
 
 /* Todas las páginas del build. */
 function pagesIn(dir) {
@@ -52,18 +57,29 @@ function blockedIn(page) {
     }
 
     if (!scripts.includes(hashOf(code))) {
-      blocked.push(`${page}: <script> «${code.trim().slice(0, 40)}…» sin hash en script-src`);
+      blocked.push(`${page}: <script> «${code.trim().slice(0, EXCERPT)}…» sin hash en script-src`);
     }
   }
 
   for (const [, code] of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
     if (!styles.includes(hashOf(code))) {
-      blocked.push(`${page}: <style> «${code.trim().slice(0, 40)}…» sin hash en style-src`);
+      blocked.push(`${page}: <style> «${code.trim().slice(0, EXCERPT)}…» sin hash en style-src`);
     }
   }
 
-  for (const [attr] of html.matchAll(/\sstyle="[^"]*"/g)) {
+  /* Los atributos, fuera del código de los scripts: un script puede contener el texto style="…" sin usarlo. */
+  const markup = html.replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
+
+  for (const [attr] of markup.matchAll(/\sstyle="[^"]*"/g)) {
     blocked.push(`${page}: atributo${attr} (la CSP no permite estilos en línea)`);
+  }
+
+  for (const [attr] of markup.matchAll(/\son[a-z]+="[^"]*"/g)) {
+    blocked.push(`${page}: atributo${attr} (la CSP no permite scripts en atributos)`);
+  }
+
+  for (const [attr] of markup.matchAll(/\shref="javascript:[^"]*"/gi)) {
+    blocked.push(`${page}: enlace${attr} (la CSP no permite javascript:)`);
   }
 
   return blocked;
