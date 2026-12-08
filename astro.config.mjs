@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { HOSTS } from './src/lib/hosts.ts';
 import { photoRows } from './src/lib/photo-rows.ts';
 
 /* PUBLIC_DEPLOY_TARGET=pages compila la vista previa de GitHub Pages, desplegada en
@@ -27,13 +28,13 @@ export default defineConfig({
   },
   /* Content-Security-Policy en un <meta> de cada página: GitHub Pages y la app no permiten cabeceras.
      Astro añade los hashes de sus scripts y estilos; nada más puede ejecutarse, aunque llegue por
-     innerHTML. Fuera del sitio solo se piden el mapa (OpenFreeMap) y el tiempo (Open-Meteo).
+     innerHTML. Fuera del sitio solo se piden el mapa (OpenFreeMap) y el tiempo (Open-Meteo): src/lib/hosts.ts.
      data: y blob: son los iconos de los controles y las imágenes internas de MapLibre. */
   security: {
     csp: {
       directives: [
         "default-src 'self'",
-        "connect-src 'self' https://tiles.openfreemap.org https://api.open-meteo.com",
+        `connect-src 'self' ${HOSTS.join(' ')}`,
         "img-src 'self' data: blob:",
         "worker-src 'self' blob:",
         "object-src 'none'",

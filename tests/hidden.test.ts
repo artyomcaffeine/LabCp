@@ -8,6 +8,6 @@ describe('hidden attribute', () => {
   test('wins over any display rule', () => {
     const css = readFileSync('src/styles/site.css', 'utf8');
 
-    expect(css).toMatch(/\[hidden\] \{ display: none !important; \}/);
+    expect(css).toMatch(/(^|[\s,}])\[hidden\]\s*\{[^}]*display:\s*none\s*!important/);
   });
 });

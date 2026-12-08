@@ -70,6 +70,9 @@ const t = useTranslations(lang);
 
       tick();
     });
+
+    /* Al volver la conexión, la temperatura se pide al momento: lib/weather.ts ya no espera tras un fallo. */
+    addEventListener('online', tick);
   }
 
   start();

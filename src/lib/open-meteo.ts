@@ -1,8 +1,9 @@
 /* Open-Meteo: el tiempo en Congo Mirador, en hora del lago. lib/weather.ts y lib/forecast.ts piden aquí sus datos.
    Ej.: openMeteo({ current: 'temperature_2m' }) → GET …/v1/forecast?latitude=9.3859&longitude=-71.8005&current=… */
+import { OPEN_METEO } from './hosts';
 import { CONGO_MIRADOR, ZONE } from './lake';
 
-const API = 'https://api.open-meteo.com/v1/forecast';
+const API = `${OPEN_METEO}/v1/forecast`;
 const TIMEOUT_MS = 15000;
 
 /* La respuesta (JSON) a lo pedido en `params`. Lanza un error sin conexión, tras 15 s sin respuesta o si

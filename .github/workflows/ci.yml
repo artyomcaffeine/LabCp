@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels the run for its older commit. Pushes to main get a group of their own
+# (their commit), so none is cancelled or queued: the deploy waits for each of them.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -23,3 +29,5 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      # Inline scripts and styles the CSP would block on the live site.
+      - run: npm run check:csp

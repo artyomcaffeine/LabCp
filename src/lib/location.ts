@@ -79,14 +79,34 @@ export async function followFix(onFix: (fix: Fix) => void, onFail: (error: Locat
     onFail(error);
   };
 
-  let stop = await watchFix(onFix, fail);
+  /* Turno de la vigilancia actual. Salir de la página lo cambia: una vigilancia que termina de arrancar después
+     (watchPosition es asíncrono) ya no es la del turno y se detiene sola, en vez de seguir con la página oculta. */
+  let turn = 0;
+  let stop = () => {};
 
-  page.addEventListener('pagehide', () => stop(), { signal: listeners.signal });
-  page.addEventListener('pageshow', async (event) => {
+  async function start() {
+    const mine = ++turn;
+    const stopWatch = await watchFix(onFix, fail);
+    if (mine !== turn) {
+      stopWatch();
+      return;
+    }
+
+    stop = stopWatch;
+  }
+
+  /* Antes de arrancar: si la página se oculta mientras tanto, también cuenta. */
+  page.addEventListener('pagehide', () => {
+    turn++;
+    stop();
+  }, { signal: listeners.signal });
+  page.addEventListener('pageshow', (event) => {
     if (!(event as PageTransitionEvent).persisted) {
       return;
     }
 
-    stop = await watchFix(onFix, fail);
+    void start();
   }, { signal: listeners.signal });
+
+  await start();
 }

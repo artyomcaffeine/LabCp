@@ -4,13 +4,14 @@ import { LocateError, followFix, watchFix } from '../src/lib/location';
 
 /* The plugin, replaced by a fake whose watch callback each test drives by hand. */
 type Callback = (position: unknown, err?: unknown) => void;
-const plugin = vi.hoisted(() => ({ callback: null as Callback | null, clearWatch: vi.fn() }));
+const plugin = vi.hoisted(() => ({ callback: null as Callback | null, clearWatch: vi.fn(), watches: 0 }));
 
 vi.mock('@capacitor/geolocation', () => ({
   Geolocation: {
     watchPosition: vi.fn(async (_options: unknown, callback: Callback) => {
       plugin.callback = callback;
-      return 'watch-1';
+      plugin.watches++;
+      return `watch-${plugin.watches}`;
     }),
     clearWatch: plugin.clearWatch,
   },
@@ -23,6 +24,7 @@ const TIMEOUT = { code: 3 };
 
 beforeEach(() => {
   plugin.callback = null;
+  plugin.watches = 0;
   plugin.clearWatch.mockClear();
   vi.mocked(Geolocation.watchPosition).mockClear();
 });
@@ -114,6 +116,27 @@ describe('followFix', () => {
     plugin.callback!(POSITION);
 
     expect(onFix).toHaveBeenCalledWith({ lon: -71.8, lat: 9.38, accuracy: 12 });
+  });
+
+  test('stops when the page is hidden before the watch starts', async () => {
+    const page = new EventTarget();
+    const following = followFix(vi.fn(), vi.fn(), page);
+
+    page.dispatchEvent(new Event('pagehide'));
+    await following;
+
+    expect(plugin.clearWatch).toHaveBeenCalledWith({ id: 'watch-1' });
+  });
+
+  test('stops a resumed watch when the page is hidden again before it starts', async () => {
+    const page = new EventTarget();
+    await followFix(vi.fn(), vi.fn(), page);
+
+    page.dispatchEvent(new Event('pagehide'));
+    page.dispatchEvent(pageshow(true));
+    page.dispatchEvent(new Event('pagehide'));
+
+    await vi.waitFor(() => expect(plugin.clearWatch).toHaveBeenCalledWith({ id: 'watch-2' }));
   });
 
   test('does not start twice on a normal page load', async () => {

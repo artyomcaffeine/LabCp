@@ -103,12 +103,23 @@ function nights(f: Forecast): Night[] {
   return out.slice(0, NIGHTS);
 }
 
-/* Una respuesta con todas las series que lee nights(). */
+/* Una fecha de verdad (2026-11-09): el panel la formatea con Intl, que con 2026-13-45 lanza un error.
+   Date.parse acepta 2026-11-31 (pasa al 1 de diciembre): la fecha tiene que volver igual. */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isDate = (value: unknown) => typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00Z`))
+  && new Date(`${value}T00:00Z`).toISOString().startsWith(value);
+
+/* Un valor por hora: un número, o null cuando Open-Meteo no lo tiene. Otra cosa se vería como "NaN %". */
+const isValue = (value: unknown) => value === null || typeof value === 'number';
+
+/* Una respuesta con todas las series que lee nights(), y de los tipos que espera. */
 function valid(data: unknown): data is Forecast {
   const f = data as Forecast | null;
-  const hourly = ['time', ...HOURLY].every((k) => Array.isArray(f?.hourly?.[k as keyof Forecast['hourly']]));
+  const series = HOURLY.map((k) => f?.hourly?.[k] as unknown);
+  const hourly = Array.isArray(f?.hourly?.time) && series.every((s) => Array.isArray(s) && s.every(isValue));
+  const daily = Array.isArray(f?.daily?.time) && f.daily.time.every(isDate) && Array.isArray(f?.daily?.sunset);
 
-  return hourly && Array.isArray(f?.daily?.time) && Array.isArray(f?.daily?.sunset);
+  return hourly && daily;
 }
 
 const isSaved = (value: unknown): value is Saved =>

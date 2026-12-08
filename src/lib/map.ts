@@ -1,7 +1,7 @@
 /* El mapa de la excursión, sobre MapLibre GL. Todo lo de MapLibre (carga, estilo, worker, marcadores, capas) vive
    aquí: quien lo usa (components/MapPanel.astro) solo habla de lugares, tu posición y encuadres.
 
-     MapPanel.astro ──createMap()──▶ TourMap { basemap, flyTo, fit, zoom, showUser }
+     MapPanel.astro ──createMap()──▶ TourMap { basemap, flyTo, fit, zoom, showUser, hideUser }
                                         │
                                         ├──▶ maplibre-gl (se descarga al crear el mapa)
                                         └──▶ lib/basemap.ts: OpenFreeMap, o lago.json sin conexión */
@@ -30,6 +30,8 @@ export interface TourMap {
   zoom(): number;
   /* Tu posición: el punto y su círculo de precisión, de radio accuracyM metros. */
   showUser(point: Point, accuracyM: number): void;
+  /* Quita el punto y su círculo: ya no se sabe dónde estás. */
+  hideUser(): void;
 }
 
 /* Margen alrededor de lo encuadrado, en px, y el zoom máximo al abrir (todos los lugares a la vista). */
@@ -123,6 +125,11 @@ export async function createMap(container: HTMLElement, places: MapPlace[], text
       user ??= new maplibre.Marker({ element: element('map-user', USER_DOT) }).setLngLat([point.lon, point.lat]).addTo(map);
       user.setLngLat([point.lon, point.lat]);
       (map.getSource(ACCURACY) as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: [circle(point, accuracyM)] });
+    },
+    hideUser() {
+      user?.remove();
+      user = null;
+      (map.getSource(ACCURACY) as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: [] });
     },
   };
 }
