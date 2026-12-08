@@ -1,0 +1,3 @@
+/* Texto del permiso de ubicación. Las dos claves llevan el mismo: ver Info.plist. */
+"NSLocationWhenInUseUsageDescription" = "La tua posizione viene usata solo sul tuo telefono, per mostrare dove ti trovi sulla mappa e quanto dista ogni luogo. Non viene salvata né inviata.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "La tua posizione viene usata solo sul tuo telefono, per mostrare dove ti trovi sulla mappa e quanto dista ogni luogo. Non viene salvata né inviata.";

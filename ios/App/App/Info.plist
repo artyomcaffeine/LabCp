@@ -4,12 +4,15 @@
 <dict>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
+	<!-- Texto en español por defecto; cada idioma en <idioma>.lproj/InfoPlist.strings. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Your location is used only on your phone to show where you are on the map and how far you are from each place. It is neither stored nor sent.</string>
+	<string>Tu ubicación se usa solo en tu teléfono, para mostrar dónde estás en el mapa y a qué distancia estás de cada lugar. No se guarda ni se envía.</string>
+	<!-- La app solo pide permiso mientras se usa, pero Apple exige esta clave porque la librería
+	     de @capacitor/geolocation puede pedir ubicación en segundo plano. Nunca se muestra. -->
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Your location is used only on your phone to show where you are on the map and how far you are from each place. It is neither stored nor sent.</string>
+	<string>Tu ubicación se usa solo en tu teléfono, para mostrar dónde estás en el mapa y a qué distancia estás de cada lugar. No se guarda ni se envía.</string>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>es</string>
 	<key>CFBundleDisplayName</key>
         <string>Catatumbo</string>
 	<key>CFBundleExecutable</key>

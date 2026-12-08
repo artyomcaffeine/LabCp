@@ -7,7 +7,7 @@ menu: false
 draft_translation: true
 ---
 
-*Zuletzt aktualisiert: 27. Oktober 2026.*
+*Zuletzt aktualisiert: 6. Dezember 2026.*
 
 ## Wir erheben keine personenbezogenen Daten
 
@@ -15,12 +15,12 @@ Dieser Führer, im Web und in der App für Android und iOS, verlangt keine Konte
 
 ### Was auf deinem Gerät gespeichert wird
 
-Nur **die Sprache, die du wählst**, damit der Führer beim nächsten Mal in dieser Sprache öffnet, und **die letzte Wettervorhersage**, die die Seite "Wetter und Standort" geladen hat, damit du sie offline sehen kannst. Beides wird auf deinem Handy oder in deinem Browser gespeichert (lokaler Speicher) und verlässt es nie. Es wird gelöscht, wenn du die Daten der App oder die Daten dieser Website in deinem Browser löschst.
+Nur **die Sprache, die du wählst**, damit der Führer beim nächsten Mal in dieser Sprache öffnet; **die letzte Wettervorhersage**, die die Seite "Wetter und Standort" geladen hat, damit du sie offline sehen kannst; und **die letzte Temperatur**, die unter der oberen Leiste steht, damit sie nicht auf jeder Seite neu abgefragt wird. Alles wird auf deinem Handy oder in deinem Browser gespeichert (lokaler Speicher) und verlässt es nie. Es wird gelöscht, wenn du die Daten der App oder die Daten dieser Website in deinem Browser löschst.
 
 ### Die App
 
 - Alle Texte, Fotos und Schriften sind in der App enthalten. Sie funktioniert offline und verbindet sich mit keinem unserer Server.
-- Nur die Seite "Wetter und Standort" nutzt das Internet (siehe unten).
+- Nur das aktuelle Wetter unter der oberen Leiste und die Seite "Wetter und Standort" nutzen das Internet (siehe unten).
 - Sie fragt nicht nach Zugriff auf deine Kamera, dein Mikrofon, deine Kontakte oder Fotos. Nach deinem Standort fragt sie nur, wenn du ihn nutzt (siehe unten).
 - Google Play und der App Store verarbeiten ihre eigenen Daten (Downloads, Zahlungen, Absturzberichte) nach ihren eigenen Datenschutzrichtlinien.
 
@@ -28,9 +28,9 @@ Nur **die Sprache, die du wählst**, damit der Führer beim nächsten Mal in die
 
 Die Website wird auf GitHub Pages gehostet. GitHub kann aus Sicherheitsgründen technische Daten zu jedem Besuch protokollieren, etwa die IP-Adresse. Mehr dazu in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-### Die Wettervorhersage
+### Das Wetter
 
-Wenn du "Wetter und Standort" öffnest, fragt dein Gerät bei [Open-Meteo](https://open-meteo.com/en/terms) die Vorhersage für einen festen Punkt am See ab, nicht für deinen Standort. Open-Meteo erhält die IP-Adresse deiner Verbindung, wie jede Website, mit der du dich verbindest. Andere Daten senden wir nicht.
+Dein Gerät fragt bei [Open-Meteo](https://open-meteo.com/en/terms) das Wetter für einen festen Punkt am See ab, nicht für deinen Standort: die aktuelle Temperatur, die auf jeder Seite unter der oberen Leiste steht, und die Vorhersage, wenn du "Wetter und Standort" öffnest. Open-Meteo erhält die IP-Adresse deiner Verbindung, wie jede Website, mit der du dich verbindest. Andere Daten senden wir nicht.
 
 ### Dein Standort
 

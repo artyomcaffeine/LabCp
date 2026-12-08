@@ -7,6 +7,9 @@ export const LANGS = ['es', 'en', 'de', 'fr', 'it'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';
 
+/* Idiomas cuyos textos de aquí son borradores: sus páginas llevan un aviso y no se indexan (lib/pages.ts). */
+export const DRAFT_LANGS: readonly Lang[] = ['de', 'fr', 'it'];
+
 /* Cada idioma se nombra a sí mismo, para que cada visitante reconozca el suyo. */
 export const LANG_NAMES: Record<Lang, string> = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano' };
 
@@ -17,7 +20,7 @@ const es = {
   'brand.tagline': 'El Faro del Zulia',
   'nav.aria': 'Navegación principal',
   'nav.lang': 'Idioma',
-  'menu.open': 'Abrir menú',
+  'menu.aria': 'Menú',
   'now.aria': 'Hora y tiempo en el Catatumbo',
   'hero.alt': 'Relámpagos sobre el agua del Lago de Maracaibo en la noche',
   'hero.title': 'Donde la noche',
@@ -100,6 +103,8 @@ const es = {
   'footer.logoTagline': 'Ecosistema tecnológico del relámpago',
   'top.label': 'Arriba',
   'picker.title': 'Elige tu idioma',
+  'draft.notice': 'Esta traducción es un borrador y puede contener errores.',
+  'notFound.title': 'Página no encontrada',
 };
 
 type UI = Record<keyof typeof es, string>;
@@ -111,7 +116,7 @@ const en: UI = {
   'brand.tagline': 'The Lighthouse of Zulia',
   'nav.aria': 'Main navigation',
   'nav.lang': 'Language',
-  'menu.open': 'Open menu',
+  'menu.aria': 'Menu',
   'now.aria': 'Time and weather at Catatumbo',
   'hero.alt': 'Lightning over the water of Lake Maracaibo at night',
   'hero.title': 'Where the night',
@@ -194,6 +199,8 @@ const en: UI = {
   'footer.logoTagline': 'Technology ecosystem of the lightning',
   'top.label': 'Top',
   'picker.title': 'Choose your language',
+  'draft.notice': 'This translation is a draft and may contain errors.',
+  'notFound.title': 'Page not found',
 };
 
 const de: UI = {
@@ -203,7 +210,7 @@ const de: UI = {
   'brand.tagline': 'Der Leuchtturm von Zulia',
   'nav.aria': 'Hauptnavigation',
   'nav.lang': 'Sprache',
-  'menu.open': 'Menü öffnen',
+  'menu.aria': 'Menü',
   'now.aria': 'Uhrzeit und Wetter am Catatumbo',
   'hero.alt': 'Blitze über dem Wasser des Maracaibo-Sees bei Nacht',
   'hero.title': 'Wo die Nacht',
@@ -286,6 +293,8 @@ const de: UI = {
   'footer.logoTagline': 'Technologie-Ökosystem des Blitzes',
   'top.label': 'Oben',
   'picker.title': 'Sprache wählen',
+  'draft.notice': 'Diese Übersetzung ist ein Entwurf und kann Fehler enthalten.',
+  'notFound.title': 'Seite nicht gefunden',
 };
 
 const fr: UI = {
@@ -295,7 +304,7 @@ const fr: UI = {
   'brand.tagline': 'Le Phare du Zulia',
   'nav.aria': 'Navigation principale',
   'nav.lang': 'Langue',
-  'menu.open': 'Ouvrir le menu',
+  'menu.aria': 'Menu',
   'now.aria': 'Heure et météo au Catatumbo',
   'hero.alt': 'Éclairs au-dessus des eaux du lac Maracaibo, la nuit',
   'hero.title': 'Là où la nuit',
@@ -378,6 +387,8 @@ const fr: UI = {
   'footer.logoTagline': 'Écosystème technologique de la foudre',
   'top.label': 'Haut',
   'picker.title': 'Choisissez votre langue',
+  'draft.notice': 'Cette traduction est un brouillon et peut contenir des erreurs.',
+  'notFound.title': 'Page introuvable',
 };
 
 const it: UI = {
@@ -387,7 +398,7 @@ const it: UI = {
   'brand.tagline': 'Il Faro dello Zulia',
   'nav.aria': 'Navigazione principale',
   'nav.lang': 'Lingua',
-  'menu.open': 'Apri il menu',
+  'menu.aria': 'Menu',
   'now.aria': 'Ora e meteo al Catatumbo',
   'hero.alt': 'Fulmini sulle acque del lago di Maracaibo, di notte',
   'hero.title': 'Dove la notte',
@@ -470,6 +481,8 @@ const it: UI = {
   'footer.logoTagline': 'Ecosistema tecnologico del fulmine',
   'top.label': 'Su',
   'picker.title': 'Scegli la tua lingua',
+  'draft.notice': 'Questa traduzione è una bozza e può contenere errori.',
+  'notFound.title': 'Pagina non trovata',
 };
 
 const UI_TEXT: Record<Lang, UI> = { es, en, de, fr, it };

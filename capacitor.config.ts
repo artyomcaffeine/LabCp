@@ -3,7 +3,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  /* Provisional: no se puede cambiar después de publicar en las tiendas. Ver PLAN.md. */
+  /* Provisional: no se puede cambiar después de publicar en las tiendas. */
   appId: 'com.catatumbodigital.guia',
   appName: 'Catatumbo',
   webDir: 'dist',

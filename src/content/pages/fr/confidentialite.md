@@ -7,7 +7,7 @@ menu: false
 draft_translation: true
 ---
 
-*Dernière mise à jour : 27 octobre 2026.*
+*Dernière mise à jour : 6 décembre 2026.*
 
 ## Nous ne collectons pas de données personnelles
 
@@ -15,12 +15,12 @@ Ce guide, sur le web et dans l'application pour Android et iOS, ne demande ni co
 
 ### Ce qui est enregistré sur votre appareil
 
-Seulement **la langue que vous choisissez**, pour ouvrir le guide dans cette langue la prochaine fois, et **les dernières prévisions météo** téléchargées par la page "Météo et localisation", pour les voir hors connexion. Elles sont enregistrées sur votre téléphone ou dans votre navigateur (stockage local) et n'en sortent jamais. Elles sont effacées quand vous effacez les données de l'application ou les données de ce site dans votre navigateur.
+Seulement **la langue que vous choisissez**, pour ouvrir le guide dans cette langue la prochaine fois ; **les dernières prévisions météo** téléchargées par la page "Météo et localisation", pour les voir hors connexion ; et **la dernière température** affichée sous la barre du haut, pour ne pas la redemander à chaque page. Elles sont enregistrées sur votre téléphone ou dans votre navigateur (stockage local) et n'en sortent jamais. Elles sont effacées quand vous effacez les données de l'application ou les données de ce site dans votre navigateur.
 
 ### L'application
 
 - Tous les textes, photos et polices sont dans l'application. Elle fonctionne hors connexion et ne se connecte à aucun de nos serveurs.
-- Seule la page "Météo et localisation" utilise internet (voir plus bas).
+- Seules la météo actuelle, sous la barre du haut, et la page "Météo et localisation" utilisent internet (voir plus bas).
 - Elle ne demande pas l'accès à votre appareil photo, à votre micro, à vos contacts ni à vos photos. Elle ne demande votre position que si vous l'utilisez (voir plus bas).
 - Google Play et l'App Store traitent leurs propres données (téléchargements, paiements, rapports de plantage) selon leurs propres politiques de confidentialité.
 
@@ -28,9 +28,9 @@ Seulement **la langue que vous choisissez**, pour ouvrir le guide dans cette lan
 
 Le site web est hébergé sur GitHub Pages. GitHub peut enregistrer des données techniques sur chaque visite, comme l'adresse IP, pour des raisons de sécurité. C'est expliqué dans la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 
-### Les prévisions météo
+### La météo
 
-Quand vous ouvrez "Météo et localisation", votre appareil demande à [Open-Meteo](https://open-meteo.com/en/terms) les prévisions pour un point fixe du lac, pas pour votre position. Open-Meteo reçoit l'adresse IP de votre connexion, comme tout site auquel vous vous connectez. Nous ne lui envoyons aucune autre donnée.
+Votre appareil demande à [Open-Meteo](https://open-meteo.com/en/terms) la météo d'un point fixe du lac, pas de votre position : la température actuelle, affichée sous la barre du haut sur toutes les pages, et les prévisions, quand vous ouvrez "Météo et localisation". Open-Meteo reçoit l'adresse IP de votre connexion, comme tout site auquel vous vous connectez. Nous ne lui envoyons aucune autre donnée.
 
 ### Votre position
 

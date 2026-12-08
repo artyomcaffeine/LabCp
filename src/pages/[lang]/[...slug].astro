@@ -1,29 +1,33 @@
 ---
 /* Una sola plantilla para todas las páginas Markdown de src/content/pages: banner, foto opcional, texto. */
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import HotelList from '../../components/HotelList.astro';
 import Today from '../../components/Today.astro';
-import { langOf, slugOf, type Page } from '../../lib/pages';
+import { FULL_WIDTHS } from '../../lib/images';
+import { Translation, allPages, assertTranslated, langOf, slugOf, type Page } from '../../lib/pages';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages');
+  const pages = await allPages();
+  assertTranslated(pages);
+
   return pages.map((page) => ({ params: { lang: langOf(page), slug: slugOf(page) }, props: { page } }));
 }
 
 const { page } = Astro.props as { page: Page };
 const lang = langOf(page);
-const { title, description, key, group, photo, photoAlt, photoCredit } = page.data;
+const { title, description, key, group, photo, photoAlt, photoCredit, draft_translation } = page.data;
+const translation = draft_translation ? Translation.Draft : Translation.Reviewed;
 const { Content } = await render(page);
 ---
-<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key}>
-  <PageHeader lang={lang} title={title} description={description} group={group} />
-  {photo && (
+<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key} translation={translation}>
+  <PageHeader lang={lang} title={title} description={description} group={group} translation={translation} />
+  {photo && photoCredit && (
     <figure class="ct-photo">
-      <Image src={photo} alt={photoAlt ?? ''} widths={[640, 1024, 1440, 1920]} sizes="100vw" format="webp" />
+      <Image src={photo} alt={photoAlt ?? ''} widths={FULL_WIDTHS} sizes="100vw" format="webp" />
       <figcaption class="mono-credit"><PhotoCredit credit={photoCredit} /></figcaption>
     </figure>
   )}

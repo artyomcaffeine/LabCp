@@ -243,6 +243,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .today-map .ct-legend { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
 .today-map .ct-legend ol { grid-template-columns: 1fr; }
 .today-map .ct-legend p { margin: 0; }
+/* El texto del lugar va en un <span> (un <button> no admite <p>): sin el estilo de número de .ct-legend li span. */
+.today-map .ct-legend .legend-text { font: inherit; color: inherit; }
 /* Cada lugar de la leyenda es un botón que centra el mapa en él. */
 .today-map .ct-legend li { display: block; }
 .today-map .ct-legend button { display: flex; gap: 11px; align-items: baseline; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -339,3 +341,25 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   .prose td:first-child { font-size: 20px; white-space: normal; }
   .to-top { right: calc(5px + env(safe-area-inset-right, 0px)); width: 60px; height: 60px; }
 }
+
+/* Aviso de traducción en borrador (DraftNotice.astro), bajo el resumen del banner o de la portada. */
+.draft-notice { margin-top: 18px; background: none; }
+
+/* Crédito de la foto de bienvenida, sobre la foto, como en .ct-photo (bundle.css). */
+.welcome-photo { position: relative; }
+.welcome-photo figcaption { position: absolute; bottom: 12px; right: 14px; left: 14px; text-align: right; color: var(--on-photo); }
+.welcome-photo figcaption a { color: var(--on-photo-link); }
+.credit-part { white-space: nowrap; }
+
+/* Solo para lectores de pantalla: fuera de la vista, pero se lee. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Sin JavaScript, el botón del menú no abre nada: en su lugar se ve el enlace al mapa del sitio (Topbar.astro).
+   Media query y no <noscript><style>: la CSP solo deja pasar los estilos de Astro. */
+@media (scripting: none) {
+  #menu-toggle { display: none; }
+}
+
+/* El atributo hidden siempre oculta, aunque la clase del elemento fije su display (.ct-button: inline-flex).
+   Si no, el botón «Mostrar mi ubicación» se ve antes de que el mapa cargue, y pulsarlo no hace nada. */
+[hidden] { display: none !important; }

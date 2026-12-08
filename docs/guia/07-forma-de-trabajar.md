@@ -2,35 +2,37 @@
 
 El código es la mitad del proyecto. La otra mitad es cómo se decide, se comprueba y se deja escrito. Así se trabajó en este repositorio.
 
-## 7.1 · Dos documentos que mandan
+## 7.1 · Dónde se deja escrito
 
-- **`CLAUDE.md`: las reglas.** Qué es el proyecto, qué entra en la fase actual y qué no, los comandos, cómo encaja todo y cómo añadir cosas (una página, un idioma). Lo leen las personas y también los asistentes de IA que trabajan en el repo. Si una regla cambia, se cambia aquí.
-- **`PLAN.md`: el plan vivo.** Las fases con casillas (`[ ]` / `[x]`), las **decisiones pendientes** y un **registro de decisiones** con fecha y motivo. Cuando alguien pregunta "¿por qué se hizo así?", la respuesta está en el registro.
+- **`README.md`: cómo se usa.** Los comandos, cómo editar el contenido, cómo se publica, lo pendiente y los créditos.
+- **`CLAUDE.md`: cómo se escribe el código.** Reglas de estilo y de mensajes de commit. Lo leen las personas y también los asistentes de IA que trabajan en el repo. Si una regla cambia, se cambia aquí.
+- **El historial de Git: por qué se hizo así.** Cada commit explica en su cuerpo qué cambia y por qué. Cuando alguien pregunta "¿por qué se hizo así?", la respuesta está en `git log` o `git blame`.
 
-Ejemplo real del registro:
+Dos decisiones del proyecto, con su motivo:
 
-| Fecha | Decisión | Motivo |
-|---|---|---|
-| 2026-10-25 | En la app, los enlaces internos terminan en `index.html`. | Capacitor sirve el `index.html` de la raíz para rutas sin extensión. Es el arreglo más pequeño y no toca la web. |
-| 2026-10-25 | Los enlaces externos se abren en el navegador del sistema, sin `@capacitor/browser`. | Capacitor ya lo hace solo en Android e iOS: una dependencia menos. |
+| Decisión | Motivo |
+|---|---|
+| En la app, los enlaces internos terminan en `index.html`. | Capacitor sirve el `index.html` de la raíz para rutas sin extensión. Es el arreglo más pequeño y no toca la web. |
+| Los enlaces externos se abren en el navegador del sistema, sin `@capacitor/browser`. | Capacitor ya lo hace solo en Android e iOS: una dependencia menos. |
 
 ## 7.2 · Pasos pequeños
 
 - Un cambio = una idea. Antes de hacerlo, explícalo en una frase sencilla.
 - Commits pequeños con un mensaje que diga **qué** y **por qué**. Si añades una dependencia, explica en el commit por qué hace falta.
-- Lo que no entra en la fase actual no se "deja preparado": se anota en `PLAN.md`.
+- Lo que no entra en la fase actual no se "deja preparado": se anota como pendiente.
 - Lo que no puedes verificar no se publica. Ejemplo: si un dato no se puede comprobar o descargar, la página muestra un aviso en vez de una cifra inventada.
 
 ## 7.3 · Verificar antes de dar algo por hecho
 
-No hay tests automáticos en este proyecto, así que la verificación es un hábito:
+Los tests automáticos (`tests/`) cubren `src/lib` y los componentes con lógica. GitHub Actions los pasa en cada pull request (`.github/workflows/ci.yml`). Lo demás se verifica a mano:
 
 1. `npm run check`: 0 errores.
-2. `npm run build`: la web compila. Mira los avisos.
-3. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 4 idiomas.
-4. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
-5. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
-6. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
+2. `npm test`: todos en verde. Si arreglas un fallo, primero escribe el test que lo reproduce.
+3. `npm run build`: la web compila. Mira los avisos.
+4. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
+5. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
+6. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
+7. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
 
 Cuando no puedas probar algo (por ejemplo, iOS sin Mac), dilo y anótalo como pendiente. "Debería funcionar" no es una verificación.
 
@@ -55,10 +57,10 @@ Cuando una herramienta se comporta raro, busca su código en `node_modules/` ant
 - [ ] Capacitor con `webDir: 'dist'`, build de app con `--mode app`, enlaces a `index.html`.
 - [ ] Icono y splash generados desde SVG; márgenes `safe-area` para la muesca.
 - [ ] Probado en modo avión en un teléfono real.
-- [ ] `CLAUDE.md` y `PLAN.md` al día, con las decisiones registradas.
+- [ ] `README.md` y `CLAUDE.md` al día; cada decisión explicada en su commit.
 
 ## Ejercicio final
 
-Añade un idioma nuevo (por ejemplo, italiano) a tu proyecto siguiendo la sección "Añadir cosas" de `CLAUDE.md`, y registra la decisión en `PLAN.md`.
+Añade un idioma nuevo (por ejemplo, portugués) a tu proyecto siguiendo el capítulo 3, y explica la decisión en el cuerpo del commit.
 
-**Comprobación:** `npm run check` sin errores, el selector de idioma muestra "IT", todas las páginas existen en `/it/…`, la web publicada y la app sin conexión las muestran, y el registro de decisiones tiene una línea nueva con fecha y motivo.
+**Comprobación:** `npm run check` y `npm test` sin errores, el selector de idioma muestra "PT", todas las páginas existen en `/pt/…`, la web publicada y la app sin conexión las muestran, y el commit dice qué cambia y por qué.

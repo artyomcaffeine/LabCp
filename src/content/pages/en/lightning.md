@@ -6,6 +6,9 @@ group: discover
 order: 1
 photo: ../../../assets/img/catatumbo-03.jpg
 photoAlt: A distant storm lights up the lake's horizon
+photoCredit:
+  text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
+  url: https://commons.wikimedia.org/wiki/User:Fernando_Flores
 ---
 
 ## A storm that returns almost every night

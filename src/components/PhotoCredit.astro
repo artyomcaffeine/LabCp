@@ -1,8 +1,12 @@
 ---
-/* Crédito de una foto. Por defecto, el de Fernando Flores (autor de la mayoría de las fotos de la guía, en
-   Wikimedia Commons); una página con foto de otro autor lo indica en su frontmatter (`photoCredit`). */
-interface Props { class?: string; credit?: { text: string; url: string } }
+/* Crédito de una foto: autor, fuente y licencia, con enlace a su ficha (lib/credits.ts).
+   Cada parte va entera en su línea: si no cabe, el texto se corta en " · ", no dentro de "CC BY-SA". */
+import type { Credit } from '../lib/credits';
+
+interface Props { class?: string; credit: Credit }
 const { class: cls, credit } = Astro.props;
-const { text, url } = credit ?? { text: 'Fernando Flores · Wikimedia Commons · CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/User:Fernando_Flores' };
+
+const SEPARATOR = ' · ';
+const parts = credit.text.split(SEPARATOR);
 ---
-<a class={cls} href={url} target="_blank" rel="noreferrer">{text}</a>
+<a class={cls} href={credit.url} target="_blank" rel="noreferrer">{parts.map((part, i) => <>{i > 0 && SEPARATOR}<span class="credit-part">{part}</span></>)}</a>

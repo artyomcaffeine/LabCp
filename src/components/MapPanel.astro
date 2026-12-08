@@ -1,0 +1,245 @@
+---
+/* "¿Dónde estás?": un mapa con los lugares de la excursión y, si lo pides, tu posición precisa y la distancia hasta
+   cada lugar. Usa Liberty, el estilo por defecto de OpenFreeMap (OpenStreetMap). Sin conexión se ve un contorno
+   simplificado del lago y la costa que va dentro del sitio (src/assets/map/lago.json, de Natural Earth), en los colores
+   de Liberty. MapLibre pesa: se carga solo cuando el mapa entra en pantalla.
+   La ubicación solo se pide al pulsar el botón y no se guarda ni se envía. En la app la pide @capacitor/geolocation
+   (con los permisos nativos); en la web, el mismo plugin usa la del navegador. Sin JavaScript solo se ve un aviso.
+
+     MapPanel.astro ──▶ lib/map.ts      ──▶ MapLibre, OpenFreeMap (o lago.json, sin conexión)
+                    ──▶ lib/location.ts ──▶ @capacitor/geolocation
+                    ──▶ lib/geo.ts          distancia y rumbo */
+import Icon from './Icon.astro';
+import { CONGO_MIRADOR } from '../lib/lake';
+import { useTranslations, type Lang, type UIKey } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+/* Los textos que usa el script del navegador. */
+const KEYS: UIKey[] = ['today.locating', 'today.denied', 'today.unavailable', 'today.dirs', 'today.locate', 'today.recenter',
+  'today.accuracy', 'today.mapOffline', 'today.mapError', 'today.zoomIn', 'today.zoomOut', 'today.credits',
+  'today.gestureTouch', 'today.gestureWheel', 'today.gestureMac'];
+const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
+/* Lugares de referencia (OpenStreetMap; por confirmar sobre el terreno). */
+const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
+  { name: 'Puerto Concha', role: 'today.pier', lat: 9.0336, lon: -71.7502 },
+  { name: 'Congo Mirador', role: 'today.stilts', ...CONGO_MIRADOR },
+  { name: 'Ologá', role: 'today.stilts', lat: 9.4316, lon: -71.8350 },
+  { name: 'Santa Bárbara del Zulia', role: 'today.town', lat: 8.9995, lon: -71.9075 },
+  /* Punto aproximado: un tramo del caño La Maroma cerca de Concha (OSM no tiene el embarcadero). */
+  { name: 'Puerto La Maroma', role: 'today.pier', lat: 9.0615, lon: -71.7300 },
+  /* El río es largo: se marca su delta junto al lago ("Delta del Escalante" en OSM). */
+  { name: 'Río Escalante', role: 'today.delta', lat: 9.2173, lon: -71.7627 },
+  /* El pueblo de Encontrados, a orillas del Catatumbo (OSM no tiene el puerto aparte). */
+  { name: 'Puerto Encontrados', role: 'today.pier', lat: 9.0597, lon: -72.2351 },
+];
+---
+<article class="ct-panel today-map" data-map data-lang={lang} data-t={JSON.stringify(text)}>
+  <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('today.you')}</span><Icon name="compass" size={20} /></div>
+  <h2 class="ct-panel-title display-panel">{t('today.distance')}</h2>
+  <div class="ct-map"><div class="today-map-canvas" data-map-canvas><p class="copy-small">{t('today.mapNojs')}</p></div></div>
+  <div class="ct-map-controls">
+    <span role="status" data-map-status>{t('today.private')}</span>
+    <button class="ct-button mono-action" type="button" data-locate hidden>{t('today.locate')}</button>
+  </div>
+  <div class="ct-legend">
+    <p class="ct-index mono-eyebrow">{t('today.places')}</p>
+    <ol>
+      {PLACES.map((p, i) => (
+        <li data-lat={p.lat} data-lon={p.lon} data-name={p.name}>
+          <button type="button">
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <span class="legend-text"><strong>{p.name}</strong> {t(p.role)}<small data-away></small></span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+</article>
+
+<script>
+  import { DEFAULT_LANG } from '../i18n/ui';
+  import { Basemap } from '../lib/basemap';
+  import { distanceKm, heading, type Point } from '../lib/geo';
+  import { CONGO_MIRADOR } from '../lib/lake';
+  import { LocateError, followFix, type Fix } from '../lib/location';
+  import { createMap, type MapPlace, type TourMap } from '../lib/map';
+
+  type Text = Record<string, string>;
+
+  /* Un lugar de la leyenda: su botón y dónde va la distancia. */
+  interface Place extends MapPlace { button: HTMLButtonElement; away: HTMLElement }
+
+  /* Zoom al pulsar un lugar y al encontrarte. */
+  const PLACE_ZOOM = 12;
+  const ME_ZOOM = 13;
+
+  /* Más lejos que esto de Congo Mirador, el mapa va a tu posición en vez de encuadrarte con los lugares. */
+  const FAR_KM = 400;
+
+  /* MapLibre empieza a descargarse cuando al mapa le falta esto para entrar en pantalla. */
+  const PRELOAD_MARGIN = '300px';
+
+  /* El mapa con los lugares y, si lo pides, tu posición y la distancia a cada lugar. */
+  function initMap(panel: HTMLElement, t: Text, lang: string) {
+    const canvas = panel.querySelector<HTMLElement>('[data-map-canvas]')!;
+    const button = panel.querySelector<HTMLButtonElement>('[data-locate]')!;
+    const note = panel.querySelector<HTMLElement>('[data-map-status]')!;
+    const privacy = note.textContent ?? '';
+
+    const places: Place[] = [...panel.querySelectorAll<HTMLElement>('[data-lat]')].map((li, i) => ({
+      button: li.querySelector('button')!,
+      away: li.querySelector<HTMLElement>('[data-away]')!,
+      name: li.dataset.name!,
+      number: String(i + 1).padStart(2, '0'),
+      lon: Number(li.dataset.lon),
+      lat: Number(li.dataset.lat),
+    }));
+
+    const dirs = t['today.dirs'].split(' ');
+    const km = new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 });
+    const meters = new Intl.NumberFormat(lang, { style: 'unit', unit: 'meter', maximumFractionDigits: 0 });
+    let basemap: Basemap = Basemap.Online;
+
+    /* El aviso bajo el mapa, con "mapa sin conexión" detrás cuando el estilo es el de respaldo. */
+    function say(message: string) {
+      const offline = basemap === Basemap.Offline ? t['today.mapOffline'] : '';
+      note.textContent = [message, offline].filter(Boolean).join(' ');
+    }
+
+    /* Hasta dónde está un lugar desde tu posición. Ej.: 850 m, o 12,4 km · NO. */
+    function away(here: Point, place: Place) {
+      const distance = distanceKm(here, place);
+      if (distance < 1) {
+        return meters.format(Math.round(distance * 1000));
+      }
+
+      return `${km.format(distance)} · ${heading(here, place, dirs)}`;
+    }
+
+    /* En el teléfono la leyenda va debajo del mapa: si el mapa no se ve entero, lo trae a la pantalla. */
+    function reveal() {
+      const box = canvas.getBoundingClientRect();
+      if (box.top >= 0 && box.bottom <= innerHeight) {
+        return;
+      }
+
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      canvas.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    }
+
+    /* La leyenda: cada lugar centra el mapa en él. */
+    function bindLegend(map: TourMap) {
+      for (const p of places) {
+        p.button.addEventListener('click', () => {
+          places.forEach((q) => q.button.removeAttribute('aria-current'));
+          p.button.setAttribute('aria-current', 'true');
+          map.flyTo(p, PLACE_ZOOM);
+          reveal();
+        });
+      }
+    }
+
+    /* Tu posición: se pide al pulsar el botón y se sigue mientras la página está abierta. */
+    function bindLocate(map: TourMap) {
+      let here: Point | null = null;
+
+      /* La primera vez: si estás lejos del lago, el mapa va a ti; si no, te encuadra con los lugares. */
+      function frame(point: Point) {
+        if (distanceKm(point, CONGO_MIRADOR) > FAR_KM) {
+          map.flyTo(point, PLACE_ZOOM);
+          return;
+        }
+
+        map.fit([point, ...places], ME_ZOOM);
+      }
+
+      /* Cada lectura: mueve tu punto y su círculo, y actualiza la precisión y las distancias. */
+      function update(fix: Fix) {
+        const first = !here;
+        here = { lon: fix.lon, lat: fix.lat };
+
+        map.showUser(here, fix.accuracy);
+        say(`${t['today.accuracy']}: ± ${meters.format(Math.round(fix.accuracy))}`);
+
+        for (const p of places) {
+          p.away.textContent = away(here, p);
+        }
+
+        if (!first) {
+          return;
+        }
+
+        button.textContent = t['today.recenter'];
+        frame(here);
+      }
+
+      function fail(error: LocateError) {
+        say(error === LocateError.Denied ? t['today.denied'] : t['today.unavailable']);
+        button.disabled = false;
+      }
+
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        if (here) {
+          map.flyTo(here, Math.max(map.zoom(), ME_ZOOM));
+          return;
+        }
+
+        button.disabled = true;
+        say(t['today.locating']);
+        await followFix((fix) => {
+          button.disabled = false;
+          update(fix);
+        }, fail);
+      });
+    }
+
+    async function start() {
+      let map: TourMap;
+
+      try {
+        map = await createMap(canvas, places, {
+          zoomIn: t['today.zoomIn'], zoomOut: t['today.zoomOut'], credits: t['today.credits'],
+          gestureTouch: t['today.gestureTouch'], gestureWheel: t['today.gestureWheel'], gestureMac: t['today.gestureMac'],
+        });
+      } catch {
+        canvas.textContent = t['today.mapError'];
+        return;
+      }
+
+      basemap = map.basemap;
+      if (basemap === Basemap.Offline) {
+        say(privacy);
+      }
+
+      bindLegend(map);
+      bindLocate(map);
+    }
+
+    /* MapLibre pesa: solo se descarga cuando el mapa está a punto de verse. */
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((e) => e.isIntersecting)) {
+        return;
+      }
+
+      observer.disconnect();
+      start();
+    }, { rootMargin: PRELOAD_MARGIN }).observe(panel);
+  }
+
+  function init() {
+    const panel = document.querySelector<HTMLElement>('[data-map]');
+    if (!panel) {
+      return;
+    }
+
+    const t: Text = JSON.parse(panel.dataset.t ?? '{}');
+    const lang = panel.dataset.lang ?? DEFAULT_LANG;
+
+    initMap(panel, t, lang);
+  }
+
+  init();
+</script>

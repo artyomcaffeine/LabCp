@@ -1,24 +1,28 @@
 /* El pronóstico de las próximas noches en Congo Mirador, para la página "Tiempo y ubicación".
 
      Open-Meteo ──fetchOutlook()──▶ localStorage (ct.forecast) ──savedOutlook()──┐
+    (lib/open-meteo.ts)              (lib/storage.ts)                             │
           │                                                                     ▼
           └──────────────── nights(): una Night por noche ───────────▶ Outlook { at, nights }
 
    Sin conexión, savedOutlook() devuelve el último descargado, con su fecha. */
-import { CONGO_MIRADOR, ZONE } from './lake';
+import { ZONE } from './lake';
+import { openMeteo } from './open-meteo';
+import { load, save } from './storage';
 import { isStorm } from './wmo';
 
+/* Lo que se pide a Open-Meteo: datos por hora, la puesta de sol, ayer y los 8 días siguientes. */
 const DAYS = 8;
-const API = `https://api.open-meteo.com/v1/forecast?latitude=${CONGO_MIRADOR.lat}&longitude=${CONGO_MIRADOR.lon}`
-  + `&hourly=weather_code,cape,precipitation_probability,wind_speed_10m&daily=sunset`
-  + `&timezone=${encodeURIComponent(ZONE)}&forecast_days=${DAYS}`;
+const HOURLY = ['weather_code', 'cape', 'precipitation_probability', 'wind_speed_10m'] as const;
+const QUERY = { hourly: HOURLY.join(','), daily: 'sunset', past_days: 1, forecast_days: DAYS };
 
 const STORE = 'ct.forecast';
-const TIMEOUT_MS = 15000;
 
-/* Una noche va de las 18:00 a las 05:59 del día siguiente, en hora del lago (la de la respuesta). */
+/* Una noche va de las 18:00 a las 05:59 del día siguiente, en hora del lago (la de la respuesta).
+   past_days=1 trae la de ayer: entre las 00:00 y las 05:59 sigue en curso. */
 const NIGHT_START = '18:00';
 const NIGHT_HOURS = 12;
+const NIGHT_END_MS = 6 * 60 * 60 * 1000;
 const NIGHTS = 7;
 
 /* Tormenta: es una estimación, no un pronóstico de rayos.
@@ -37,7 +41,7 @@ export type Storm = (typeof Storm)[keyof typeof Storm];
 /* Una noche: fecha (2026-11-09), tormenta, lluvia (%) y viento (km/h) máximos, y la puesta de sol (18:21). */
 export interface Night { date: string; storm: Storm; rain: number; wind: number; sunset: string }
 
-/* Las noches de hoy en adelante y cuándo se descargó el pronóstico (ms). */
+/* Las noches desde esta noche y cuándo se descargó el pronóstico (ms). */
 export interface Outlook { at: number; nights: Night[] }
 
 type Forecast = {
@@ -46,13 +50,20 @@ type Forecast = {
 };
 interface Saved { at: number; data: Forecast }
 
-/* La fecha de hoy en el lago, en el formato de la respuesta: 2026-11-09. */
-function today(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date());
+/* La fecha de la noche de esta noche en el lago, en el formato de la respuesta: 2026-11-09.
+   Es la de hace 6 horas: hasta las 05:59 sigue siendo la noche de ayer.
+     10-nov 02:30 → 2026-11-09     10-nov 15:00 → 2026-11-10 */
+function tonight(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date(Date.now() - NIGHT_END_MS));
 }
 
-export function isToday(date: string) {
-  return date === today();
+export function isTonight(date: string) {
+  return date === tonight();
+}
+
+/* Cuándo se descargó el pronóstico, para "Actualizado: …", en hora del lago como el resto del panel. Ej.: 7 dic, 15:00. */
+export function updatedAt(at: number, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(at);
 }
 
 function stormOf(cape: number, rain: number): Storm {
@@ -67,10 +78,10 @@ function stormOf(cape: number, rain: number): Storm {
   return Storm.Low;
 }
 
-/* Las noches del pronóstico, desde hoy. Se salta las que ya pasaron o no tienen sus 12 horas completas. */
+/* Las noches del pronóstico, desde esta noche. Se salta las que ya pasaron o no tienen sus 12 horas completas. */
 function nights(f: Forecast): Night[] {
   const h = f.hourly;
-  const from = today();
+  const from = tonight();
   const out: Night[] = [];
 
   for (const [d, date] of f.daily.time.entries()) {
@@ -92,43 +103,36 @@ function nights(f: Forecast): Night[] {
   return out.slice(0, NIGHTS);
 }
 
+/* Una respuesta con todas las series que lee nights(). */
 function valid(data: unknown): data is Forecast {
   const f = data as Forecast | null;
-  return Array.isArray(f?.hourly?.time) && Array.isArray(f?.daily?.time);
+  const hourly = ['time', ...HOURLY].every((k) => Array.isArray(f?.hourly?.[k as keyof Forecast['hourly']]));
+
+  return hourly && Array.isArray(f?.daily?.time) && Array.isArray(f?.daily?.sunset);
 }
+
+const isSaved = (value: unknown): value is Saved =>
+  typeof (value as Saved | null)?.at === 'number' && valid((value as Saved).data);
 
 /* El último pronóstico guardado, o null si no hay. */
 export function savedOutlook(): Outlook | null {
-  try {
-    const saved: Saved | null = JSON.parse(localStorage.getItem(STORE) ?? 'null');
-    if (!valid(saved?.data)) {
-      return null;
-    }
-
-    return { at: saved.at, nights: nights(saved.data) };
-  } catch {
+  const saved = load(STORE, isSaved);
+  if (!saved) {
     return null;
   }
+
+  return { at: saved.at, nights: nights(saved.data) };
 }
 
 /* Descarga el pronóstico y lo guarda. Lanza un error si no hay conexión o la respuesta no sirve. */
 export async function fetchOutlook(): Promise<Outlook> {
-  const res = await fetch(API, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-  if (!res.ok) {
-    throw new Error(`Open-Meteo ${res.status}`);
-  }
-
-  const data = await res.json();
+  const data = await openMeteo(QUERY);
   if (!valid(data)) {
     throw new Error('Open-Meteo: respuesta inesperada');
   }
 
   const saved: Saved = { at: Date.now(), data };
-  try {
-    localStorage.setItem(STORE, JSON.stringify(saved));
-  } catch {
-    /* Sin almacenamiento: se muestra igual, pero no se guarda. */
-  }
+  save(STORE, saved);
 
   return { at: saved.at, nights: nights(data) };
 }

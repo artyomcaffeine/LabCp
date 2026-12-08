@@ -6,7 +6,7 @@ order: 99
 menu: false
 ---
 
-*Last updated: 27 October 2026.*
+*Last updated: 6 December 2026.*
 
 ## We don't collect personal data
 
@@ -14,12 +14,12 @@ This guide, on the web and in the app for Android and iOS, has no accounts or si
 
 ### What is stored on your device
 
-Only **the language you choose**, so the guide opens in that language next time, and **the last weather forecast** downloaded by the "Weather and location" page, so you can see it offline. They are stored on your phone or in your browser (local storage) and never leave it. They are deleted when you clear the app's data or this site's data in your browser.
+Only **the language you choose**, so the guide opens in that language next time; **the last weather forecast** downloaded by the "Weather and location" page, so you can see it offline; and **the last temperature** shown below the top bar, so it is not requested again on every page. They are stored on your phone or in your browser (local storage) and never leave it. They are deleted when you clear the app's data or this site's data in your browser.
 
 ### The app
 
 - All texts, photos and fonts are inside the app. It works offline and does not connect to any server of ours.
-- Only the "Weather and location" page uses the internet (see below).
+- Only the current weather, below the top bar, and the "Weather and location" page use the internet (see below).
 - It does not ask for access to your camera, microphone, contacts or photos. It asks for your location only if you use it (see below).
 - Google Play and the App Store handle their own data (downloads, payments, crash reports) under their own privacy policies.
 
@@ -27,9 +27,9 @@ Only **the language you choose**, so the guide opens in that language next time,
 
 The website is hosted on GitHub Pages. GitHub may log technical data about each visit, such as the IP address, for security reasons. This is explained in the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-### The weather forecast
+### The weather
 
-When you open "Weather and location", your device asks [Open-Meteo](https://open-meteo.com/en/terms) for the forecast for a fixed point on the lake, not for your location. Open-Meteo receives your connection's IP address, as does any website you connect to. We send it no other data.
+Your device asks [Open-Meteo](https://open-meteo.com/en/terms) for the weather at a fixed point on the lake, not at your location: the current temperature, shown below the top bar on every page, and the forecast, when you open "Weather and location". Open-Meteo receives your connection's IP address, as does any website you connect to. We send it no other data.
 
 ### Your location
 

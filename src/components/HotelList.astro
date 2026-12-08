@@ -1,25 +1,20 @@
 ---
 /* Hoteles y posadas (src/content/hotels.yaml), al final de la página con key 'lodging'.
    Ordenados por pueblo y nombre. Estilos: .tours en site.css. */
-import { getCollection } from 'astro:content';
 import { useTranslations, type Lang } from '../i18n/ui';
+import { hotelsIn, telUrl } from '../lib/hotels';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const hotels = (await getCollection('hotels')).sort((a, b) =>
-  a.data.town.localeCompare(b.data.town, lang) || a.data.name.localeCompare(b.data.name, lang));
+const hotels = await hotelsIn(lang);
 
 const usd = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-
-/* Prefijo internacional de Venezuela: sustituye el 0 inicial al marcar desde fuera (0414-… → +58414…). */
-const VE_PREFIX = '+58';
-const telHref = (phone: string) => `tel:${VE_PREFIX}${phone.replace(/\D/g, '').replace(/^0/, '')}`;
 ---
 <h2>{t('hotels.title')}</h2>
 <ul class="tours">
-  {hotels.map(({ data }) => (
+  {hotels.map((data) => (
     <li>
       <h3>{data.name}</h3>
       <p>{data.address}, {data.town}</p>
@@ -27,7 +22,7 @@ const telHref = (phone: string) => `tel:${VE_PREFIX}${phone.replace(/\D/g, '').r
       <p class="tour-meta">
         {[
           data.priceUsd && `${t('hotels.price')}: ${usd.format(data.priceUsd)}`,
-          data.phone && <a href={telHref(data.phone)}>{data.phone}</a>,
+          data.phone && <a href={telUrl(data.phone)}>{data.phone}</a>,
         ].filter(Boolean).map((item, i) => <>{i > 0 && ' · '}{item}</>)}
       </p>
     </li>

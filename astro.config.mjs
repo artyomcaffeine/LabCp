@@ -7,7 +7,7 @@ import { photoRows } from './src/lib/photo-rows.ts';
    así que no hay que editar nada aquí. Sin la variable, el sitio se compila para la raíz (/),
    que es lo que necesitan el hosting final y la app.
    Solo el usuario va en minúsculas (el dominio github.io siempre lo está): la ruta del repo
-   distingue mayúsculas, así que se deja tal cual (/LabCatatumboProject/). */
+   distingue mayúsculas, así que se deja tal cual (/LabCp/). */
 const pages = process.env.PUBLIC_DEPLOY_TARGET === 'pages';
 const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
 
@@ -17,10 +17,28 @@ export default defineConfig({
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
   /* Fotos de las páginas Markdown al lado del texto, alternando de lado (src/lib/photo-rows.ts). */
-  markdown: { processor: satteri({ hastPlugins: [photoRows] }) },
+  /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
+     bloquearía. */
+  markdown: { processor: satteri({ hastPlugins: [photoRows] }), syntaxHighlight: false },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en', 'de', 'fr', 'it'],
     routing: { prefixDefaultLocale: true },
+  },
+  /* Content-Security-Policy en un <meta> de cada página: GitHub Pages y la app no permiten cabeceras.
+     Astro añade los hashes de sus scripts y estilos; nada más puede ejecutarse, aunque llegue por
+     innerHTML. Fuera del sitio solo se piden el mapa (OpenFreeMap) y el tiempo (Open-Meteo).
+     data: y blob: son los iconos de los controles y las imágenes internas de MapLibre. */
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "connect-src 'self' https://tiles.openfreemap.org https://api.open-meteo.com",
+        "img-src 'self' data: blob:",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ],
+    },
   },
 });

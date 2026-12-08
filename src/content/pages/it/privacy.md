@@ -7,7 +7,7 @@ menu: false
 draft_translation: true
 ---
 
-*Ultimo aggiornamento: 27 ottobre 2026.*
+*Ultimo aggiornamento: 6 dicembre 2026.*
 
 ## Non raccogliamo dati personali
 
@@ -15,12 +15,12 @@ Questa guida, sul web e nell'app per Android e iOS, non ha account né registraz
 
 ### Che cosa viene salvato sul tuo dispositivo
 
-Solo **la lingua che scegli**, perché la guida si apra in quella lingua la volta successiva, e **le ultime previsioni meteo** scaricate dalla pagina "Meteo e posizione", per poterle vedere offline. Sono salvate sul tuo telefono o nel tuo browser (memoria locale) e non ne escono mai. Vengono cancellate quando elimini i dati dell'app o i dati di questo sito nel browser.
+Solo **la lingua che scegli**, perché la guida si apra in quella lingua la volta successiva; **le ultime previsioni meteo** scaricate dalla pagina "Meteo e posizione", per poterle vedere offline; e **l'ultima temperatura** mostrata sotto la barra in alto, per non richiederla a ogni pagina. Sono salvate sul tuo telefono o nel tuo browser (memoria locale) e non ne escono mai. Vengono cancellate quando elimini i dati dell'app o i dati di questo sito nel browser.
 
 ### L'app
 
 - Tutti i testi, le foto e i caratteri sono dentro l'app. Funziona offline e non si collega a nessun nostro server.
-- Solo la pagina "Meteo e posizione" usa internet (vedi sotto).
+- Solo il meteo attuale, sotto la barra in alto, e la pagina "Meteo e posizione" usano internet (vedi sotto).
 - Non chiede accesso a fotocamera, microfono, contatti o foto. Chiede la tua posizione solo se la usi (vedi sotto).
 - Google Play e l'App Store gestiscono i propri dati (download, pagamenti, segnalazioni di errori) secondo le proprie informative sulla privacy.
 
@@ -28,9 +28,9 @@ Solo **la lingua che scegli**, perché la guida si apra in quella lingua la volt
 
 Il sito è ospitato su GitHub Pages. GitHub può registrare dati tecnici di ogni visita, come l'indirizzo IP, per motivi di sicurezza. Lo spiega l'[informativa sulla privacy di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-### Le previsioni meteo
+### Il meteo
 
-Quando apri "Meteo e posizione", il tuo dispositivo chiede a [Open-Meteo](https://open-meteo.com/en/terms) le previsioni per un punto fisso sul lago, non per la tua posizione. Open-Meteo riceve l'indirizzo IP della tua connessione, come qualsiasi sito a cui ti colleghi. Non gli inviamo nessun altro dato.
+Il tuo dispositivo chiede a [Open-Meteo](https://open-meteo.com/en/terms) il meteo di un punto fisso sul lago, non della tua posizione: la temperatura attuale, mostrata sotto la barra in alto in tutte le pagine, e le previsioni, quando apri "Meteo e posizione". Open-Meteo riceve l'indirizzo IP della tua connessione, come qualsiasi sito a cui ti colleghi. Non gli inviamo nessun altro dato.
 
 ### La tua posizione
 

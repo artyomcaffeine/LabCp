@@ -1,9 +1,12 @@
-# Builds the site and publishes the client preview on GitHub Pages on every push to main.
+# Builds the site and publishes the client preview on GitHub Pages after CI passes on main,
+# so a push that fails its checks or tests is never published.
 # One-time setup on GitHub: Settings → Pages → Source: GitHub Actions.
 name: Deploy preview to GitHub Pages
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -12,11 +15,22 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time: a newer push waits for the running deploy instead of racing it,
+# and replaces any older run still waiting. Not cancelled midway, so Pages is never half-published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
+    # After CI: only when it passed, and only for pushes (not pull requests from a branch named main).
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The commit CI tested, not whatever main points to now.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: withastro/action@v6
         with:
           node-version: 24

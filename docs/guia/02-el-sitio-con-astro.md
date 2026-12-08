@@ -19,7 +19,7 @@ Astro genera HTML a partir de componentes (`.astro`) y de Markdown. Por defecto 
    npm i -D @astrojs/check typescript@^6
    ```
 
-   En este proyecto `typescript` se mantiene en `^6`, porque `@astrojs/check` 0.9.x no funciona con TypeScript 7. Cuando una herramienta tiene un límite de versión así, anótalo en `CLAUDE.md` o en el `README.md`.
+   En este proyecto `typescript` se mantiene en `^6`, porque `@astrojs/check` 0.9.x no funciona con TypeScript 7. Cuando una herramienta tiene un límite de versión así, anótalo en el `README.md`.
 
 3. Deja los scripts como en `package.json` del ejemplo:
 

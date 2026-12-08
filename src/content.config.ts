@@ -27,11 +27,12 @@ const pages = defineCollection({
     /* Foto opcional que se muestra bajo el banner de la página. */
     photo: image().optional(),
     photoAlt: z.string().optional(),
-    /* Crédito de esa foto si no es de Fernando Flores (el crédito por defecto, components/PhotoCredit.astro). */
+    /* Crédito de esa foto (autor, fuente y licencia, y su ficha). Obligatorio si hay foto. */
     photoCredit: z.object({ text: z.string(), url: z.url() }).optional(),
     /* true mientras una traducción espera la revisión de un hablante nativo. */
     draft_translation: z.boolean().optional(),
-  }).refine((d) => !d.menu || d.group, { message: 'Las páginas del menú necesitan `group`.', path: ['group'] }),
+  }).refine((d) => !d.menu || d.group, { message: 'Las páginas del menú necesitan `group`.', path: ['group'] })
+    .refine((d) => !d.photo || d.photoCredit, { message: 'Una foto necesita `photoCredit`.', path: ['photoCredit'] }),
 });
 
 /* Hoteles y posadas cerca del embarcadero: una lista para los 5 idiomas, en src/content/hotels.yaml.

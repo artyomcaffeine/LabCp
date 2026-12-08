@@ -3,10 +3,11 @@
    página y su resumen, sobre su propio título como marca de agua enorme en la franja nocturna. */
 import { useTranslations, type Lang } from '../i18n/ui';
 import type { Group } from '../lib/groups';
-import { groupUrl, homeUrl } from '../lib/pages';
+import { Translation, groupUrl, homeUrl, translationOf } from '../lib/pages';
+import DraftNotice from './DraftNotice.astro';
 
-interface Props { lang: Lang; title: string; description: string; group?: Group }
-const { lang, title, description, group } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; group?: Group; translation?: Translation }
+const { lang, title, description, group, translation } = Astro.props;
 const t = useTranslations(lang);
 ---
 <header class="page-head" data-theme="night">
@@ -20,4 +21,5 @@ const t = useTranslations(lang);
   </nav>
   <h1 class="page-title display-section">{title}</h1>
   <p class="page-lead copy-lead">{description}</p>
+  {translationOf(lang, translation) === Translation.Draft && <DraftNotice lang={lang} />}
 </header>

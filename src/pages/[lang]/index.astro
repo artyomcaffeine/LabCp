@@ -11,8 +11,10 @@ import { Image } from 'astro:assets';
 import palmsImage from '../../assets/img/catatumbo-02.jpg';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import { LANGS, useTranslations, type Lang, type UIKey } from '../../i18n/ui';
+import { FERNANDO_FLORES } from '../../lib/credits';
 import { navIn, pageUrl, urlOf, type PageKey } from '../../lib/pages';
 
 export function getStaticPaths() {
@@ -62,6 +64,7 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
       </div>
       <figure class="welcome-photo">
         <Image src={palmsImage} alt={t('welcome.photoAlt')} widths={[420, 640, 900]} sizes="(max-width: 650px) 100vw, 34vw" format="webp" />
+        <figcaption class="mono-credit"><PhotoCredit credit={FERNANDO_FLORES} /></figcaption>
       </figure>
       <div class="welcome-copy">
         <p class="ct-body copy-body">{t('welcome.body')}</p>

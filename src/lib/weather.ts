@@ -1,15 +1,14 @@
 /* El tiempo de ahora mismo en Congo Mirador (Open-Meteo), para el widget de la barra superior.
    Guarda la última lectura en localStorage (ct.now) y no vuelve a pedirla hasta pasados 15 minutos,
    así navegar entre páginas no repite la petición. */
-import { CONGO_MIRADOR, ZONE } from './lake';
+import { openMeteo } from './open-meteo';
+import { load, save } from './storage';
 import { isStorm } from './wmo';
 
-const API = `https://api.open-meteo.com/v1/forecast?latitude=${CONGO_MIRADOR.lat}&longitude=${CONGO_MIRADOR.lon}`
-  + `&current=temperature_2m,is_day,weather_code&timezone=${encodeURIComponent(ZONE)}`;
+const QUERY = { current: 'temperature_2m,is_day,weather_code' };
 
 const STORE = 'ct.now';
 const FRESH_MS = 15 * 60 * 1000;
-const TIMEOUT_MS = 15000;
 
 /* Qué icono va junto a la temperatura. El valor es el data-sky del icono en NowWidget. */
 const SKY = { Day: 'day', Night: 'night', Storm: 'storm' } as const;
@@ -18,18 +17,20 @@ export type Sky = (typeof SKY)[keyof typeof SKY];
 export interface Now { temp: number; sky: Sky }
 interface Saved { at: number; now: Now }
 
+/* Una lectura guardada entera: una vieja o dañada se pide de nuevo, no se muestra como "NaN °C". */
+function isSaved(value: unknown): value is Saved {
+  const saved = value as Saved | null;
+  return typeof saved?.at === 'number' && typeof saved.now?.temp === 'number' && Object.values(SKY).includes(saved.now.sky);
+}
+
 /* La lectura guardada, si tiene menos de 15 minutos. */
 function cached(): Now | null {
-  try {
-    const saved: Saved | null = JSON.parse(localStorage.getItem(STORE) ?? 'null');
-    if (!saved || Date.now() - saved.at > FRESH_MS) {
-      return null;
-    }
-
-    return saved.now;
-  } catch {
+  const saved = load(STORE, isSaved);
+  if (!saved || Date.now() - saved.at > FRESH_MS) {
     return null;
   }
+
+  return saved.now;
 }
 
 function skyOf(code: number, isDay: number): Sky {
@@ -43,6 +44,14 @@ function skyOf(code: number, isDay: number): Sky {
 /* Petición en curso: si se pide otra vez antes de que responda, se reutiliza en vez de repetirla. */
 let pending: Promise<Now | null> | null = null;
 
+/* Tras un fallo no se vuelve a pedir hasta pasados 5 minutos: el widget pregunta cada minuto, y sin conexión
+   cada intento podría esperar hasta 15 s. */
+const RETRY_MS = 5 * 60 * 1000;
+let retryAt = 0;
+
+/* El navegador sabe que no hay red (modo avión, sin wifi). Si no lo sabe, se intenta. */
+const offline = () => globalThis.navigator?.onLine === false;
+
 /* La temperatura y el cielo de ahora. null si no hay conexión ni lectura reciente. */
 export async function fetchNow(): Promise<Now | null> {
   const hit = cached();
@@ -50,28 +59,29 @@ export async function fetchNow(): Promise<Now | null> {
     return hit;
   }
 
-  pending ??= download().finally(() => { pending = null; });
+  if (offline() || Date.now() < retryAt) {
+    return null;
+  }
+
+  pending ??= download()
+    .then((now) => {
+      retryAt = now ? 0 : Date.now() + RETRY_MS;
+      return now;
+    })
+    .finally(() => { pending = null; });
+
   return pending;
 }
 
 async function download(): Promise<Now | null> {
   try {
-    const res = await fetch(API, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (!res.ok) {
-      return null;
-    }
-
-    const current = (await res.json())?.current;
+    const current = ((await openMeteo(QUERY)) as { current?: Record<string, number> } | null)?.current;
     if (typeof current?.temperature_2m !== 'number') {
       return null;
     }
 
     const now: Now = { temp: current.temperature_2m, sky: skyOf(current.weather_code, current.is_day) };
-    try {
-      localStorage.setItem(STORE, JSON.stringify({ at: Date.now(), now }));
-    } catch {
-      /* Sin almacenamiento: se muestra igual, pero no se guarda. */
-    }
+    save(STORE, { at: Date.now(), now } satisfies Saved);
 
     return now;
   } catch {

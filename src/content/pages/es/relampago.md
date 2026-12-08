@@ -6,6 +6,9 @@ group: discover
 order: 1
 photo: ../../../assets/img/catatumbo-03.jpg
 photoAlt: Una tormenta lejana ilumina el horizonte del lago
+photoCredit:
+  text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
+  url: https://commons.wikimedia.org/wiki/User:Fernando_Flores
 ---
 
 ## Una tormenta que vuelve casi cada noche
