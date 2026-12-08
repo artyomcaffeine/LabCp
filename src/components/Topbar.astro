@@ -53,7 +53,7 @@ const MENU_ICON = 'M4 5h16M4 12h16M4 19h16';
     <button class="ct-menu-button" id="menu-toggle" type="button" aria-label={t('menu.aria')} aria-expanded="false" aria-controls="nav">
       <svg class="ct-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-menu" d={MENU_ICON}/><path class="i-x" d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
-    <!-- Sin JavaScript el botón no abre nada (Base.astro lo oculta): el icono lleva al mapa del sitio del pie. -->
+    <!-- Sin JavaScript el botón no abre nada (site.css lo oculta): el icono lleva al mapa del sitio del pie. -->
     <noscript>
       <a class="ct-menu-button" href="#site-map" aria-label={t('footer.nav')}>
         <svg class="ct-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={MENU_ICON}/></svg>

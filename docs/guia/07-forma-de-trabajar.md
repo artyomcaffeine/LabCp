@@ -29,10 +29,11 @@ Los tests automáticos (`tests/`) cubren `src/lib` y los componentes con lógica
 1. `npm run check`: 0 errores.
 2. `npm test`: todos en verde. Si arreglas un fallo, primero escribe el test que lo reproduce.
 3. `npm run build`: la web compila. Mira los avisos.
-4. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
-5. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
-6. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
-7. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
+4. `npm run check:csp`: nada de lo construido lo bloquea la Content-Security-Policy (un script o estilo en línea sin su hash).
+5. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
+6. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
+7. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
+8. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
 
 Cuando no puedas probar algo (por ejemplo, iOS sin Mac), dilo y anótalo como pendiente. "Debería funcionar" no es una verificación.
 
