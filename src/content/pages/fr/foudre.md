@@ -8,7 +8,7 @@ photo: ../../../assets/img/catatumbo-03.jpg
 photoAlt: Un orage lointain illumine l'horizon du lac
 photoCredit:
   text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
-  url: https://commons.wikimedia.org/wiki/Category:Photographs_by_Fernando_Flores
+  url: https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2827335885792%29.jpg
 draft_translation: true
 ---
 
