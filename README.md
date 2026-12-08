@@ -31,7 +31,7 @@ npm run check:app-links # Tras el build de la app: enlaces internos que no lleva
 2. En GitHub, ve a **Settings → Pages → Source** y elige **GitHub Actions**.
 3. Listo: `.github/workflows/deploy.yml` publica `https://<usuario>.github.io/<repo>/` con cada push a `main` que pasa CI (`.github/workflows/ci.yml`).
 
-La vista previa está marcada como `noindex`, así que los buscadores no la indexan. Para el hosting final, ejecuta `SITE_URL=https://<dominio> npm run build` y sube `dist/` a cualquier hosting estático. Con `SITE_URL`, cada página dice a los buscadores dónde está en los otros idiomas (`hreflang`).
+La vista previa está marcada como `noindex`, así que los buscadores no la indexan. Para el hosting final, ejecuta `SITE_URL=https://<dominio> npm run build` y sube `dist/` a cualquier hosting estático. Con `SITE_URL`, cada página dice a los buscadores dónde está en los otros idiomas (`hreflang`) y cuál es su URL (`canonical`), lleva la tarjeta de los enlaces compartidos (Open Graph, con su foto), y se generan `sitemap.xml` y la línea `Sitemap:` de `robots.txt`.
 
 ## Créditos
 

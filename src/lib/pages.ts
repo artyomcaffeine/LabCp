@@ -65,6 +65,20 @@ export function assertTranslated(pages: Page[]) {
 /* Todas las páginas, en todos los idiomas: para generar sus rutas. */
 export const allPages = () => getCollection('pages');
 
+/* El build de GitHub Pages es una vista previa para el cliente: no se indexa. */
+export const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
+
+/* Si el texto de una página está revisado, según su Markdown (`draft_translation`). */
+const textOf = (page: Page) => (page.data.draft_translation ? Translation.Draft : Translation.Reviewed);
+
+/* Las páginas que se indexan, para el sitemap: el inicio y las páginas de cada idioma revisado, sin borradores.
+   Ej.: ['/es/', '/en/', '/es/relampago/', …] */
+export async function indexedUrls() {
+  const homes = LANGS.filter((lang) => translationOf(lang) === Translation.Reviewed).map(homeUrl);
+  const pages = (await allPages()).filter((p) => translationOf(langOf(p), textOf(p)) === Translation.Reviewed);
+  return [...homes, ...pages.map(pageUrl)];
+}
+
 /* Las páginas del menú de un idioma, en orden. Las que tienen `menu: false` no salen. */
 export async function pagesIn(lang: Lang) {
   const all = await getCollection('pages', (p) => langOf(p) === lang && p.data.menu);
