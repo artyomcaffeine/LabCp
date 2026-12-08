@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { DEFAULT_LANG, LANGS } from './src/i18n/ui.ts';
 import { HOSTS } from './src/lib/hosts.ts';
 import { photoRows } from './src/lib/photo-rows.ts';
 
@@ -23,9 +24,10 @@ export default defineConfig({
   /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
      bloquearía. */
   markdown: { processor: satteri({ hastPlugins: [photoRows] }), syntaxHighlight: false },
+  /* Los idiomas salen de src/i18n/ui.ts: uno nuevo se añade solo allí. */
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en', 'de', 'fr', 'it'],
+    defaultLocale: DEFAULT_LANG,
+    locales: [...LANGS],
     routing: { prefixDefaultLocale: true },
   },
   /* Content-Security-Policy en un <meta> de cada página: GitHub Pages y la app no permiten cabeceras.

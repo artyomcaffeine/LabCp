@@ -14,6 +14,8 @@ i18n: {
 },
 ```
 
+Cuando tengas `src/i18n/ui.ts` (3.5), toma la lista de allí (`locales: [...LANGS]`, `defaultLocale: DEFAULT_LANG`): así un idioma nuevo se añade en un solo sitio.
+
 `prefixDefaultLocale: true` hace que también el español lleve prefijo (`/es/`). Así todos los idiomas se tratan igual y la raíz `/` queda libre para elegir idioma.
 
 ## 3.2 · El contenido: una colección con esquema

@@ -48,7 +48,7 @@ Cuando una herramienta se comporta raro, busca su código en `node_modules/` ant
 ## 7.5 · Lista final para un proyecto como este
 
 - [ ] Astro estático (`output: 'static'`, `trailingSlash: 'always'`), `npm run check` limpio.
-- [ ] Idiomas en `astro.config.mjs` y en `ui.ts`, con prefijo para todos.
+- [ ] Idiomas en `ui.ts`, que también lee `astro.config.mjs`, con prefijo para todos.
 - [ ] Contenido en una colección con esquema y `key` común entre idiomas.
 - [ ] Textos de interfaz tipados contra el idioma principal.
 - [ ] Todos los enlaces internos con funciones; archivos de `public/` con `asset()`.
