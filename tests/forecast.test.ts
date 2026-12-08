@@ -145,6 +145,35 @@ describe('fetchOutlook', () => {
 
     await expect(fetchOutlook()).rejects.toThrow();
   });
+
+  /* The panel formats each date (Intl): an impossible one would throw there and leave the panel broken. */
+  test('throws on a date that is not a date', async () => {
+    setLakeTime('2026-11-10T15:00');
+    const body = openMeteo(`https://x/?past_days=1&forecast_days=8`, () => ({}));
+    const broken = JSON.parse(JSON.stringify(body).replaceAll('2026-11-11', '2026-13-45'));
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(broken)));
+
+    await expect(fetchOutlook()).rejects.toThrow();
+  });
+
+  test('throws on a value that is not a number', async () => {
+    setLakeTime('2026-11-10T15:00');
+    const body = openMeteo(`https://x/?past_days=1&forecast_days=8`, () => ({}));
+    body.hourly.precipitation_probability[40] = 'x' as unknown as number;
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
+
+    await expect(fetchOutlook()).rejects.toThrow();
+  });
+
+  /* Open-Meteo sends null for an hour it has no value for: that is not an error. */
+  test('accepts missing values', async () => {
+    setLakeTime('2026-11-10T15:00');
+    const body = openMeteo(`https://x/?past_days=1&forecast_days=8`, () => ({}));
+    body.hourly.cape[40] = null as unknown as number;
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
+
+    await expect(fetchOutlook()).resolves.toHaveProperty('nights');
+  });
 });
 
 describe('savedOutlook', () => {
