@@ -156,6 +156,16 @@ describe('fetchOutlook', () => {
     await expect(fetchOutlook()).rejects.toThrow();
   });
 
+  /* Date.parse rolls 2026-11-31 over to 1 December: the panel would show the wrong day. */
+  test('throws on a day the month does not have', async () => {
+    setLakeTime('2026-11-10T15:00');
+    const body = openMeteo(`https://x/?past_days=1&forecast_days=8`, () => ({}));
+    body.daily.time[3] = '2026-11-31';
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
+
+    await expect(fetchOutlook()).rejects.toThrow();
+  });
+
   test('throws on a value that is not a number', async () => {
     setLakeTime('2026-11-10T15:00');
     const body = openMeteo(`https://x/?past_days=1&forecast_days=8`, () => ({}));

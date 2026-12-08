@@ -103,9 +103,11 @@ function nights(f: Forecast): Night[] {
   return out.slice(0, NIGHTS);
 }
 
-/* Una fecha de verdad (2026-11-09): el panel la formatea con Intl, que con 2026-13-45 lanza un error. */
+/* Una fecha de verdad (2026-11-09): el panel la formatea con Intl, que con 2026-13-45 lanza un error.
+   Date.parse acepta 2026-11-31 (pasa al 1 de diciembre): la fecha tiene que volver igual. */
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const isDate = (value: unknown) => typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00Z`));
+const isDate = (value: unknown) => typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00Z`))
+  && new Date(`${value}T00:00Z`).toISOString().startsWith(value);
 
 /* Un valor por hora: un número, o null cuando Open-Meteo no lo tiene. Otra cosa se vería como "NaN %". */
 const isValue = (value: unknown) => value === null || typeof value === 'number';
