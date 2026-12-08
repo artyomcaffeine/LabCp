@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { DEFAULT_LANG, LANGS } from './src/i18n/ui.ts';
 import { HOSTS } from './src/lib/hosts.ts';
+import { licenceLinks } from './src/lib/licence-links.ts';
 import { photoRows } from './src/lib/photo-rows.ts';
 
 /* PUBLIC_DEPLOY_TARGET=pages compila la vista previa de GitHub Pages, desplegada en
@@ -23,7 +24,7 @@ export default defineConfig({
   /* Fotos de las páginas Markdown al lado del texto, alternando de lado (src/lib/photo-rows.ts). */
   /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP
      bloquearía. */
-  markdown: { processor: satteri({ hastPlugins: [photoRows] }), syntaxHighlight: false },
+  markdown: { processor: satteri({ hastPlugins: [licenceLinks, photoRows] }), syntaxHighlight: false },
   /* Los idiomas salen de src/i18n/ui.ts: uno nuevo se añade solo allí. */
   i18n: {
     defaultLocale: DEFAULT_LANG,

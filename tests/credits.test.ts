@@ -4,7 +4,8 @@ import { describe, expect, test } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Footer from '../src/components/Footer.astro';
 import Home from '../src/pages/[lang]/index.astro';
-import { FERNANDO_FLORES } from '../src/lib/credits';
+import * as credits from '../src/lib/credits';
+import type { Credit } from '../src/lib/credits';
 
 /* Photos are CC BY, CC BY-SA or public domain: each needs its author and licence next to it. */
 const PAGES = 'src/content/pages';
@@ -57,9 +58,20 @@ describe('Markdown photos', () => {
    a 404. A credit links the photo's file page or a category of the author's photos. */
 const USER_PAGE = /commons\.wikimedia\.org\/wiki\/User:/;
 
+/* A category of 500+ photos does not say which one is credited: a credit links the photo's own file page. */
+const CATEGORY = /commons\.wikimedia\.org\/wiki\/Category:/;
+
+/* The credits lib/credits.ts shares with the site's components. */
+const shared = Object.values(credits).filter((v): v is Credit => typeof v === 'object' && 'url' in v);
+
 describe('credit links', () => {
-  test('the shared credit does not link a user page', () => {
-    expect(FERNANDO_FLORES.url).not.toMatch(USER_PAGE);
+  test.each(shared)('shared credit $url links neither a user page nor a category', ({ url }) => {
+    expect(url).not.toMatch(USER_PAGE);
+    expect(url).not.toMatch(CATEGORY);
+  });
+
+  test.each(files)('$file: no credit links a category', ({ text }) => {
+    expect(text).not.toMatch(CATEGORY);
   });
 
   test.each(files)('$file: no credit links a user page', ({ text }) => {
