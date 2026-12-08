@@ -49,6 +49,11 @@ let pending: Promise<Now | null> | null = null;
 const RETRY_MS = 5 * 60 * 1000;
 let retryAt = 0;
 
+/* Al volver la conexión se pregunta ya, sin esperar los 5 minutos. (Sin `window`, como en los tests, no hay evento.) */
+globalThis.addEventListener?.('online', () => {
+  retryAt = 0;
+});
+
 /* El navegador sabe que no hay red (modo avión, sin wifi). Si no lo sabe, se intenta. */
 const offline = () => globalThis.navigator?.onLine === false;
 

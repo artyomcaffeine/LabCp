@@ -124,6 +124,20 @@ describe('fetchNow', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  test('asks again as soon as the connection is back', async () => {
+    const page = new EventTarget();
+    vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
+    vi.resetModules();
+    ({ fetchNow } = await import('../src/lib/weather'));
+    const fetch = serve(CLEAR_NIGHT, 503);
+    await fetchNow();
+
+    page.dispatchEvent(new Event('online'));
+    await fetchNow();
+
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   test('does not ask while the browser is offline', async () => {
     vi.stubGlobal('navigator', { onLine: false });
     const fetch = serve();
