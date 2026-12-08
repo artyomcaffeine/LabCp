@@ -3,8 +3,9 @@
    de Liberty. */
 import type { GeoJSONSourceSpecification, StyleSpecification } from 'maplibre-gl';
 import region from '../assets/map/lago.json';
+import { OPENFREEMAP } from './hosts';
 
-const LIBERTY = 'https://tiles.openfreemap.org/styles/liberty';
+const LIBERTY = `${OPENFREEMAP}/styles/liberty`;
 const TIMEOUT_MS = 10000;
 
 /* De dónde sale el estilo. */
