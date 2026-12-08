@@ -22,6 +22,9 @@ const site = Astro.site;
 const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
 /* Una traducción sin revisar tampoco: puede tener errores. */
 const draft = translationOf(lang, translation) === Translation.Draft;
+/* hreflang: solo entre páginas que se indexan (las traducciones en borrador llevan noindex), y x-default para
+   los demás idiomas: la raíz, que elige uno. Una página en borrador no lleva ninguno. */
+const indexed = draft ? [] : alternates.filter((v) => translationOf(v.lang) === Translation.Reviewed);
 /* El script en línea de ToTop, permitido en la CSP (astro.config.mjs). */
 Astro.csp?.insertScriptHash(scriptHash(toTop));
 ---
@@ -36,7 +39,8 @@ Astro.csp?.insertScriptHash(scriptHash(toTop));
 <meta name="theme-color" content="#142d31">
 <link rel="icon" href={asset('icons/catatumbo.svg')} type="image/svg+xml">
 <link rel="apple-touch-icon" href={asset('icons/catatumbo-192.png')}>
-{site && alternates.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href}>)}
+{site && indexed.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href}>)}
+{site && indexed.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(asset(''), site).href}>}
 <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin>
 </head>
