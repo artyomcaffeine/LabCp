@@ -12,6 +12,7 @@ import palmsImage from '../../assets/img/catatumbo-02.jpg';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import { LANGS, useTranslations, type Lang, type UIKey } from '../../i18n/ui';
 import { FERNANDO_FLORES } from '../../lib/credits';
@@ -97,13 +98,7 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
           {pages.map((p, n) => {
             const card = CARD[p.data.key] ?? CARD_FALLBACK;
             return (
-              <article class={`ct-place ct-place-${card.tone}`}>
-                <span class="card-icon"><Icon name={card.icon} size={26} /></span>
-                <span class="ct-place-number">{String(n + 1).padStart(2, '0')}</span>
-                <h3 class="display-card">{p.data.title}</h3>
-                <p class="copy-card">{p.data.description}</p>
-                <a href={pageUrl(p)}>{t('card.go')}</a>
-              </article>
+              <PlaceCard lang={lang} page={p} number={String(n + 1).padStart(2, '0')} tone={card.tone} icon={card.icon} />
             );
           })}
         </div>

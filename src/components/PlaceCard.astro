@@ -1,0 +1,20 @@
+---
+/* Una tarjeta de la página de inicio: icono, número, título, resumen y enlace a la página.
+   El enlace se llama "Abrir El relámpago" (aria-labelledby): diez enlaces "Abrir" no le dicen nada a un lector
+   de pantalla. La flecha es decoración: no se lee. */
+import Icon, { type IconName } from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { pageUrl, type Page } from '../lib/pages';
+
+interface Props { lang: Lang; page: Page; number: string; tone: string; icon: IconName }
+const { lang, page, number, tone, icon } = Astro.props;
+const t = useTranslations(lang);
+const id = `card-${page.data.key}`;
+---
+<article class={`ct-place ct-place-${tone}`}>
+  <span class="card-icon"><Icon name={icon} size={26} /></span>
+  <span class="ct-place-number">{number}</span>
+  <h3 class="display-card" id={id}>{page.data.title}</h3>
+  <p class="copy-card">{page.data.description}</p>
+  <a href={pageUrl(page)} id={`${id}-go`} aria-labelledby={`${id}-go ${id}`}>{t('card.go')} <span aria-hidden="true">↘</span></a>
+</article>

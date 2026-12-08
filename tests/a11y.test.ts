@@ -3,6 +3,8 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ForecastPanel from '../src/components/ForecastPanel.astro';
 import MapPanel from '../src/components/MapPanel.astro';
 import Topbar from '../src/components/Topbar.astro';
+import PlaceCard from '../src/components/PlaceCard.astro';
+import type { Page } from '../src/lib/pages';
 
 async function render(component: Parameters<AstroContainer['renderToString']>[0], props: Record<string, unknown>) {
   const container = await AstroContainer.create();
@@ -47,5 +49,20 @@ describe('phone menu button', () => {
 
     expect(button).toContain('aria-label="Menú"');
     expect(button).toContain('aria-expanded="false"');
+  });
+});
+
+describe('home page card', () => {
+  /* Ten links all named "Abrir" tell a screen reader user nothing; the arrow is decoration, not text to read out. */
+  test('names its link after its page, without the arrow', async () => {
+    const page = { id: 'es/relampago', data: { key: 'lightning', title: 'El relámpago', description: '…' } } as unknown as Page;
+    const html = await render(PlaceCard, { lang: 'es', page, number: '01', tone: 'public', icon: 'bolt' });
+    const title = /<h3[^>]*id="([^"]+)"[^>]*>El relámpago<\/h3>/.exec(html);
+    const link = /<a[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(html);
+
+    expect(title, html).not.toBeNull();
+    expect(link, html).not.toBeNull();
+    expect(link![2]).toBe(`${link![1]} ${title![1]}`);
+    expect(link![3].replace(/<span aria-hidden="true">[^<]*<\/span>/g, '')).not.toContain('↘');
   });
 });
