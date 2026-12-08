@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
-import { OPENFREEMAP, OPEN_METEO } from './src/lib/hosts.ts';
+import { HOSTS } from './src/lib/hosts.ts';
 import { photoRows } from './src/lib/photo-rows.ts';
 
 /* PUBLIC_DEPLOY_TARGET=pages compila la vista previa de GitHub Pages, desplegada en
@@ -34,7 +34,7 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        `connect-src 'self' ${OPENFREEMAP} ${OPEN_METEO}`,
+        `connect-src 'self' ${HOSTS.join(' ')}`,
         "img-src 'self' data: blob:",
         "worker-src 'self' blob:",
         "object-src 'none'",
