@@ -31,3 +31,6 @@ jobs:
       - run: npm run build
       # Inline scripts and styles the CSP would block on the live site.
       - run: npm run check:csp
+      # The app's own build (links to index.html files, see src/lib/pages.ts), against its CSP too.
+      - run: npx astro build --mode app
+      - run: npm run check:csp
