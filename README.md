@@ -16,6 +16,7 @@ npm run preview   # Sirve el `dist/` ya construido, tal como quedará una vez pu
 npm run check     # Busca errores de tipos
 npm test          # Pruebas de src/lib (tests/)
 npm run check:csp # Tras el build: lo que la Content-Security-Policy bloquearía
+npm run check:app-links # Tras el build de la app: enlaces internos que no llevan a un archivo
 ```
 
 ## Editar el contenido
