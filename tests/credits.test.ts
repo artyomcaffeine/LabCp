@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Footer from '../src/components/Footer.astro';
 import Home from '../src/pages/[lang]/index.astro';
+import { FERNANDO_FLORES } from '../src/lib/credits';
 
 /* Photos are CC BY, CC BY-SA or public domain: each needs its author and licence next to it. */
 const PAGES = 'src/content/pages';
@@ -49,6 +50,20 @@ describe('Markdown photos', () => {
 
   test.each(files.filter((f) => /^photo:/m.test(f.text)))('$file: banner photo has photoCredit', ({ text }) => {
     expect(text).toMatch(/^photoCredit:/m);
+  });
+});
+
+/* A Commons user page exists only if its owner wrote one: User:Fernando_Flores never did, and the credit led to
+   a 404. A credit links the photo's file page or a category of the author's photos. */
+const USER_PAGE = /commons\.wikimedia\.org\/wiki\/User:/;
+
+describe('credit links', () => {
+  test('the shared credit does not link a user page', () => {
+    expect(FERNANDO_FLORES.url).not.toMatch(USER_PAGE);
+  });
+
+  test.each(files)('$file: no credit links a user page', ({ text }) => {
+    expect(text).not.toMatch(USER_PAGE);
   });
 });
 
