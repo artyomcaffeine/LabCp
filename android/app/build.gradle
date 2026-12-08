@@ -3,17 +3,22 @@ apply plugin: 'com.android.application'
 // Versión de la app: la de package.json. Cada versión publicada en la tienda necesita un
 // versionCode mayor, así que se calcula de ella: "1.2.3" → versionName "1.2.3", versionCode 10203.
 def VERSION_PART = 100 // Dos cifras para minor y para patch.
+def MAX_VERSION_CODE = 2100000000 // El mayor que acepta Google Play.
 def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
 // Solo x.y.z: con "1.2" o "1.0.0-beta.1" el error de Gradle no diría qué pasa.
 def parts = appVersion =~ /^(\d+)\.(\d+)\.(\d+)$/
 if (!parts.matches()) {
     throw new GradleException("Versión \"${appVersion}\" en package.json: tiene que ser x.y.z, p. ej. 1.2.3")
 }
-def (major, minor, patch) = (1..3).collect { parts.group(it) as int }
+def (major, minor, patch) = (1..3).collect { parts.group(it) as long }
 if (minor >= VERSION_PART || patch >= VERSION_PART) {
     throw new GradleException("Versión ${appVersion}: minor y patch deben ser menores que ${VERSION_PART}")
 }
-def appVersionCode = (major * VERSION_PART + minor) * VERSION_PART + patch
+def versionCodeLong = (major * VERSION_PART + minor) * VERSION_PART + patch
+if (versionCodeLong > MAX_VERSION_CODE) {
+    throw new GradleException("Versión ${appVersion}: versionCode ${versionCodeLong} supera el máximo de Google Play, ${MAX_VERSION_CODE}")
+}
+def appVersionCode = versionCodeLong as int
 
 android {
     namespace = "com.catatumbodigital.guia"
