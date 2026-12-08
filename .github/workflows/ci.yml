@@ -23,3 +23,5 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      # Inline scripts and styles the CSP would block on the live site.
+      - run: npm run check:csp

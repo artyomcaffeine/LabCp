@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:csp": "node tools/check-csp.mjs",
     "app:build": "astro build --mode app && cap sync",
     "app:android": "cap open android",
     "app:ios": "cap open ios",

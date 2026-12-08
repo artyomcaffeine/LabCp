@@ -15,6 +15,7 @@ npm run build     # Construye la web terminada en dist/
 npm run preview   # Sirve el `dist/` ya construido, tal como quedará una vez publicado
 npm run check     # Busca errores de tipos
 npm test          # Pruebas de src/lib (tests/)
+npm run check:csp # Tras el build: lo que la Content-Security-Policy bloquearía
 ```
 
 ## Editar el contenido
