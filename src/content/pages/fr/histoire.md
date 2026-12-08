@@ -8,7 +8,7 @@ photo: ../../../assets/img/catatumbo-02.jpg
 photoAlt: Éclairs au-dessus d'une rangée d'arbres sur la rive
 photoCredit:
   text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
-  url: https://commons.wikimedia.org/wiki/User:Fernando_Flores
+  url: https://commons.wikimedia.org/wiki/Category:Photographs_by_Fernando_Flores
 draft_translation: true
 ---
 

@@ -8,7 +8,7 @@ photo: ../../../assets/img/catatumbo-03.jpg
 photoAlt: A distant storm lights up the lake's horizon
 photoCredit:
   text: Fernando Flores · Wikimedia Commons · CC BY-SA 2.0
-  url: https://commons.wikimedia.org/wiki/User:Fernando_Flores
+  url: https://commons.wikimedia.org/wiki/Category:Photographs_by_Fernando_Flores
 ---
 
 ## A storm that returns almost every night
@@ -67,7 +67,7 @@ The methane model also fails a simple test. It predicts more lightning in the dr
 - [Muñoz et al. · Atmospheric Research 2016 · seasonal lightning forecast](https://doi.org/10.1016/j.atmosres.2015.12.018)
 - [Wikipedia · Catatumbo lightning](https://en.wikipedia.org/wiki/Catatumbo_lightning)
 - [Wikipedia · Lake Maracaibo](https://en.wikipedia.org/wiki/Lake_Maracaibo)
-- [Wikipedia · Congo Mirador](https://en.wikipedia.org/wiki/Congo_Mirador)
+- [Wikipedia · Congo Mirador (Spanish)](https://es.wikipedia.org/wiki/Congo_Mirador)
 - [Blitzortung · live lightning](https://www.blitzortung.org/)
 - [NASA Earthdata · The Maracaibo Beacon](https://www.earthdata.nasa.gov/news/feature-articles/maracaibo-beacon)
 - [Video · ScienceABC · What Is The Beacon Of Maracaibo?](https://www.youtube.com/watch?v=iPw2KFU2raw)
