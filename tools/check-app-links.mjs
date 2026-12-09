@@ -8,7 +8,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const DIST = 'dist';
-const LINK = /<a\s[^>]*?href="([^"]*)"/g;
+/* El href de un <a>, no un data-href ni otro atributo que acabe igual. */
+const LINK = /<a\s(?:[^>]*?\s)?href="([^"]*)"/g;
 
 /* Enlaces que no son de la app: otra web, correo, teléfono… (cualquier "esquema:"), o solo un ancla en la página. */
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|#)/i;
@@ -25,9 +26,10 @@ function pagesIn(dir) {
   });
 }
 
-/* El archivo de dist/ al que lleva un enlace. Ej.: '/es/hoy/index.html#mapa' → 'dist/es/hoy/index.html' */
+/* El archivo de dist/ al que lleva un enlace, con %xx descodificado como haría el navegador.
+   Ej.: '/es/hoy/index.html#mapa' → 'dist/es/hoy/index.html'; '/es/caf%C3%A9/index.html' → 'dist/es/café/index.html' */
 function targetOf(page, href) {
-  const path = href.split(/[?#]/)[0];
+  const path = decodeURIComponent(href.split(/[?#]/)[0]);
   return path.startsWith('/') ? join(DIST, path) : join(dirname(page), path);
 }
 
