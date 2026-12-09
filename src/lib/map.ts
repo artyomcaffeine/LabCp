@@ -6,10 +6,12 @@
                                         ├──▶ maplibre-gl (se descarga al crear el mapa)
                                         └──▶ lib/basemap.ts: OpenFreeMap, o lago.json sin conexión */
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 /* El worker de MapLibre, como archivo aparte (ver lib/map-worker.ts): Vite no lo detecta solo, y en la app
    (capacitor://) MapLibre no sabría dónde buscarlo. */
 import workerUrl from './map-worker.ts?worker&url';
+/* Su CSS, como archivo aparte: importado sin más, Astro lo pone en todas las páginas Markdown (70 kB que el
+   navegador espera antes de pintar), tengan mapa o no. Así llega solo con el mapa (ver stylesheet()). */
+import cssUrl from 'maplibre-gl/dist/maplibre-gl.css?url';
 import { Basemap, loadBasemap } from './basemap';
 import { circle, type Point } from './geo';
 
@@ -82,10 +84,21 @@ function addPins(maplibre: MapLibre, map: MapLibreMap, places: MapPlace[], basem
   }
 }
 
+/* Añade el CSS de MapLibre a la página y espera a que cargue. Ej.: <link rel="stylesheet" href="/_astro/maplibre-gl….css"> */
+function stylesheet() {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: cssUrl });
+
+  return new Promise<void>((resolve, reject) => {
+    link.onload = () => resolve();
+    link.onerror = () => reject(new Error(`No carga ${cssUrl}`));
+    document.head.append(link);
+  });
+}
+
 /* Descarga MapLibre y el estilo, y dibuja el mapa en `container` con todos los lugares a la vista.
    Lanza un error si el dispositivo no puede mostrarlo (p. ej. sin WebGL). */
 export async function createMap(container: HTMLElement, places: MapPlace[], text: MapText): Promise<TourMap> {
-  const maplibre = await import('maplibre-gl');
+  const [maplibre] = await Promise.all([import('maplibre-gl'), stylesheet()]);
   maplibre.setWorkerUrl(workerUrl);
   const { style, source: basemap } = await loadBasemap();
 

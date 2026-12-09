@@ -21,7 +21,8 @@ const [owner = 'owner', repo = 'catatumbo-web'] = (process.env.GITHUB_REPOSITORY
 export default defineConfig({
   output: 'static',
   /* SITE_URL es el dominio del hosting final (SITE_URL=https://ejemplo.com npm run build): sin él, la web no lleva
-     los <link rel="alternate" hreflang> que dicen a los buscadores dónde está cada página en otro idioma. */
+     los <link rel="alternate" hreflang> que dicen a los buscadores dónde está cada página en otro idioma, ni
+     canonical, ni la tarjeta Open Graph de los enlaces compartidos, ni sitemap.xml (src/lib/seo.ts). */
   site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',

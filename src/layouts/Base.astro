@@ -9,22 +9,28 @@ import Topbar from '../components/Topbar.astro';
 import Footer from '../components/Footer.astro';
 import NowWidget from '../components/NowWidget.astro';
 import ToTop from '../components/ToTop.astro';
-import type { Lang } from '../i18n/ui';
+import { getImage } from 'astro:assets';
+import heroImage from '../assets/img/catatumbo-01.jpg';
+import { useTranslations, type Lang } from '../i18n/ui';
 import { scriptHash } from '../lib/csp';
 import toTop from '../scripts/to-top.js?raw';
-import { Translation, alternates as findAlternates, asset, translationOf, type PageKey } from '../lib/pages';
+import { Translation, alternates as findAlternates, asset, preview, translationOf, type PageKey } from '../lib/pages';
 
-interface Props { lang: Lang; title: string; description: string; page?: PageKey; translation?: Translation }
-const { lang, title, description, page, translation } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; page?: PageKey; translation?: Translation; photo?: ImageMetadata; photoAlt?: string }
+const { lang, title, description, page, translation, photo, photoAlt } = Astro.props;
 const alternates = await findAlternates(page);
 const site = Astro.site;
-/* El build de GitHub Pages es una vista previa para el cliente: que no aparezca en los buscadores. */
-const preview = import.meta.env.PUBLIC_DEPLOY_TARGET === 'pages';
 /* Una traducción sin revisar tampoco: puede tener errores. */
 const draft = translationOf(lang, translation) === Translation.Draft;
 /* hreflang: solo entre páginas que se indexan (las traducciones en borrador llevan noindex), y x-default para
    los demás idiomas: la raíz, que elige uno. Una página en borrador no lleva ninguno. */
 const indexed = draft ? [] : alternates.filter((v) => translationOf(v.lang) === Translation.Reviewed);
+/* La tarjeta de un enlace compartido (Open Graph): título, descripción y la foto de la página (o la de portada),
+   recortada al tamaño que piden Facebook, WhatsApp o LinkedIn. Pide URLs absolutas: solo con el dominio final. */
+const CARD = { width: 1200, height: 630 };
+const t = useTranslations(lang);
+const url = site && new URL(Astro.url.pathname, site).href;
+const card = site && await getImage({ src: photo ?? heroImage, ...CARD, fit: 'cover', format: 'jpg' });
 /* El script en línea de ToTop, permitido en la CSP (astro.config.mjs). */
 Astro.csp?.insertScriptHash(scriptHash(toTop));
 ---
@@ -39,15 +45,28 @@ Astro.csp?.insertScriptHash(scriptHash(toTop));
 <meta name="theme-color" content="#142d31">
 <link rel="icon" href={asset('icons/catatumbo.svg')} type="image/svg+xml">
 <link rel="apple-touch-icon" href={asset('icons/catatumbo-192.png')}>
+{url && <link rel="canonical" href={url}>}
+{url && card && <>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL(card.src, site).href}>
+<meta property="og:image:width" content={String(CARD.width)}>
+<meta property="og:image:height" content={String(CARD.height)}>
+<meta property="og:image:alt" content={photoAlt ?? t('hero.alt')}>
+<meta name="twitter:card" content="summary_large_image">
+</>}
 {site && indexed.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href}>)}
 {site && indexed.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(asset(''), site).href}>}
 <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <a class="skip-link" href="#main">{t('skip')}</a>
   <Topbar lang={lang} current={page} alternates={alternates} />
   <NowWidget lang={lang} />
-  <main>
+  <main id="main" tabindex="-1">
     <slot />
   </main>
   <Footer lang={lang} />

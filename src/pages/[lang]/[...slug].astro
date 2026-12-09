@@ -23,7 +23,7 @@ const { title, description, key, group, photo, photoAlt, photoCredit, draft_tran
 const translation = draft_translation ? Translation.Draft : Translation.Reviewed;
 const { Content } = await render(page);
 ---
-<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key} translation={translation}>
+<Base lang={lang} title={`${title} · Catatumbo`} description={description} page={key} translation={translation} photo={photo} photoAlt={photoAlt}>
   <PageHeader lang={lang} title={title} description={description} group={group} translation={translation} />
   {photo && photoCredit && (
     <figure class="ct-photo">

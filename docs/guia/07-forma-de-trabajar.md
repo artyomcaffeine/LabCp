@@ -32,7 +32,7 @@ Los tests automáticos (`tests/`) cubren `src/lib` y los componentes con lógica
 4. `npm run check:csp`: nada de lo construido lo bloquea la Content-Security-Policy (un script o estilo en línea sin su hash).
 5. Abre el resultado (`npm run preview`) y míralo de verdad: escritorio y móvil, modo claro y oscuro, los 5 idiomas.
    Si tocas la barra superior, prueba sus menús en móvil (no hay tests de navegador): Escape y pulsar fuera cierran el menú; con un grupo abierto, Escape cierra solo el grupo y la segunda vez el menú.
-6. Si el cambio toca la app: `npm run app:build` y prueba en modo avión.
+6. Si el cambio toca la app: `npm run app:build`, `npm run check:app-links` (cada enlace interno lleva a un archivo) y prueba en modo avión.
 7. Si el cambio toca a la web y a la app (enlaces, `<head>`, CSS de la barra), comprueba las dos.
 8. Después de publicar, abre la web publicada. Un workflow en verde no garantiza que la web esté bien (capítulo 5).
 

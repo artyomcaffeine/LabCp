@@ -24,7 +24,7 @@ export default defineConfig({
 
 - GitHub Actions define `GITHUB_REPOSITORY` (`"usuario/Repo"`), así que no hay nombres escritos a mano.
 - Solo el build de Pages pone `PUBLIC_DEPLOY_TARGET=pages`. Sin la variable, la base es `/` (la app y un hosting propio).
-- `site` da las URL absolutas de los enlaces `hreflang`. En Pages sale de `GITHUB_REPOSITORY`; para el hosting final, compila con `SITE_URL=https://<dominio>`. La app no lo necesita.
+- `site` da las URL absolutas de los enlaces `hreflang`, `canonical`, de la tarjeta Open Graph y de `sitemap.xml` (`src/lib/seo.ts`; en la vista previa, noindex, va vacío). En Pages sale de `GITHUB_REPOSITORY`; para el hosting final, compila con `SITE_URL=https://<dominio>`. La app no lo necesita.
 - Como todos los enlaces pasan por `getRelativeLocaleUrl` y `asset()` (capítulo 3), la base se añade sola en todas partes.
 - Ese build también añade `<meta name="robots" content="noindex">` (`Base.astro`): es una vista previa y no debe salir en los buscadores.
 
