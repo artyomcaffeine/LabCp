@@ -63,9 +63,10 @@ Astro.csp?.insertScriptHash(scriptHash(toTop));
 <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <a class="skip-link" href="#main">{t('skip')}</a>
   <Topbar lang={lang} current={page} alternates={alternates} />
   <NowWidget lang={lang} />
-  <main>
+  <main id="main" tabindex="-1">
     <slot />
   </main>
   <Footer lang={lang} />

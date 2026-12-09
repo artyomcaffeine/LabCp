@@ -4,6 +4,7 @@ import ForecastPanel from '../src/components/ForecastPanel.astro';
 import MapPanel from '../src/components/MapPanel.astro';
 import Topbar from '../src/components/Topbar.astro';
 import PlaceCard from '../src/components/PlaceCard.astro';
+import Base from '../src/layouts/Base.astro';
 import type { Page } from '../src/lib/pages';
 
 async function render(component: Parameters<AstroContainer['renderToString']>[0], props: Record<string, unknown>) {
@@ -64,5 +65,17 @@ describe('home page card', () => {
     expect(link, html).not.toBeNull();
     expect(link![2]).toBe(`${link![1]} ${title![1]}`);
     expect(link![3].replace(/<span aria-hidden="true">[^<]*<\/span>/g, '')).not.toContain('↘');
+  });
+});
+
+describe('skip link', () => {
+  /* Keyboard users would otherwise tab through the whole top menu on every page (WCAG 2.4.1). */
+  test('is the first link and leads to the main content', async () => {
+    const html = await render(Base, { lang: 'es', title: 't', description: 'd' });
+    const body = html.slice(html.indexOf('<body'));
+    const first = /<(a|button|summary)\b[^>]*>[^<]*/.exec(body)?.[0] ?? '';
+
+    expect(first).toMatch(/^<a [^>]*href="#main"[^>]*>Saltar al contenido$/);
+    expect(body).toMatch(/<main id="main"/);
   });
 });
