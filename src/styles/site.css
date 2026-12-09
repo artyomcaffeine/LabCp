@@ -23,7 +23,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 
 /* Barra semitransparente: deja entrever la página que pasa por debajo. 90 % de opacidad, en claro y en oscuro. */
 .ct-topbar { background: color-mix(in srgb, var(--surface) 90%, transparent); }
-.ct-nav a[aria-current="page"] { color: var(--rust); }
+.ct-nav a[aria-current="page"] { color: var(--rust-text); }
 
 /* Menú por grupos (Topbar.astro), como kyoto.travel: cada grupo es un <details> que abre la lista de sus páginas
    bajo la barra, con el mismo aspecto que el selector de idioma. En teléfonos (≤ 650 px, más abajo) es un acordeón
@@ -36,15 +36,15 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .nav-group { position: relative; }
 .ct-nav .nav-group summary { display: flex; align-items: center; gap: 5px; padding: 10px 0; font-size: 12px; list-style: none; cursor: pointer; }
 .nav-group summary::-webkit-details-marker { display: none; }
-.nav-group summary:hover, .nav-group[open] summary, .nav-group summary[data-current] { color: var(--rust); }
+.nav-group summary:hover, .nav-group[open] summary, .nav-group summary[data-current] { color: var(--rust-text); }
 .nav-group summary svg { flex: none; transition: transform .2s; }
 .nav-group[open] summary svg { transform: rotate(180deg); }
 .nav-group ul { position: absolute; top: 100%; left: -16px; z-index: 1001; width: max-content; min-width: 220px; max-width: 340px; margin: 6px 0 0; padding: 6px 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--rule); box-shadow: 0 10px 24px rgba(10, 25, 31, .14); }
 /* El último grupo queda cerca del borde derecho: su lista se alinea a la derecha para no salirse. */
 .nav-group:last-child ul { left: auto; right: -16px; }
 .ct-nav .nav-group ul a { display: block; padding: 11px 16px; color: var(--text); line-height: 1.5; }
-.ct-nav .nav-group ul a:hover, .ct-nav .nav-group ul a:focus-visible { background: var(--surface-sunk); color: var(--rust); }
-.ct-nav .nav-group ul a[aria-current="page"] { color: var(--rust); }
+.ct-nav .nav-group ul a:hover, .ct-nav .nav-group ul a:focus-visible { background: var(--surface-sunk); color: var(--rust-text); }
+.ct-nav .nav-group ul a[aria-current="page"] { color: var(--rust-text); }
 .nav-group[open] ul { animation: menu-drop .25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .nav-group[open] ul { animation: none; } }
 @media (max-width: 850px) { .ct-nav .nav-group summary { font-size: 10px; } }
@@ -96,7 +96,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .lang-menu { position: relative; --summary-pad: 7px; --icon-half: 9px; --edge-gap: 8px; --bar-pad: clamp(19px, 5vw, 76px); }
 .lang-menu summary { display: flex; align-items: center; gap: 6px; padding: 10px 0 10px var(--summary-pad); list-style: none; }
 .lang-menu summary::-webkit-details-marker { display: none; }
-.lang-menu summary:hover, .lang-menu[open] summary { color: var(--rust); }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--rust-text); }
 
 /* Widget flotante de hora y tiempo: cristal oscuro sobre la foto o el banner, arriba a la derecha.
    Se desplaza con la página y pasa bajo la barra superior. */
@@ -110,8 +110,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .lang-menu ul { position: absolute; top: 100%; left: calc(50% + var(--summary-pad) / 2); transform: translateX(-50%); z-index: 1001; min-width: 170px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; margin: 6px 0 0; padding: 6px 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--rule); box-shadow: 0 10px 24px rgba(10, 25, 31, .14); }
 .lang-menu a { display: flex; justify-content: space-between; gap: 18px; padding: 11px 16px; color: var(--text); text-decoration: none; }
 .lang-menu a small { color: var(--text-meta); font: inherit; }
-.lang-menu a:hover, .lang-menu a:focus-visible { background: var(--surface-sunk); color: var(--rust); }
-.lang-menu a[aria-current="true"], .lang-menu a[aria-current="true"] small { color: var(--rust); }
+.lang-menu a:hover, .lang-menu a:focus-visible { background: var(--surface-sunk); color: var(--rust-text); }
+.lang-menu a[aria-current="true"], .lang-menu a[aria-current="true"] small { color: var(--rust-text); }
 
 /* Desde 1025 px la lista se ajusta a su contenido y, si centrada no cabe (el globo está a solo 60–85 px del borde),
    se corre a la izquierda lo justo para quedar a 8 px del borde. Distancia libre a la derecha del centro del globo:
@@ -168,7 +168,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .tip-icon { display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 78px; margin-bottom: 6px; background: var(--surface-panel); color: var(--text-index); transition: color .2s; }
 .tip-title { color: var(--text); }
 .tip-body { color: var(--text-muted); }
-.tip-link:hover .tip-title, .tip-link:hover .tip-icon, .tip-link:focus-visible .tip-title { color: var(--rust); }
+.tip-link:hover .tip-title, .tip-link:hover .tip-icon, .tip-link:focus-visible .tip-title { color: var(--rust-text); }
 
 /* Las páginas de contenido empiezan con un banner: ruta de navegación, h1, resumen y título como marca de agua. */
 .page-head { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 92px) clamp(var(--gutter-min), 10.7vw, var(--gutter-max)) clamp(44px, 6vw, 80px); background: var(--surface); color: var(--text); }
@@ -235,7 +235,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .today-weather { margin-top: 64px; }
 .today-weather + .ct-panel { margin-top: 30px; }
 .today .ct-reading .display-figure { font-size: clamp(38px, 4.4vw, 58px); line-height: 1; }
-.today .storm-high .display-figure, .nights .storm-high { color: var(--rust); }
+.today .storm-high .display-figure, .nights .storm-high { color: var(--rust-text); }
 .today .storm-low .display-figure { color: var(--text-muted); }
 .today-offline { margin: 0 0 16px; }
 /* El mapa: MapLibre, con el estilo Liberty de OpenFreeMap y sus controles por defecto, dentro del .ct-map del sistema
@@ -250,7 +250,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 /* Cada lugar de la leyenda es un botón que centra el mapa en él. */
 .today-map .ct-legend li { display: block; }
 .today-map .ct-legend button { display: flex; gap: 11px; align-items: baseline; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.today-map .ct-legend button:hover strong, .today-map .ct-legend button[aria-current] strong { color: var(--rust); }
+.today-map .ct-legend button:hover strong, .today-map .ct-legend button[aria-current] strong { color: var(--rust-text); }
 .today-map .ct-legend button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .today-map .ct-legend small { display: block; margin-top: 3px; font: 10px var(--font-mono); color: var(--text-meta); }
 .today-map .ct-legend small:empty { display: none; }

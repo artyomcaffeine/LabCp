@@ -13,6 +13,8 @@
   --gold: #d4ac50;
   --gold-soft: #ebc96e;
   --rust: #b3654b;
+  /* --rust con contraste de texto (4.5:1, WCAG AA): --rust queda para la marca, bordes y el foco. */
+  --rust-text: #894d3a;
   --cream: #f0eadb;
   --line: rgba(25, 44, 48, .28);
   --surface: var(--paper);
@@ -20,9 +22,9 @@
   --surface-panel: #dcd8c8;
   --text: var(--ink);
   --text-body: #354649;
-  --text-muted: #566264;
-  --text-meta: #667577;
-  --text-index: #9b553f;
+  --text-muted: #545f61;
+  --text-meta: #535f61;
+  --text-index: #8b4c39;
   --link: #315e5e;
   --warning: #874a38;
   --rule: var(--line);
@@ -41,10 +43,10 @@
   --place-heritage: #e5d6c6;
   --place-public: #d5dfd8;
   --place-text: var(--ink);
-  --place-muted: #566264;
+  --place-muted: #545f61;
   --place-link: #315f60;
-  --place-type: #786c54;
-  --place-number: #ac9b72;
+  --place-type: #675c48;
+  --place-number: #695c3e;
   --photo-ground: #1b343b;
   --on-photo: var(--cream);
   --on-photo-body: rgba(247, 240, 222, .87);
@@ -97,6 +99,7 @@
   --text-muted: #c3c7ba;
   --text-meta: #c3c7ba;
   --text-index: #d8b761;
+  --rust-text: #d5a99a;
   --link: #e4c975;
   --warning: #f3bd96;
   --rule: rgba(234, 227, 206, .3);
@@ -114,6 +117,7 @@
     --text-muted: #c3c7ba;
     --text-meta: #c3c7ba;
     --text-index: #d8b761;
+    --rust-text: #d5a99a;
     --link: #e4c975;
     --warning: #f3bd96;
     --rule: rgba(234, 227, 206, .3);
