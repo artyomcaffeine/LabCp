@@ -2,7 +2,6 @@
    Ej.: openMeteo({ current: 'temperature_2m' }) → GET …/v1/forecast?latitude=9.3859&longitude=-71.8005&current=… */
 import { OPEN_METEO } from './hosts';
 import { CONGO_MIRADOR, ZONE } from './lake';
-import { timeout } from './timeout';
 
 const API = `${OPEN_METEO}/v1/forecast`;
 const TIMEOUT_MS = 15000;
@@ -17,7 +16,7 @@ export async function openMeteo(params: Record<string, string | number>): Promis
     ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
   });
 
-  const res = await fetch(`${API}?${query}`, { signal: timeout(TIMEOUT_MS) });
+  const res = await fetch(`${API}?${query}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) {
     throw new Error(`Open-Meteo ${res.status}`);
   }

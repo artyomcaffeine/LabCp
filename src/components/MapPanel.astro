@@ -81,14 +81,27 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
   /* MapLibre empieza a descargarse cuando al mapa le falta esto para entrar en pantalla. */
   const PRELOAD_MARGIN = '300px';
 
-  /* El mapa con los lugares y, si lo pides, tu posición y la distancia a cada lugar. */
-  function initMap(panel: HTMLElement, t: Text, lang: string) {
-    const canvas = panel.querySelector<HTMLElement>('[data-map-canvas]')!;
-    const button = panel.querySelector<HTMLButtonElement>('[data-locate]')!;
-    const note = panel.querySelector<HTMLElement>('[data-map-status]')!;
-    const privacy = note.textContent ?? '';
+  /* El panel leído del HTML: sus elementos, textos y formatos, y de dónde salió el estilo del mapa. */
+  interface Panel {
+    canvas: HTMLElement;
+    button: HTMLButtonElement;
+    note: HTMLElement;
+    /* El aviso de privacidad, el texto inicial de `note`. */
+    privacy: string;
+    places: Place[];
+    t: Text;
+    dirs: string[];
+    km: Intl.NumberFormat;
+    meters: Intl.NumberFormat;
+    basemap: Basemap;
+  }
 
-    const places: Place[] = [...panel.querySelectorAll<HTMLElement>('[data-lat]')].map((li, i) => ({
+  function readPanel(el: HTMLElement): Panel {
+    const t: Text = JSON.parse(el.dataset.t ?? '{}');
+    const lang = el.dataset.lang ?? DEFAULT_LANG;
+    const note = el.querySelector<HTMLElement>('[data-map-status]')!;
+
+    const places: Place[] = [...el.querySelectorAll<HTMLElement>('[data-lat]')].map((li, i) => ({
       button: li.querySelector('button')!,
       away: li.querySelector<HTMLElement>('[data-away]')!,
       name: li.dataset.name!,
@@ -97,157 +110,165 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
       lat: Number(li.dataset.lat),
     }));
 
-    const dirs = t['today.dirs'].split(' ');
-    const km = new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 });
-    const meters = new Intl.NumberFormat(lang, { style: 'unit', unit: 'meter', maximumFractionDigits: 0 });
-    let basemap: Basemap = Basemap.Online;
+    return {
+      canvas: el.querySelector<HTMLElement>('[data-map-canvas]')!,
+      button: el.querySelector<HTMLButtonElement>('[data-locate]')!,
+      note,
+      privacy: note.textContent ?? '',
+      places,
+      t,
+      dirs: t['today.dirs'].split(' '),
+      km: new Intl.NumberFormat(lang, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 }),
+      meters: new Intl.NumberFormat(lang, { style: 'unit', unit: 'meter', maximumFractionDigits: 0 }),
+      basemap: Basemap.Online,
+    };
+  }
 
-    /* El aviso bajo el mapa, con "mapa sin conexión" detrás cuando el estilo es el de respaldo. */
-    function say(message: string) {
-      const offline = basemap === Basemap.Offline ? t['today.mapOffline'] : '';
-      note.textContent = [message, offline].filter(Boolean).join(' ');
+  /* El aviso bajo el mapa, con "mapa sin conexión" detrás cuando el estilo es el de respaldo. */
+  function say(panel: Panel, message: string) {
+    const offline = panel.basemap === Basemap.Offline ? panel.t['today.mapOffline'] : '';
+    panel.note.textContent = [message, offline].filter(Boolean).join(' ');
+  }
+
+  /* Hasta dónde está un lugar desde tu posición. Ej.: 850 m, o 12,4 km · NO. */
+  function away(panel: Panel, here: Point, place: Place) {
+    const distance = distanceKm(here, place);
+    if (distance < 1) {
+      return panel.meters.format(Math.round(distance * 1000));
     }
 
-    /* Hasta dónde está un lugar desde tu posición. Ej.: 850 m, o 12,4 km · NO. */
-    function away(here: Point, place: Place) {
-      const distance = distanceKm(here, place);
-      if (distance < 1) {
-        return meters.format(Math.round(distance * 1000));
-      }
+    return `${panel.km.format(distance)} · ${heading(here, place, panel.dirs)}`;
+  }
 
-      return `${km.format(distance)} · ${heading(here, place, dirs)}`;
+  /* En el teléfono la leyenda va debajo del mapa: si el mapa no se ve entero, lo trae a la pantalla. */
+  function reveal(canvas: HTMLElement) {
+    const box = canvas.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight) {
+      return;
     }
 
-    /* En el teléfono la leyenda va debajo del mapa: si el mapa no se ve entero, lo trae a la pantalla. */
-    function reveal() {
-      const box = canvas.getBoundingClientRect();
-      if (box.top >= 0 && box.bottom <= innerHeight) {
-        return;
-      }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    canvas.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  }
 
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      canvas.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-    }
-
-    /* La leyenda: cada lugar centra el mapa en él. */
-    function bindLegend(map: TourMap) {
-      for (const p of places) {
-        p.button.addEventListener('click', () => {
-          places.forEach((q) => q.button.removeAttribute('aria-current'));
-          p.button.setAttribute('aria-current', 'true');
-          map.flyTo(p, PLACE_ZOOM);
-          reveal();
-        });
-      }
-    }
-
-    /* Tu posición: se pide al pulsar el botón y se sigue mientras la página está abierta. */
-    function bindLocate(map: TourMap) {
-      let here: Point | null = null;
-
-      /* La primera vez: si estás lejos del lago, el mapa va a ti; si no, te encuadra con los lugares. */
-      function frame(point: Point) {
-        if (distanceKm(point, CONGO_MIRADOR) > FAR_KM) {
-          map.flyTo(point, PLACE_ZOOM);
-          return;
-        }
-
-        map.fit([point, ...places], ME_ZOOM);
-      }
-
-      /* Cada lectura: mueve tu punto y su círculo, y actualiza la precisión y las distancias. */
-      function update(fix: Fix) {
-        const first = !here;
-        here = { lon: fix.lon, lat: fix.lat };
-
-        map.showUser(here, fix.accuracy);
-        say(`${t['today.accuracy']}: ± ${meters.format(Math.round(fix.accuracy))}`);
-
-        for (const p of places) {
-          p.away.textContent = away(here, p);
-        }
-
-        if (!first) {
-          return;
-        }
-
-        button.textContent = t['today.recenter'];
-        frame(here);
-      }
-
-      /* También al volver a la página (followFix): sin posición, el punto y las distancias viejas se borran y el botón vuelve
-         a pedirla, en vez de centrar el mapa en la última. */
-      function fail(error: LocateError) {
-        say(error === LocateError.Denied ? t['today.denied'] : t['today.unavailable']);
-        button.disabled = false;
-        button.textContent = t['today.locate'];
-        here = null;
-        map.hideUser();
-
-        for (const p of places) {
-          p.away.textContent = '';
-        }
-      }
-
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        if (here) {
-          map.flyTo(here, Math.max(map.zoom(), ME_ZOOM));
-          return;
-        }
-
-        button.disabled = true;
-        say(t['today.locating']);
-        await followFix((fix) => {
-          button.disabled = false;
-          update(fix);
-        }, fail);
+  /* La leyenda: cada lugar centra el mapa en él. */
+  function bindLegend(panel: Panel, map: TourMap) {
+    for (const p of panel.places) {
+      p.button.addEventListener('click', () => {
+        panel.places.forEach((q) => q.button.removeAttribute('aria-current'));
+        p.button.setAttribute('aria-current', 'true');
+        map.flyTo(p, PLACE_ZOOM);
+        reveal(panel.canvas);
       });
     }
+  }
 
-    async function start() {
-      let map: TourMap;
+  /* La primera vez que te encuentra: si estás lejos del lago, el mapa va a ti; si no, te encuadra con los lugares. */
+  function frame(panel: Panel, map: TourMap, here: Point) {
+    if (distanceKm(here, CONGO_MIRADOR) > FAR_KM) {
+      map.flyTo(here, PLACE_ZOOM);
+      return;
+    }
 
-      try {
-        map = await createMap(canvas, places, {
-          zoomIn: t['today.zoomIn'], zoomOut: t['today.zoomOut'], credits: t['today.credits'],
-          gestureTouch: t['today.gestureTouch'], gestureWheel: t['today.gestureWheel'], gestureMac: t['today.gestureMac'],
-        });
-      } catch {
-        canvas.textContent = t['today.mapError'];
+    map.fit([here, ...panel.places], ME_ZOOM);
+  }
+
+  /* Tu posición: se pide al pulsar el botón y se sigue mientras la página está abierta. */
+  function bindLocate(panel: Panel, map: TourMap) {
+    const { button, places, t } = panel;
+    let here: Point | null = null;
+
+    /* Cada lectura: mueve tu punto y su círculo, y actualiza la precisión y las distancias. */
+    function update(fix: Fix) {
+      const first = !here;
+      here = { lon: fix.lon, lat: fix.lat };
+
+      map.showUser(here, fix.accuracy);
+      say(panel, `${t['today.accuracy']}: ± ${panel.meters.format(Math.round(fix.accuracy))}`);
+
+      for (const p of places) {
+        p.away.textContent = away(panel, here, p);
+      }
+
+      if (!first) {
         return;
       }
 
-      basemap = map.basemap;
-      if (basemap === Basemap.Offline) {
-        say(privacy);
-      }
-
-      bindLegend(map);
-      bindLocate(map);
+      button.textContent = t['today.recenter'];
+      frame(panel, map, here);
     }
 
-    /* MapLibre pesa: solo se descarga cuando el mapa está a punto de verse. */
+    /* También al volver a la página (followFix): sin posición, el punto y las distancias viejas se borran y el botón vuelve
+       a pedirla, en vez de centrar el mapa en la última. */
+    function fail(error: LocateError) {
+      say(panel, error === LocateError.Denied ? t['today.denied'] : t['today.unavailable']);
+      button.disabled = false;
+      button.textContent = t['today.locate'];
+      here = null;
+      map.hideUser();
+
+      for (const p of places) {
+        p.away.textContent = '';
+      }
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (here) {
+        map.flyTo(here, Math.max(map.zoom(), ME_ZOOM));
+        return;
+      }
+
+      button.disabled = true;
+      say(panel, t['today.locating']);
+      await followFix((fix) => {
+        button.disabled = false;
+        update(fix);
+      }, fail);
+    });
+  }
+
+  /* Crea el mapa y conecta la leyenda y el botón de tu posición. */
+  async function start(panel: Panel) {
+    const { t } = panel;
+    let map: TourMap;
+
+    try {
+      map = await createMap(panel.canvas, panel.places, {
+        zoomIn: t['today.zoomIn'], zoomOut: t['today.zoomOut'], credits: t['today.credits'],
+        gestureTouch: t['today.gestureTouch'], gestureWheel: t['today.gestureWheel'], gestureMac: t['today.gestureMac'],
+      });
+    } catch {
+      panel.canvas.textContent = t['today.mapError'];
+      return;
+    }
+
+    panel.basemap = map.basemap;
+    if (panel.basemap === Basemap.Offline) {
+      say(panel, panel.privacy);
+    }
+
+    bindLegend(panel, map);
+    bindLocate(panel, map);
+  }
+
+  /* El mapa con los lugares y, si lo pides, tu posición y la distancia a cada lugar. MapLibre pesa: solo se
+     descarga cuando el mapa está a punto de verse. */
+  function init() {
+    const el = document.querySelector<HTMLElement>('[data-map]');
+    if (!el) {
+      return;
+    }
+
+    const panel = readPanel(el);
     new IntersectionObserver((entries, observer) => {
       if (!entries.some((e) => e.isIntersecting)) {
         return;
       }
 
       observer.disconnect();
-      start();
-    }, { rootMargin: PRELOAD_MARGIN }).observe(panel);
-  }
-
-  function init() {
-    const panel = document.querySelector<HTMLElement>('[data-map]');
-    if (!panel) {
-      return;
-    }
-
-    const t: Text = JSON.parse(panel.dataset.t ?? '{}');
-    const lang = panel.dataset.lang ?? DEFAULT_LANG;
-
-    initMap(panel, t, lang);
+      start(panel);
+    }, { rootMargin: PRELOAD_MARGIN }).observe(el);
   }
 
   init();

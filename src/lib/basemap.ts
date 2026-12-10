@@ -4,7 +4,6 @@
 import type { GeoJSONSourceSpecification, StyleSpecification } from 'maplibre-gl';
 import region from '../assets/map/lago.json';
 import { OPENFREEMAP } from './hosts';
-import { timeout } from './timeout';
 
 const LIBERTY = `${OPENFREEMAP}/styles/liberty`;
 const TIMEOUT_MS = 10000;
@@ -15,7 +14,7 @@ export type Basemap = (typeof Basemap)[keyof typeof Basemap];
 
 export async function loadBasemap(): Promise<{ style: StyleSpecification; source: Basemap }> {
   try {
-    const res = await fetch(LIBERTY, { signal: timeout(TIMEOUT_MS) });
+    const res = await fetch(LIBERTY, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (res.ok) {
       return { style: await res.json(), source: Basemap.Online };
     }

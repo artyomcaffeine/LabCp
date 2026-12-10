@@ -9,7 +9,7 @@ html { scroll-padding-top: calc(var(--topbar-height) + env(safe-area-inset-top, 
 /* Sin el destello gris que los navegadores móviles ponen al tocar un enlace o botón. El foco con teclado se mantiene. */
 html { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { background: var(--surface); color: var(--text); overflow-x: hidden; }
+body { overflow-x: hidden; }
 img { max-width: 100%; }
 
 /* En horizontal, la muesca y las esquinas redondeadas quedan a un lado: todo el contenido se aparta lo que midan.
@@ -131,9 +131,6 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   /* Como el menú: llega hasta el borde inferior de la pantalla y se desplaza por dentro. */
   .lang-menu ul { max-height: calc(100dvh - var(--topbar-height) - env(safe-area-inset-top, 0px)); }
 }
-
-/* Notas */
-.ct-note { color: var(--text-muted); }
 
 /* Una palabra enorme detrás de una sección. Decorativa (aria-hidden). */
 .watermark {

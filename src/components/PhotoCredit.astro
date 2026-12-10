@@ -1,17 +1,12 @@
 ---
 /* Crédito de una foto: autor, fuente y licencia, con enlace a su ficha (lib/credits.ts) y a la licencia.
    Cada parte va entera en su línea: si no cabe, el texto se corta en " · ", no dentro de "CC BY-SA". */
-import { licenceUrl, type Credit } from '../lib/credits';
+import { CREDIT_SEPARATOR, splitCredit, type Credit } from '../lib/credits';
 
 interface Props { class?: string; credit: Credit }
 const { class: cls, credit } = Astro.props;
 
-const SEPARATOR = ' · ';
-const parts = credit.text.split(SEPARATOR);
-
 /* Ej.: "Autor · Wikimedia Commons" → ficha; "CC BY-SA 2.0" → licencia. Sin licencia enlazable, todo a la ficha. */
-const licence = parts.at(-1)!;
-const deed = licenceUrl(licence);
-const source = deed ? parts.slice(0, -1) : parts;
+const { source, licence } = splitCredit(credit.text);
 ---
-<span class={cls}><a href={credit.url} target="_blank" rel="noreferrer">{source.map((part, i) => <>{i > 0 && SEPARATOR}<span class="credit-part">{part}</span></>)}</a>{deed && <>{SEPARATOR}<a href={deed} target="_blank" rel="noreferrer"><span class="credit-part">{licence}</span></a></>}</span>
+<span class={cls}><a href={credit.url} target="_blank" rel="noreferrer">{source.map((part, i) => <>{i > 0 && CREDIT_SEPARATOR}<span class="credit-part">{part}</span></>)}</a>{licence && <>{CREDIT_SEPARATOR}<a href={licence.url} target="_blank" rel="noreferrer"><span class="credit-part">{licence.name}</span></a></>}</span>
