@@ -18,7 +18,14 @@ function block(selector: string) {
 }
 
 const light = block(':root');
-const dark = { ...light, ...block('[data-theme="night"]') };
+const night = block('[data-theme="night"]');
+const dark = { ...light, ...night };
+
+/* Dark mode is written twice in tokens.css: for night bands, and for the system setting. The checks below read the
+   first copy; the second must not drift from it. */
+test('system dark mode uses the night band colours', () => {
+  expect(block(':root:not([data-theme="paper"])')).toEqual(night);
+});
 
 /* A token's colour, following var(--…) chains. */
 function colour(tokens: Record<string, string>, name: string): string {
