@@ -7,9 +7,7 @@
    Los archivos Markdown no cambian. */
 import type { Element, ElementContent } from 'hast';
 import type { HastPluginDefinition } from 'satteri';
-import { licenceUrl } from './credits';
-
-const SEPARATOR = ' · ';
+import { CREDIT_SEPARATOR, splitCredit } from './credits';
 
 const link = (href: string, text: string): Element =>
   ({ type: 'element', tagName: 'a', properties: { href }, children: [{ type: 'text', value: text }] });
@@ -25,15 +23,13 @@ export const licenceLinks: HastPluginDefinition = {
         return;
       }
 
-      const parts = ctx.textContent(a).split(SEPARATOR);
-      const licence = parts.pop()!;
-      const deed = licenceUrl(licence);
-      if (parts.length === 0 || !deed) {
+      const { source, licence } = splitCredit(ctx.textContent(a));
+      if (!licence) {
         return;
       }
 
-      const source = link(String(a.properties.href), parts.join(SEPARATOR));
-      const children: ElementContent[] = [source, { type: 'text', value: SEPARATOR }, link(deed, licence)];
+      const sourceLink = link(String(a.properties.href), source.join(CREDIT_SEPARATOR));
+      const children: ElementContent[] = [sourceLink, { type: 'text', value: CREDIT_SEPARATOR }, link(licence.url, licence.name)];
       ctx.replaceNode(em, { ...em, children } as Element);
     },
   },
