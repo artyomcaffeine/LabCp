@@ -105,7 +105,7 @@ Prueba sin conexión en un teléfono real:
 4. Un enlace externo debe abrir el navegador del teléfono (que dirá que no hay conexión: es lo esperado).
 5. Mira que la barra superior no quede debajo de la hora y que el pie no choque con la barra de gestos.
 
-iOS necesita un Mac con Xcode (`npm run app:ios`).
+iOS necesita un Mac con Xcode (`npm run app:ios`). La app pide iOS 16.4 o más nuevo: Vite compila el JavaScript para Safari 16.4, y en uno anterior el mapa no carga.
 
 ## Errores comunes
 
