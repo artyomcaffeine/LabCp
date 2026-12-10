@@ -6,6 +6,8 @@ import '../styles/bundle.css';
 import '../styles/site.css';
 import { LANGS, LANG_NAMES, useTranslations } from '../i18n/ui';
 import { asset, homeUrl } from '../lib/pages';
+
+const t = useTranslations('es');
 ---
 <!doctype html>
 <html lang="es">
@@ -18,7 +20,7 @@ import { asset, homeUrl } from '../lib/pages';
 </head>
 <body>
   <main class="ct-section picker" data-theme="night">
-    <h1 class="ct-brand-mark display-brand">404</h1>
+    <h1 class="ct-brand-mark display-brand">404<span class="sr-only"> · {t('notFound.title')}</span></h1>
     <ul>
       {LANGS.map((l) => (
         <li lang={l}>
