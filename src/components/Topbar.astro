@@ -84,56 +84,21 @@ const MENU_ICON = 'M4 5h16M4 12h16M4 19h16';
     button.setAttribute('aria-expanded', String(open));
   }
 
+  const isNavOpen = () => nav.classList.contains('is-open');
+
+  /* Grupos del menú (<details name="nav-group">: el navegador ya deja uno solo abierto). */
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-nav-group]')];
+  const openGroup = () => groups.find((g) => g.open);
+
   button.addEventListener('click', () => {
-    const state = nav.classList.contains('is-open') ? Nav.Closed : Nav.Open;
+    const state = isNavOpen() ? Nav.Closed : Nav.Open;
     setNav(state);
     if (state === Nav.Open) {
       menu.open = false;
     }
   });
 
-  /* Como el idioma, se cierra al pulsar fuera o con Escape (que devuelve el foco al botón). Con un grupo abierto,
-     Escape cierra primero el grupo (más abajo): este listener se registra antes, así lo ve todavía abierto. */
-  document.addEventListener('click', (e) => {
-    const target = e.target as Node;
-    if (!nav.classList.contains('is-open') || nav.contains(target) || button.contains(target)) {
-      return;
-    }
-
-    setNav(Nav.Closed);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !nav.classList.contains('is-open') || openGroup()) {
-      return;
-    }
-
-    setNav(Nav.Closed);
-    button.focus();
-  });
-
-  /* El idioma (un <details>) se abre y cierra solo, también sin JavaScript. Se cierra al pulsar fuera
-     o con Escape, y recuerda el idioma elegido para la próxima visita a la raíz del sitio. */
-  document.addEventListener('click', (e) => {
-    if (!menu.contains(e.target as Node)) {
-      menu.open = false;
-    }
-  });
-
-  menu.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !menu.open) {
-      return;
-    }
-
-    menu.open = false;
-    menu.querySelector('summary')!.focus();
-  });
-
-  /* Grupos del menú (<details name="nav-group">: el navegador ya deja uno solo abierto). Se cierran al pulsar
-     fuera o con Escape. Abrir un grupo cierra el idioma, y abrir el idioma cierra los grupos y la navegación. */
-  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-nav-group]')];
-  const openGroup = () => groups.find((g) => g.open);
-
+  /* Abrir un grupo cierra el idioma; abrir el idioma cierra los grupos y la navegación. */
   groups.forEach((g) => {
     g.addEventListener('toggle', () => {
       if (g.open) {
@@ -151,23 +116,51 @@ const MENU_ICON = 'M4 5h16M4 12h16M4 19h16';
     setNav(Nav.Closed);
   });
 
+  /* Pulsar fuera de un desplegable abierto lo cierra. */
   document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+
     const group = openGroup();
-    if (group && !group.contains(e.target as Node)) {
+    if (group && !group.contains(target)) {
       group.open = false;
+    }
+
+    if (!menu.contains(target)) {
+      menu.open = false;
+    }
+
+    if (isNavOpen() && !nav.contains(target) && !button.contains(target)) {
+      setNav(Nav.Closed);
     }
   });
 
+  /* Escape cierra solo el de más dentro y devuelve el foco a lo que lo abrió:
+     un grupo (dentro de la navegación), si no el idioma, si no la navegación. */
   document.addEventListener('keydown', (e) => {
-    const group = openGroup();
-    if (e.key !== 'Escape' || !group) {
+    if (e.key !== 'Escape') {
       return;
     }
 
-    group.open = false;
-    group.querySelector('summary')!.focus();
+    const group = openGroup();
+    if (group) {
+      group.open = false;
+      group.querySelector('summary')!.focus();
+      return;
+    }
+
+    if (menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+      return;
+    }
+
+    if (isNavOpen()) {
+      setNav(Nav.Closed);
+      button.focus();
+    }
   });
 
+  /* El idioma elegido se recuerda para la próxima visita a la raíz del sitio. */
   menu.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach((a) => {
     a.addEventListener('click', () => rememberLang(a.hreflang));
   });
