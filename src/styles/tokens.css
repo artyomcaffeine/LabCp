@@ -67,6 +67,9 @@
   --font-brand: 'Federo', 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
+  /* Letra mínima: créditos, rótulos y marcas (--size-fine); lo que hay que leer, como avisos y datos (--size-small). */
+  --size-fine: 10px;
+  --size-small: 12px;
   --topbar-height: 70px;
   --topbar-height-sm: 60px;
   --section-pad: 96px;
@@ -147,4 +150,4 @@
 .mono-action { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 .mono-brand { font-family: var(--font-mono); font-size: 11px; line-height: 1.05; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; }
 .mono-data { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; font-weight: 400; }
-.mono-credit { font-family: var(--font-mono); font-size: 8px; line-height: 1.5; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.mono-credit { font-family: var(--font-mono); font-size: var(--size-fine); line-height: 1.5; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }

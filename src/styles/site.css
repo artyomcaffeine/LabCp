@@ -56,7 +56,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
      │ flag │   (hueco)          │ ◈ CATATUMBO DIGITAL  ← --brand-gap; logo y nombre: --brand-credit
      └──────┘ EL FARO DEL ZULIA  │                      ← --brand-tagline
    Donde falta sitio (menú en línea estrecho, teléfonos), logo y nombre bajan bajo el lema. */
-.ct-topbar .ct-brand { --brand-title: 22px; --brand-gap: 4px; --brand-tagline: 9px; --brand-credit: 22px; }
+.ct-topbar .ct-brand { --brand-title: 22px; --brand-gap: 4px; --brand-tagline: var(--size-fine); --brand-credit: 22px; }
 .ct-topbar .ct-brand-text { display: flex; align-items: center; gap: 14px; }
 .ct-topbar .ct-brand .mono-brand { font-family: var(--font-brand); font-size: var(--brand-title); font-weight: 400; letter-spacing: .06em; line-height: 1; }
 .ct-topbar .ct-brand .mono-brand small { font-family: var(--font-mono); font-weight: 400; font-size: var(--brand-tagline); margin-top: var(--brand-gap); }
@@ -67,23 +67,22 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 /* El logo de "Catatumbo Digital" y su nombre, tras una raya fina. El ancho del logo sale de su proporción. */
 .ct-topbar .ct-brand-credit { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: var(--border-hairline) solid var(--rule); }
 .ct-topbar .ct-brand .ct-logo { display: block; height: var(--brand-credit); width: auto; }
-.ct-topbar .ct-brand-credit small { margin: 0; font-family: var(--font-mono); font-size: 9px; line-height: 1; }
+.ct-topbar .ct-brand-credit small { margin: 0; font-family: var(--font-mono); font-size: var(--size-fine); line-height: 1; }
 
 /* Debajo del lema, sin raya: logo y nombre en una línea pequeña. */
 @media (max-width: 1040px) {
   .ct-topbar .ct-brand { align-items: flex-start; }
   .ct-topbar .ct-brand-text { flex-direction: column; align-items: flex-start; gap: 6px; }
   .ct-topbar .ct-brand-credit { gap: 5px; padding-left: 0; border-left: 0; }
-  .ct-topbar .ct-brand-credit small { font-size: calc(var(--brand-credit) * .62); }
 }
 
 /* Entre 651 y 1040 px el menú en línea deja poco sitio: la marca encoge. En teléfonos la barra mide 60 px. */
 @media (min-width: 651px) and (max-width: 1040px) {
-  .ct-topbar .ct-brand { --brand-title: 13px; --brand-tagline: 7px; --brand-credit: 9px; }
+  .ct-topbar .ct-brand { --brand-title: 13px; --brand-tagline: var(--size-fine); --brand-credit: 9px; }
 }
 
 @media (max-width: 650px) {
-  .ct-topbar .ct-brand { --brand-title: 19px; --brand-gap: 3px; --brand-tagline: 8px; --brand-credit: 10px; }
+  .ct-topbar .ct-brand { --brand-title: 19px; --brand-gap: 3px; --brand-tagline: var(--size-fine); --brand-credit: 10px; }
   .ct-topbar .ct-brand-text { gap: 4px; }
 }
 
@@ -193,11 +192,11 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .prose a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose blockquote { margin: 28px 0; padding: 3px 0 3px 17px; border-left: var(--border-note) solid var(--rust); }
 .prose blockquote p { color: var(--text-muted); font-size: 13px; line-height: 1.7; margin: 0; }
-.prose h3 + p > em:only-child { font: 10px/1.4 var(--font-mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); }
+.prose h3 + p > em:only-child { font: var(--size-small)/1.4 var(--font-mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); }
 .prose hr { margin: 56px 0; border: 0; border-top: var(--border-hairline) solid var(--rule); }
 .prose table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; }
 .prose th, .prose td { padding: 14px 16px 14px 0; border-bottom: var(--border-hairline) solid var(--rule); text-align: left; vertical-align: top; font: 14px/1.6 var(--font-sans); color: var(--text-body); }
-.prose th { font: 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); font-weight: 400; }
+.prose th { font: var(--size-small)/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); font-weight: 400; }
 .prose td:first-child { font: 500 24px/1.15 var(--font-display); color: var(--text); white-space: nowrap; }
 
 /* Foto dentro del texto: la imagen y, en la línea siguiente, su crédito en cursiva con enlace.
@@ -206,7 +205,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
    El crédito usa la letra de .mono-credit, como el de la foto del banner. */
 .prose p:has(> img) { margin: 36px 0; }
 .prose p > img { display: block; height: auto; background: var(--photo-ground); filter: saturate(.7); }
-.prose p > img + em { display: block; margin-top: 10px; font: 8px/1.5 var(--font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.prose p > img + em { display: block; margin-top: 10px; font: var(--size-fine)/1.5 var(--font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 .prose p > img + em a { color: inherit; }
 
 /* Fila de texto y foto, como en kyoto.travel: lib/photo-rows.ts la arma y la foto alterna de lado,
@@ -228,7 +227,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .prose .tours li { margin: 0; padding: 20px 0; border-bottom: var(--border-hairline) solid var(--rule); }
 .prose .tours h3 { margin: 0 0 6px; }
 .prose .tours p { margin: 0 0 6px; }
-.prose .tour-meta { font: 10px/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.prose .tour-meta { font: var(--size-small)/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 
 /* Tiempo y localización (Today.astro): arriba el mapa; debajo, el panel de esta noche y la lista de las noches siguientes. */
 .today-weather { margin-top: 64px; }
@@ -251,7 +250,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .today-map .ct-legend button { display: flex; gap: 11px; align-items: baseline; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .today-map .ct-legend button:hover strong, .today-map .ct-legend button[aria-current] strong { color: var(--rust-text); }
 .today-map .ct-legend button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.today-map .ct-legend small { display: block; margin-top: 3px; font: 10px var(--font-mono); color: var(--text-meta); }
+.today-map .ct-legend small { display: block; margin-top: 3px; font: var(--size-small) var(--font-mono); color: var(--text-meta); }
 .today-map .ct-legend small:empty { display: none; }
 .map-pin { display: flex; align-items: center; gap: 4px; pointer-events: none; }
 /* .ct-map svg (del sistema de diseño) estira los SVG a todo el ancho: los de los marcadores tienen su propio tamaño. */
@@ -263,7 +262,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .nights-title:has(+ .nights:empty) { display: none; }
 .nights { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
 .nights li { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px var(--column-gap); align-items: end; padding: 16px 0; border-bottom: var(--border-hairline) solid var(--rule); font: 13px var(--font-mono); color: var(--text-body); }
-.nights small { display: block; margin-bottom: 5px; font: 9px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.nights small { display: block; margin-bottom: 5px; font: var(--size-fine) var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 .nights .night-date { color: var(--text); }
 
 /* Pie: el mapa del sitio en su propia fila con línea, una columna por grupo del menú, como kyoto.travel. */
