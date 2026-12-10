@@ -64,3 +64,11 @@ describe.each([['light', light], ['dark', dark]] as const)('%s mode', (_, tokens
     expect(ratio(colour(tokens, text), colour(tokens, bg))).toBeGreaterThanOrEqual(NON_TEXT);
   });
 });
+
+/* site.css loads after bundle.css: a `.ct-note { color }` there overrode `.ct-note-warning`, and the draft and
+   offline notices showed in grey instead of the warning colour. */
+test('site.css leaves the colour of notes to bundle.css', () => {
+  const site = readFileSync('src/styles/site.css', 'utf8');
+
+  expect(site).not.toMatch(/(^|[,}\s])\.ct-note\s*\{[^}]*\bcolor:/);
+});
