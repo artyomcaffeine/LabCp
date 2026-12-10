@@ -154,6 +154,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 
 /* Inicio: tarjetas de las páginas */
 .ct-place .card-icon { color: var(--place-type); }
+/* Foco visible sobre el fondo claro de la ficha, también en modo oscuro (WCAG 1.4.11). */
+.ct-place { --focus: var(--place-focus); }
 .ct-place h3 { margin-top: 30px; }
 /* Una palabra larga (alemán: "Verantwortungsvoll") no cabe en 320 px y ensanchaba toda la página: se parte con guion. */
 .ct-place h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
