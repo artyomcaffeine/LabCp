@@ -47,6 +47,8 @@
   --place-link: #315f60;
   --place-type: #675c48;
   --place-number: #695c3e;
+  /* Las fichas siguen claras en modo oscuro: su foco sigue siendo --rust. */
+  --place-focus: var(--rust);
   --photo-ground: #1b343b;
   --on-photo: var(--cream);
   --on-photo-body: rgba(247, 240, 222, .87);
@@ -100,6 +102,7 @@
   --text-meta: #c3c7ba;
   --text-index: #d8b761;
   --rust-text: #d5a99a;
+  --focus: var(--rust-text);
   --link: #e4c975;
   --warning: #f3bd96;
   --rule: rgba(234, 227, 206, .3);
@@ -118,6 +121,7 @@
     --text-meta: #c3c7ba;
     --text-index: #d8b761;
     --rust-text: #d5a99a;
+    --focus: var(--rust-text);
     --link: #e4c975;
     --warning: #f3bd96;
     --rule: rgba(234, 227, 206, .3);

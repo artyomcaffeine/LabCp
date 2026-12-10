@@ -26,6 +26,8 @@ export default defineConfig({
   site: pages ? `https://${owner.toLowerCase()}.github.io` : process.env.SITE_URL,
   base: pages ? `/${repo}` : '/',
   trailingSlash: 'always',
+  /* Al pasar el ratón o el foco por un enlace interno, la página se descarga: el clic la abre sin esperar. */
+  prefetch: { prefetchAll: true },
   /* Créditos de las fotos Markdown con enlace a su licencia (src/lib/licence-links.ts), y fotos al lado del texto,
      alternando de lado (src/lib/photo-rows.ts). */
   /* Sin resaltado de código: el contenido no tiene bloques de código, y Shiki usa estilos en línea que la CSP

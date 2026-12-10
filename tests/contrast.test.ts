@@ -2,8 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
 /* Text colours against every background they sit on, in light and dark mode: WCAG AA asks 4.5:1 for normal text.
-   Logos (.ct-brand-mark), borders and focus rings use --rust, not text tokens, and are not checked here. */
+   Logos (.ct-brand-mark) and borders use --rust, not text tokens, and are not checked here. */
 const AA = 4.5;
+
+/* WCAG 1.4.11: focus rings need 3:1 against what they sit on. */
+const NON_TEXT = 3;
 
 const css = readFileSync('src/styles/tokens.css', 'utf8');
 
@@ -48,5 +51,9 @@ const pairs = (texts: string[], backgrounds: string[]) => texts.flatMap((text) =
 describe.each([['light', light], ['dark', dark]] as const)('%s mode', (_, tokens) => {
   test.each([...pairs(TEXT, SURFACES), ...pairs(PLACE_TEXT, PLACES)])('--$text on --$bg reaches 4.5:1', ({ text, bg }) => {
     expect(ratio(colour(tokens, text), colour(tokens, bg))).toBeGreaterThanOrEqual(AA);
+  });
+
+  test.each([...pairs(['focus'], SURFACES), ...pairs(['place-focus'], PLACES)])('--$text ring on --$bg reaches 3:1', ({ text, bg }) => {
+    expect(ratio(colour(tokens, text), colour(tokens, bg))).toBeGreaterThanOrEqual(NON_TEXT);
   });
 });

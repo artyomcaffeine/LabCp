@@ -24,3 +24,12 @@ test('is kept out of search engines', async () => {
 
   expect(html).toContain('<meta name="robots" content="noindex">');
 });
+
+/* "404" alone does not tell a screen reader user what happened: the heading says it in words. */
+test('names the error in its heading', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(NotFound as unknown as Component);
+  const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '';
+
+  expect(heading).toContain(HOMES.es);
+});
