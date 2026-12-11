@@ -1,0 +1,57 @@
+---
+/* "Durante el año": cuánto relampaguea cada mes (aproximado, de dos estudios) y los episodios conocidos, como la
+   pausa de 2010. Datos fijos (lib/lightning.ts); el script solo marca el mes en curso, en hora del lago.
+
+     LightningYear.astro ──▶ lib/lightning.ts */
+import Icon from './Icon.astro';
+import { EVENTS, MONTHLY, SOURCES } from '../lib/lightning';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/* Ej.: 0 → 'ene' (es), 'Jan' (en). */
+const monthName = (index: number) =>
+  new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' }).format(Date.UTC(2000, index, 1));
+
+/* Ej.: '2010-01' a '2010-03' → 'January – March 2010' (en), 'enero–marzo de 2010' (es). */
+const monthOf = (ym: string) => Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 1);
+const span = (from: string, to: string) =>
+  new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).formatRange(monthOf(from), monthOf(to));
+---
+<div class="ct-index mono-eyebrow today-year">{t('year.index')}</div>
+<article class="ct-panel lightning-year">
+  <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('year.where')}</span><Icon name="calendar" size={20} /></div>
+  <h2 class="ct-panel-title display-panel">{t('year.title')}</h2>
+  <ol class="year-months" data-months>
+    {MONTHLY.map((level, i) => (
+      <li class={`level-${level}`} data-month={i + 1}>
+        <span class="year-month">{monthName(i)}</span>
+        <span class="year-bar" aria-hidden="true"><span></span></span>
+        <span class="year-level">{t(`year.${level}`)}<small data-now hidden> · {t('year.now')}</small></span>
+      </li>
+    ))}
+  </ol>
+  <p class="copy-small year-note">{t('year.note')}</p>
+  <h3 class="year-history mono-eyebrow">{t('year.history')}</h3>
+  <ul class="year-events">
+    {EVENTS.map((e) => (
+      <li><time datetime={e.from}>{span(e.from, e.to)}</time> {t(e.text)}</li>
+    ))}
+  </ul>
+  <p class="ct-panel-refresh">
+    <span>{t('year.source')}: {SOURCES.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></>)}</span>
+  </p>
+</article>
+
+<script>
+  import { lakeMonth } from '../lib/lightning';
+
+  /* El mes en curso (en el lago): resaltado y anunciado como fecha actual. */
+  const row = document.querySelector(`[data-months] [data-month="${lakeMonth()}"]`);
+  if (row) {
+    row.setAttribute('aria-current', 'date');
+    row.querySelector<HTMLElement>('[data-now]')!.hidden = false;
+  }
+</script>

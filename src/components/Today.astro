@@ -1,10 +1,12 @@
 ---
-/* "Tiempo y ubicación" (página con key 'today'), dos widgets: primero la ubicación (el mapa); debajo, el tiempo
-   (esta noche y las noches siguientes). Cada uno con su propio script.
+/* "Tiempo y ubicación" (página con key 'today'), tres widgets: primero la ubicación (el mapa); debajo, el tiempo
+   (esta noche y las noches siguientes); al final, el relámpago mes a mes. Cada uno con su propio script.
 
      Today.astro ──▶ MapPanel.astro      ──▶ lib/map.ts, lib/location.ts, lib/geo.ts
-                 ──▶ ForecastPanel.astro ──▶ lib/forecast.ts */
+                 ──▶ ForecastPanel.astro ──▶ lib/forecast.ts
+                 ──▶ LightningYear.astro ──▶ lib/lightning.ts */
 import ForecastPanel from './ForecastPanel.astro';
+import LightningYear from './LightningYear.astro';
 import MapPanel from './MapPanel.astro';
 import type { Lang } from '../i18n/ui';
 
@@ -14,4 +16,5 @@ const { lang } = Astro.props;
 <section class="ct-section today">
   <MapPanel lang={lang} />
   <ForecastPanel lang={lang} />
+  <LightningYear lang={lang} />
 </section>

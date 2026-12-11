@@ -265,6 +265,27 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .nights small { display: block; margin-bottom: 5px; font: var(--size-fine) var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 .nights .night-date { color: var(--text); }
 
+/* El relámpago mes a mes: una fila por mes, con barra y nivel. El ancho de la barra sale del nivel (clase level-*):
+   la CSP no deja poner estilos en línea. */
+.today-year { margin-top: 64px; }
+.today-year + .ct-panel { margin-top: 30px; }
+.year-months { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
+.year-months li { display: grid; grid-template-columns: 4.5em minmax(0, 28em) 8em; gap: 14px; align-items: center; padding: 8px 0; border-bottom: var(--border-hairline) solid var(--rule); font: var(--size-small)/1.4 var(--font-mono); }
+.year-month { letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.year-bar { height: 8px; background: var(--meter-track); }
+.year-bar span { display: block; height: 100%; background: var(--meter-fill); }
+.level-low .year-bar span { width: 25%; }
+.level-medium .year-bar span { width: 50%; }
+.level-high .year-bar span { width: 75%; }
+.level-peak .year-bar span { width: 100%; }
+.year-level { color: var(--text-muted); }
+.year-level small { font-size: inherit; }
+.year-months li[aria-current] .year-month, .year-months li[aria-current] .year-level { color: var(--rust-text); }
+.year-note { margin: 16px 0 0; color: var(--text-muted); }
+.year-history { margin: 28px 0 10px; color: var(--text-index); font-weight: 400; }
+.year-events { list-style: none; margin: 0; padding: 0; color: var(--text-body); }
+.year-events time { display: block; font: var(--size-small) var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+
 /* Pie: el mapa del sitio en su propia fila con línea, una columna por grupo del menú, como kyoto.travel. */
 .ct-footer { flex-wrap: wrap; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
 .footer-nav { order: 1; flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px var(--column-gap); padding-top: 22px; border-top: var(--border-hairline) solid var(--rule); }
