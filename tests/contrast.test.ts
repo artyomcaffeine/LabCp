@@ -49,9 +49,20 @@ function ratio(a: string, b: string) {
 const SURFACES = ['surface', 'surface-sunk', 'surface-panel'];
 const TEXT = ['text', 'text-body', 'text-muted', 'text-meta', 'text-index', 'rust-text', 'link', 'warning'];
 
-/* Place cards keep their own light backgrounds in both modes. */
-const PLACES = ['place-protected', 'place-communities', 'place-heritage', 'place-public'];
+/* Place cards show a photo under a dark veil, in both modes. Worst case: the veil's lighter end over a white patch
+   of the photo. Ej.: rgba(14, 30, 34, .72) over #ffffff → #4e5c5f. */
+const PLACES = ['place-worst'];
 const PLACE_TEXT = ['place-text', 'place-muted', 'place-link', 'place-type', 'place-number'];
+const WHITE = 255;
+
+function overWhite(rgba: string) {
+  const [r, g, b, a] = /rgba\(([^)]+)\)/.exec(rgba)![1]!.split(',').map(Number);
+  const hex = [r, g, b].map((c) => Math.round(WHITE * (1 - a!) + c! * a!).toString(16).padStart(2, '0'));
+  return `#${hex.join('')}`;
+}
+
+light['place-worst'] = overWhite(light['place-veil-top']!);
+dark['place-worst'] = light['place-worst'];
 
 const pairs = (texts: string[], backgrounds: string[]) => texts.flatMap((text) => backgrounds.map((bg) => ({ text, bg })));
 

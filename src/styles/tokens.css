@@ -38,17 +38,16 @@
   --meter-track: #c5c6b7;
   --meter-fill: var(--rust);
   --skeleton: #d0cebf;
-  --place-protected: #dbe0cf;
-  --place-communities: #e1dccb;
-  --place-heritage: #e5d6c6;
-  --place-public: #d5dfd8;
-  --place-text: var(--ink);
-  --place-muted: #545f61;
-  --place-link: #315f60;
-  --place-type: #675c48;
-  --place-number: #695c3e;
-  /* Las fichas siguen claras en modo oscuro: su foco sigue siendo --rust. */
-  --place-focus: var(--rust);
+  /* Las fichas llevan una foto bajo un velo oscuro, en los dos modos: texto claro. Arriba el velo es más ligero;
+     aun sobre una zona blanca de la foto, el texto llega a 4.5:1 (tests/contrast.test.ts). */
+  --place-veil-top: rgba(14, 30, 34, .72);
+  --place-veil-bottom: rgba(14, 30, 34, .88);
+  --place-text: var(--on-photo);
+  --place-muted: var(--on-photo);
+  --place-link: var(--on-photo-link);
+  --place-type: var(--on-photo-link);
+  --place-number: var(--on-photo);
+  --place-focus: var(--on-photo-link);
   --photo-ground: #1b343b;
   --on-photo: var(--cream);
   --on-photo-body: rgba(247, 240, 222, .87);

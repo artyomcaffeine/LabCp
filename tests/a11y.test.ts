@@ -6,6 +6,7 @@ import Topbar from '../src/components/Topbar.astro';
 import PlaceCard from '../src/components/PlaceCard.astro';
 import Base from '../src/layouts/Base.astro';
 import type { Page } from '../src/lib/pages';
+import { CARD_PHOTO_FALLBACK } from '../src/lib/card-photos';
 
 async function render(component: Parameters<AstroContainer['renderToString']>[0], props: Record<string, unknown>) {
   const container = await AstroContainer.create();
@@ -57,7 +58,7 @@ describe('home page card', () => {
   /* Ten links all named "Abrir" tell a screen reader user nothing; the arrow is decoration, not text to read out. */
   test('names its link after its page, without the arrow', async () => {
     const page = { id: 'es/relampago', data: { key: 'lightning', title: 'El relámpago', description: '…' } } as unknown as Page;
-    const html = await render(PlaceCard, { lang: 'es', page, number: '01', tone: 'public', icon: 'bolt' });
+    const html = await render(PlaceCard, { lang: 'es', page, number: '01', photo: CARD_PHOTO_FALLBACK, icon: 'bolt' });
     const title = /<h3[^>]*id="([^"]+)"[^>]*>El relámpago<\/h3>/.exec(html);
     const link = /<a[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(html);
 
