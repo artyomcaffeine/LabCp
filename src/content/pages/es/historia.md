@@ -2,6 +2,7 @@
 key: history
 title: Historia y mito
 description: Lo documentado sobre el relámpago desde 1822 y los relatos barí, wayuu y populares que lo explican.
+lead: hidden
 group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
@@ -12,8 +13,6 @@ photoCredit:
 ---
 
 ## Cronología
-
-Navegantes, viajeros y científicos dejaron constancia del resplandor del sur del lago. Esta es una cronología breve de lo documentado.
 
 ### 1822 · El faro de Maracaibo
 
@@ -40,10 +39,6 @@ Añade que su posición, casi en el meridiano de la boca del lago, guía a los n
 ### 1966–1970 · Primeras expediciones
 
 El científico Andrés Zavrotsky y un equipo de la Universidad de los Andes hacen tres expediciones a Santa Bárbara del Zulia. Sitúan los focos de la tormenta en las ciénagas de Juan Manuel, al oeste del lago.
-
-### 1997–2000 · La hipótesis del metano
-
-Un equipo de la Universidad de Carabobo dirigido por Nelson Falcón llega al interior de las ciénagas y propone el metano como una de las causas principales. Ninguna medición ha confirmado aún metano dentro de las nubes de tormenta.
 
 ### 2005 · Patrimonio natural
 
@@ -76,9 +71,7 @@ En lengua barí, Catatumbo se traduce como "casa del trueno". Un relato que se a
 
 Los barí viven en la cuenca del Catatumbo, a ambos lados de la frontera entre Venezuela y Colombia. Resistieron durante siglos a las expediciones españolas. Desde entonces su territorio se ha reducido, presionado por colonos y por la explotación petrolera.
 
-## Otros relatos del lago
-
-### Una señal de la naturaleza
+## Una señal de la naturaleza
 
 *Tradición wayuu*
 
@@ -88,23 +81,3 @@ Relatos wayuu y yukpa ven en él, además, los espíritus de los wayuu caídos, 
 
 ![La bandera del estado Zulia, con un rayo](../../../assets/img/flag-zulia.jpg)
 *[Wikimedia Commons · Dominio público](https://commons.wikimedia.org/wiki/File:Flag_of_Zulia_State.svg)*
-
-### Drake y la noche iluminada
-
-*Leyenda · contradicha por los documentos*
-
-Se repite que en 1595 el relámpago delató a la flota de Francis Drake ante Maracaibo, y que Lope de Vega lo cantó en "La Dragontea". Ese resplandor era el de barcos en llamas en San Juan de Puerto Rico.
-
-### La batalla del lago
-
-*Relato popular*
-
-Un relato extendido dice que en la Batalla Naval del Lago, en 1823, los relámpagos mostraron la posición de los barcos realistas a la flota patriota. Ningún documento de la época lo confirma.
-
-La batalla sí está documentada. El 24 de julio de 1823 la escuadra de José Prudencio Padilla derrotó a la española y consolidó la independencia de Venezuela y la Nueva Granada. Ambos países celebran esa fecha como Día de la Armada.
-
-### En las canciones
-
-El relámpago aparece en el himno del estado Zulia, de Udón Pérez, y en muchas gaitas zulianas.
-
-Estos relatos se recogen como memoria cultural, con su fuente cuando se conoce.

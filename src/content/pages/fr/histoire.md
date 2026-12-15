@@ -2,6 +2,7 @@
 key: history
 title: Histoire et mythe
 description: Ce qui est documenté sur la foudre depuis 1822, et les récits barí, wayuu et populaires qui l'expliquent.
+lead: hidden
 group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
@@ -13,8 +14,6 @@ draft_translation: true
 ---
 
 ## Chronologie
-
-Navigateurs, voyageurs et scientifiques ont laissé des traces de la lueur du sud du lac. Voici une brève chronologie de ce qui est documenté.
 
 ### 1822 · Le phare de Maracaibo
 
@@ -41,10 +40,6 @@ Il ajoute que sa position, presque sur le méridien de l'entrée du lac, guide l
 ### 1966–1970 · Premières expéditions
 
 Le scientifique Andrés Zavrotsky et une équipe de l'université des Andes mènent trois expéditions à Santa Bárbara del Zulia. Ils situent les foyers de l'orage dans les marais de Juan Manuel, à l'ouest du lac.
-
-### 1997–2000 · L'hypothèse du méthane
-
-Une équipe de l'université de Carabobo dirigée par Nelson Falcón atteint le cœur des marais et propose le méthane comme l'une des causes principales. Aucune mesure n'a encore confirmé la présence de méthane dans les nuages d'orage.
 
 ### 2005 · Patrimoine naturel
 
@@ -77,9 +72,7 @@ En langue barí, Catatumbo se traduit par "maison du tonnerre". Un récit attrib
 
 Les Barí vivent dans le bassin du Catatumbo, des deux côtés de la frontière entre le Venezuela et la Colombie. Ils ont résisté pendant des siècles aux expéditions espagnoles. Depuis, leur territoire s'est réduit, sous la pression des colons et des forages pétroliers.
 
-## D'autres récits du lac
-
-### Un signe de la nature
+## Un signe de la nature
 
 *Tradition wayuu*
 
@@ -89,23 +82,3 @@ Des récits wayuu et yukpa y voient aussi les esprits de Wayuu tombés, qui bril
 
 ![Le drapeau de l'État de Zulia, avec un éclair](../../../assets/img/flag-zulia.jpg)
 *[Wikimedia Commons · Domaine public](https://commons.wikimedia.org/wiki/File:Flag_of_Zulia_State.svg)*
-
-### Drake et la nuit illuminée
-
-*Légende · contredite par les documents*
-
-On répète qu'en 1595 la foudre a trahi la flotte de Francis Drake devant Maracaibo, et que Lope de Vega l'a chantée dans "La Dragontea". Cette lueur venait en réalité de navires en flammes à San Juan de Porto Rico.
-
-### La bataille du lac
-
-*Récit populaire*
-
-Un récit répandu dit que, lors de la bataille navale du lac Maracaibo en 1823, les éclairs ont montré à la flotte patriote la position des navires royalistes. Aucun document de l'époque ne le confirme.
-
-La bataille elle-même est documentée. Le 24 juillet 1823, la flotte de José Prudencio Padilla vainquit l'escadre espagnole et scella l'indépendance du Venezuela et de la Nouvelle-Grenade. Les deux pays fêtent encore cette date comme jour de la Marine.
-
-### Dans les chansons
-
-La foudre apparaît dans l'hymne de l'État de Zulia, d'Udón Pérez, et dans de nombreuses gaitas, la musique du Zulia.
-
-Ces récits sont recueillis comme mémoire culturelle, avec leur source quand elle est connue.

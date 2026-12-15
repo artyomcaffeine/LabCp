@@ -2,6 +2,7 @@
 key: history
 title: History and myth
 description: What has been documented about the lightning since 1822, and the Barí, Wayuu and popular stories that explain it.
+lead: hidden
 group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
@@ -12,8 +13,6 @@ photoCredit:
 ---
 
 ## Timeline
-
-Sailors, travellers and scientists left records of the glow south of the lake. This is a short timeline of what is documented.
 
 ### 1822 · The Maracaibo lighthouse
 
@@ -40,10 +39,6 @@ He adds that its position, almost on the meridian of the mouth of the lake, guid
 ### 1966–1970 · First expeditions
 
 The scientist Andrés Zavrotsky and a team from the University of the Andes make three expeditions to Santa Bárbara del Zulia. They place the storm's centres in the wetlands of Juan Manuel, west of the lake.
-
-### 1997–2000 · The methane hypothesis
-
-A University of Carabobo team led by Nelson Falcón reaches the heart of the wetlands and proposes methane as a main cause. No measurement has yet confirmed methane inside the storm clouds.
 
 ### 2005 · Natural heritage
 
@@ -76,9 +71,7 @@ In the Barí language, Catatumbo translates as "house of thunder". A story attri
 
 The Barí live in the Catatumbo basin, on both sides of the border between Venezuela and Colombia. They resisted Spanish expeditions for centuries. Since then their land has shrunk, under pressure from settlers and oil drilling.
 
-## Other stories of the lake
-
-### A sign from nature
+## A sign from nature
 
 *Wayuu tradition*
 
@@ -88,23 +81,3 @@ Wayuu and Yukpa stories also see in it the spirits of fallen Wayuu, shining in t
 
 ![The flag of Zulia state, with a lightning bolt](../../../assets/img/flag-zulia.jpg)
 *[Wikimedia Commons · Public domain](https://commons.wikimedia.org/wiki/File:Flag_of_Zulia_State.svg)*
-
-### Drake and the lit-up night
-
-*Legend · contradicted by the record*
-
-It is often said that in 1595 the lightning exposed Francis Drake's fleet off Maracaibo, and that Lope de Vega sang of it in "La Dragontea". That glow came from burning ships at San Juan, Puerto Rico.
-
-### The battle on the lake
-
-*Popular story*
-
-A widespread story says that in the Naval Battle of Lake Maracaibo, in 1823, the lightning showed the royalist ships to the patriot fleet. No record from the time confirms it.
-
-The battle itself is documented. On 24 July 1823 José Prudencio Padilla's fleet defeated the Spanish squadron and sealed the independence of Venezuela and New Granada. Both countries still mark the date as Navy Day.
-
-### In songs
-
-The lightning appears in the Zulia state anthem, by Udón Pérez, and in many gaitas, the music of Zulia.
-
-These stories are gathered as cultural memory, with their source where it is known.
