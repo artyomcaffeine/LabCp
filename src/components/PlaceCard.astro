@@ -1,20 +1,29 @@
 ---
-/* Una tarjeta de la página de inicio: icono, número, título, resumen y enlace a la página.
+/* Una tarjeta de la página de inicio: foto de fondo, icono, número, título, resumen, enlace a la página y crédito.
    El enlace se llama "Abrir El relámpago" (aria-labelledby): diez enlaces "Abrir" no le dicen nada a un lector
-   de pantalla. La flecha es decoración: no se lee. */
+   de pantalla. La flecha es decoración: no se lee. La foto también: el texto ya dice de qué trata la página. */
+import { Image } from 'astro:assets';
 import Icon, { type IconName } from './Icon.astro';
+import PhotoCredit from './PhotoCredit.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
+import type { CardPhoto } from '../lib/card-photos';
 import { pageUrl, type Page } from '../lib/pages';
 
-interface Props { lang: Lang; page: Page; number: string; tone: string; icon: IconName }
-const { lang, page, number, tone, icon } = Astro.props;
+interface Props { lang: Lang; page: Page; number: string; photo: CardPhoto; icon: IconName }
+const { lang, page, number, photo, icon } = Astro.props;
 const t = useTranslations(lang);
 const id = `card-${page.data.key}`;
 ---
-<article class={`ct-place ct-place-${tone}`}>
+<article class="ct-place">
+  <Image class="ct-place-photo" src={photo.src} alt="" widths={[480, 960, 1440]} sizes="(max-width: 650px) 100vw, 50vw" format="webp" />
   <span class="card-icon"><Icon name={icon} size={26} /></span>
   <span class="ct-place-number">{number}</span>
   <h3 class="display-card" id={id}>{page.data.title}</h3>
   <p class="copy-card">{page.data.description}</p>
   <a href={pageUrl(page)} id={`${id}-go`} aria-labelledby={`${id}-go ${id}`}>{t('card.go')} <span aria-hidden="true">↘</span></a>
+
+  <!-- Crédito de la foto: de Commons, enlazado; del censo hotelero, solo el texto. -->
+  <p class="ct-place-credit mono-credit">
+    {typeof photo.credit === 'string' ? t(photo.credit) : <PhotoCredit credit={photo.credit} />}
+  </p>
 </article>
