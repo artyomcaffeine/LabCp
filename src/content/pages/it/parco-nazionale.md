@@ -21,7 +21,7 @@ Si chiama anche Ciénagas de Juan Manuel, o Aguas Blancas e Aguas Negras. Una pi
 ![Il lago al crepuscolo, visto da una palafitta del parco nazionale](../../../assets/img/lake-at-dusk.jpg)
 *[Juan Pablo Bottaro · Wikimedia Commons · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lago_en_llamas.jpg)*
 
-| Cifra | Che cosa significa |
+|  |  |
 | --- | --- |
 | 1991 | Anno in cui è diventato parco nazionale |
 | ≈ 2.260 km² | Superficie, in due settori |
@@ -43,7 +43,7 @@ Accanto al parco c'è una seconda area protetta, la Riserva faunistica Ciénagas
 
 Un inventario del Catatumbo, dalla Ciénaga de Juan Manuel fino alla foce, riporta 306 specie di vertebrati selvatici:
 
-| Gruppo | Specie |
+|  |  |
 | --- | --- |
 | Mammiferi | 12 |
 | Uccelli | 142 |

@@ -21,7 +21,7 @@ Auch Ciénagas de Juan Manuel genannt, oder Aguas Blancas und Aguas Negras. Eine
 ![Der See in der Dämmerung, von einem Pfahlbau im Nationalpark aus](../../../assets/img/lake-at-dusk.jpg)
 *[Juan Pablo Bottaro · Wikimedia Commons · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lago_en_llamas.jpg)*
 
-| Zahl | Bedeutung |
+|  |  |
 | --- | --- |
 | 1991 | Jahr der Ausweisung als Nationalpark |
 | ≈ 2.260 km² | Fläche, in zwei Teilen |
@@ -43,7 +43,7 @@ Neben dem Park liegt ein zweites Schutzgebiet, das Wildreservat Ciénagas de Jua
 
 Eine Erhebung am Catatumbo, von der Ciénaga de Juan Manuel bis zur Mündung, verzeichnet 306 Arten wildlebender Wirbeltiere:
 
-| Gruppe | Arten |
+|  |  |
 | --- | --- |
 | Säugetiere | 12 |
 | Vögel | 142 |

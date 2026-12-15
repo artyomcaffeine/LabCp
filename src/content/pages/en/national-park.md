@@ -20,7 +20,7 @@ Also known as Ciénagas de Juan Manuel, or Aguas Blancas and Aguas Negras. A fla
 ![The lake at dusk, seen from a stilt house in the national park](../../../assets/img/lake-at-dusk.jpg)
 *[Juan Pablo Bottaro · Wikimedia Commons · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lago_en_llamas.jpg)*
 
-| Figure | What it means |
+|  |  |
 | --- | --- |
 | 1991 | Year it became a national park |
 | ≈ 2,260 km² | Area, in two sectors |
@@ -42,7 +42,7 @@ Next to the park lies a second protected area, the Ciénagas de Juan Manuel, Agu
 
 A survey of the Catatumbo, from the Ciénaga de Juan Manuel to the river mouth, reports 306 species of wild vertebrates:
 
-| Group | Species |
+|  |  |
 | --- | --- |
 | Mammals | 12 |
 | Birds | 142 |
