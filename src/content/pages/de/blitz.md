@@ -12,7 +12,7 @@ photoCredit:
 draft_translation: true
 ---
 
-## Ein Gewitter, das fast jede Nacht wiederkehrt
+## Fast jede Nacht
 
 Das Catatumbo-Gewitter (Relámpago del Catatumbo) entsteht nachts über dem Südwesten des Maracaibo-Sees und den Sümpfen nahe der Mündung des Río Catatumbo. Vom Ufer aus sieht es aus wie ein fast ununterbrochenes Leuchten in den Wolken, oft ohne hörbaren Donner, weil das Gewitter weit entfernt ist.
 
@@ -21,7 +21,7 @@ Jede Nacht ist anders. Manche Nächte sind sehr aktiv, andere ruhig. Die Aktivit
 ![Ein Blitz schlägt aus dem Gewitter in den See ein](../../../assets/img/bolt-over-lake.jpg)
 *[Fernando Flores · Wikimedia Commons · CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2825385580334%29.jpg)*
 
-| Zahl | Bedeutung |
+|  |  |
 | --- | --- |
 | 140–160 | Nächte mit Aktivität pro Jahr |
 | 16–40 | Blitze pro Minute |
@@ -29,7 +29,7 @@ Jede Nacht ist anders. Manche Nächte sind sehr aktiv, andere ruhig. Die Aktivit
 | 12–15 km | Höhe, die die Gewitterwolken erreichen |
 | 232,5 | Blitze pro km² und Jahr (NASA LIS, 2016) |
 
-## Viele Gewitter, ein Name
+## Viele Gewitter
 
 Forschende der Universidad del Zulia sprechen lieber von *den* Catatumbo-Blitzen, denn jede Nacht bilden sich mehrere Gewitterzellen an verschiedenen Stellen des Deltas und im Südwesten des Sees. Aus der Ferne verschmelzen sie zu einem einzigen Leuchten.
 

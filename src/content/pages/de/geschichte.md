@@ -2,6 +2,7 @@
 key: history
 title: Geschichte und Mythos
 description: Was seit 1822 über den Blitz dokumentiert ist, und die Erzählungen der Barí, der Wayuu und des Volksmunds, die ihn erklären.
+lead: hidden
 group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
@@ -13,8 +14,6 @@ draft_translation: true
 ---
 
 ## Chronik
-
-Seefahrer, Reisende und Wissenschaftler haben das Leuchten im Süden des Sees festgehalten. Dies ist eine kurze Chronik des Dokumentierten.
 
 ### 1822 · Der Leuchtturm von Maracaibo
 
@@ -41,10 +40,6 @@ Er fügt hinzu, dass es, fast auf dem Meridian der Seemündung gelegen, den Seef
 ### 1966–1970 · Erste Expeditionen
 
 Der Wissenschaftler Andrés Zavrotsky und ein Team der Universidad de los Andes unternehmen drei Expeditionen nach Santa Bárbara del Zulia. Sie verorten die Zentren des Gewitters in den Sümpfen von Juan Manuel, westlich des Sees.
-
-### 1997–2000 · Die Methan-Hypothese
-
-Ein Team der Universidad de Carabobo unter Nelson Falcón dringt ins Innere der Sümpfe vor und schlägt Methan als eine Hauptursache vor. Keine Messung hat bisher Methan in den Gewitterwolken bestätigt.
 
 ### 2005 · Naturerbe
 
@@ -77,9 +72,7 @@ In der Sprache der Barí bedeutet Catatumbo "Haus des Donners". Eine Erzählung,
 
 Die Barí leben im Becken des Catatumbo, auf beiden Seiten der Grenze zwischen Venezuela und Kolumbien. Sie widerstanden jahrhundertelang spanischen Expeditionen. Seitdem ist ihr Land geschrumpft, bedrängt von Siedlern und Ölbohrungen.
 
-## Weitere Erzählungen vom See
-
-### Ein Zeichen der Natur
+## Ein Zeichen der Natur
 
 *Tradition der Wayuu*
 
@@ -89,23 +82,3 @@ Erzählungen der Wayuu und Yukpa sehen darin außerdem die Geister gefallener Wa
 
 ![Die Flagge des Bundesstaats Zulia, mit einem Blitz](../../../assets/img/flag-zulia.jpg)
 *[Wikimedia Commons · Gemeinfrei](https://commons.wikimedia.org/wiki/File:Flag_of_Zulia_State.svg)*
-
-### Drake und die erleuchtete Nacht
-
-*Legende · von den Quellen widerlegt*
-
-Oft heißt es, der Blitz habe 1595 die Flotte von Francis Drake vor Maracaibo verraten, und Lope de Vega habe ihn in "La Dragontea" besungen. Jenes Leuchten stammte jedoch von brennenden Schiffen in San Juan de Puerto Rico.
-
-### Die Schlacht auf dem See
-
-*Volkserzählung*
-
-Einer verbreiteten Erzählung zufolge zeigten die Blitze in der Seeschlacht auf dem Maracaibo-See 1823 der patriotischen Flotte die Position der royalistischen Schiffe. Kein Dokument aus jener Zeit bestätigt das.
-
-Die Schlacht selbst ist belegt. Am 24. Juli 1823 besiegte die Flotte von José Prudencio Padilla das spanische Geschwader und besiegelte die Unabhängigkeit Venezuelas und Neugranadas. Beide Länder feiern das Datum bis heute als Tag der Marine.
-
-### In Liedern
-
-Der Blitz kommt in der Hymne des Bundesstaats Zulia von Udón Pérez vor und in vielen Gaitas, der Musik des Zulia.
-
-Diese Erzählungen werden als kulturelles Gedächtnis gesammelt, mit Quelle, wo sie bekannt ist.

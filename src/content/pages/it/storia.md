@@ -2,6 +2,7 @@
 key: history
 title: Storia e mito
 description: Che cosa è documentato sul fulmine dal 1822, e i racconti barí, wayuu e popolari che lo spiegano.
+lead: hidden
 group: discover
 order: 2
 photo: ../../../assets/img/catatumbo-02.jpg
@@ -13,8 +14,6 @@ draft_translation: true
 ---
 
 ## Cronologia
-
-Navigatori, viaggiatori e scienziati hanno lasciato traccia del bagliore del sud del lago. Questa è una breve cronologia di ciò che è documentato.
 
 ### 1822 · Il faro di Maracaibo
 
@@ -41,10 +40,6 @@ Aggiunge che la sua posizione, quasi sul meridiano della bocca del lago, guida i
 ### 1966–1970 · Le prime spedizioni
 
 Lo scienziato Andrés Zavrotsky e un gruppo dell'Università delle Ande compiono tre spedizioni a Santa Bárbara del Zulia. Collocano i centri del temporale nelle paludi di Juan Manuel, a ovest del lago.
-
-### 1997–2000 · L'ipotesi del metano
-
-Un gruppo dell'Università di Carabobo guidato da Nelson Falcón raggiunge il cuore delle paludi e propone il metano come una delle cause principali. Nessuna misura ha finora confermato la presenza di metano nelle nubi temporalesche.
 
 ### 2005 · Patrimonio naturale
 
@@ -77,9 +72,7 @@ Nella lingua barí, Catatumbo si traduce come "casa del tuono". Un racconto attr
 
 I barí vivono nel bacino del Catatumbo, su entrambi i lati del confine tra Venezuela e Colombia. Per secoli hanno resistito alle spedizioni spagnole. Da allora il loro territorio si è ridotto, sotto la pressione dei coloni e delle trivellazioni petrolifere.
 
-## Altri racconti del lago
-
-### Un segno della natura
+## Un segno della natura
 
 *Tradizione wayuu*
 
@@ -89,23 +82,3 @@ Racconti wayuu e yukpa vi vedono anche gli spiriti dei wayuu caduti, che brillan
 
 ![La bandiera dello Stato di Zulia, con un fulmine](../../../assets/img/flag-zulia.jpg)
 *[Wikimedia Commons · Pubblico dominio](https://commons.wikimedia.org/wiki/File:Flag_of_Zulia_State.svg)*
-
-### Drake e la notte illuminata
-
-*Leggenda · smentita dai documenti*
-
-Si ripete che nel 1595 il fulmine tradì la flotta di Francis Drake davanti a Maracaibo, e che Lope de Vega lo cantò ne "La Dragontea". Quel bagliore veniva invece da navi in fiamme a San Juan di Porto Rico.
-
-### La battaglia del lago
-
-*Racconto popolare*
-
-Un racconto diffuso dice che nella battaglia navale del lago di Maracaibo, nel 1823, i fulmini mostrarono alla flotta patriota la posizione delle navi realiste. Nessun documento dell'epoca lo conferma.
-
-La battaglia invece è documentata. Il 24 luglio 1823 la flotta di José Prudencio Padilla sconfisse la squadra spagnola e consolidò l'indipendenza del Venezuela e della Nuova Granada. Entrambi i Paesi celebrano ancora quella data come giorno della Marina.
-
-### Nelle canzoni
-
-Il fulmine compare nell'inno dello Stato di Zulia, di Udón Pérez, e in molte gaitas, la musica dello Zulia.
-
-Questi racconti sono raccolti come memoria culturale, con la loro fonte quando è nota.

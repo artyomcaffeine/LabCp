@@ -5,6 +5,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { GROUPS } from './lib/groups';
+import { Lead } from './lib/lead';
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
@@ -18,6 +19,8 @@ const pages = defineCollection({
     ]),
     title: z.string(),
     description: z.string(),
+    /* hidden: el banner no muestra `description` (lib/lead.ts). */
+    lead: z.enum(Lead).default(Lead.Shown),
     /* Grupo del menú al que pertenece (lib/groups.ts). Obligatorio en las páginas del menú. */
     group: z.enum(GROUPS).optional(),
     /* Posición dentro de su grupo, en el menú y en la página de inicio. */

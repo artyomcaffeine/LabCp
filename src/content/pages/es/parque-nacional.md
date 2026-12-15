@@ -20,7 +20,7 @@ También se llama Ciénagas de Juan Manuel, o Aguas Blancas y Aguas Negras. Es u
 ![El lago al anochecer, visto desde un palafito del parque nacional](../../../assets/img/lake-at-dusk.jpg)
 *[Juan Pablo Bottaro · Wikimedia Commons · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lago_en_llamas.jpg)*
 
-| Cifra | Qué significa |
+|  |  |
 | --- | --- |
 | 1991 | Año en que se declaró parque nacional |
 | ≈ 2.260 km² | Superficie, en dos sectores |
@@ -42,7 +42,7 @@ Junto al parque está otra área protegida, la Reserva de Fauna Silvestre Ciéna
 
 Un inventario del Catatumbo, desde la Ciénaga de Juan Manuel hasta su desembocadura, reporta 306 especies de vertebrados silvestres:
 
-| Grupo | Especies |
+|  |  |
 | --- | --- |
 | Mamíferos | 12 |
 | Aves | 142 |

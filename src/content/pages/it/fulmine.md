@@ -12,7 +12,7 @@ photoCredit:
 draft_translation: true
 ---
 
-## Un temporale che torna quasi ogni notte
+## Quasi ogni notte
 
 Il fulmine del Catatumbo (Relámpago del Catatumbo) è un temporale che si forma di notte sopra il sud-ovest del lago di Maracaibo e le paludi vicine alla foce del río Catatumbo. Dalla riva sembra un bagliore quasi continuo tra le nuvole, spesso senza tuono udibile perché il temporale è lontano.
 
@@ -21,7 +21,7 @@ Ogni notte è diversa. Alcune notti sono molto attive, altre calme. L'attività 
 ![Un fulmine cade dal temporale sul lago](../../../assets/img/bolt-over-lake.jpg)
 *[Fernando Flores · Wikimedia Commons · CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2825385580334%29.jpg)*
 
-| Cifra | Che cosa significa |
+|  |  |
 | --- | --- |
 | 140–160 | Notti con attività all'anno |
 | 16–40 | Lampi al minuto |
@@ -29,7 +29,7 @@ Ogni notte è diversa. Alcune notti sono molto attive, altre calme. L'attività 
 | 12–15 km | Altezza raggiunta dalle nubi temporalesche |
 | 232,5 | Lampi per km² all'anno (NASA LIS, 2016) |
 
-## Molti temporali, un solo nome
+## Molti temporali
 
 I ricercatori dell'Università dello Zulia preferiscono parlare *dei* fulmini del Catatumbo, perché ogni notte si formano diverse celle temporalesche in punti diversi del delta e del sud-ovest del lago. Da lontano si fondono in un unico bagliore.
 

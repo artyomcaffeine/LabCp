@@ -12,7 +12,7 @@ photoCredit:
 draft_translation: true
 ---
 
-## Un orage qui revient presque chaque nuit
+## Presque chaque nuit
 
 La foudre de Catatumbo (Relámpago del Catatumbo) est un orage qui se forme la nuit au-dessus du sud-ouest du lac Maracaibo et des marais proches de l'embouchure du río Catatumbo. Depuis la rive, on dirait une lueur presque continue dans les nuages, souvent sans tonnerre audible parce que l'orage est loin.
 
@@ -21,7 +21,7 @@ Chaque nuit est différente. Certaines nuits sont très actives, d'autres calmes
 ![Un éclair tombe de l'orage sur le lac](../../../assets/img/bolt-over-lake.jpg)
 *[Fernando Flores · Wikimedia Commons · CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2825385580334%29.jpg)*
 
-| Chiffre | Ce qu'il signifie |
+|  |  |
 | --- | --- |
 | 140–160 | Nuits avec activité par an |
 | 16–40 | Éclairs par minute |
@@ -29,7 +29,7 @@ Chaque nuit est différente. Certaines nuits sont très actives, d'autres calmes
 | 12–15 km | Hauteur atteinte par les nuages d'orage |
 | 232,5 | Éclairs par km² et par an (NASA LIS, 2016) |
 
-## Plusieurs orages, un seul nom
+## Plusieurs orages
 
 Les chercheurs de l'université du Zulia préfèrent parler *des* éclairs du Catatumbo, car chaque nuit plusieurs cellules orageuses se forment en différents points du delta et du sud-ouest du lac. De loin, elles se fondent en une seule lueur.
 
