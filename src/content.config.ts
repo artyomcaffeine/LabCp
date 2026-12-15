@@ -41,7 +41,7 @@ const pages = defineCollection({
    Se muestra al final de la página con key 'lodging' (components/HotelList.astro). */
 const hotels = defineCollection({
   loader: file('./src/content/hotels.yaml'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     /* Pueblo o ciudad donde está. */
     town: z.string(),
@@ -52,6 +52,8 @@ const hotels = defineCollection({
     priceUsd: z.number().optional(),
     /* reopening: abre poco a poco y puede no tener todas sus habitaciones. */
     status: z.enum(['open', 'reopening']).default('open'),
+    /* Fotos del censo hotelero, relativas a hotels.yaml. Se muestran bajo la dirección y el teléfono. */
+    photos: z.array(image()).optional(),
   }),
 });
 
