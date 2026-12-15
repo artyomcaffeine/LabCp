@@ -12,6 +12,7 @@
 #   phone: 0414-1234567           # opcional
 #   priceUsd: 20                  # opcional, por habitación y noche
 #   status: reopening             # opcional; por defecto, open
+#   photos: [../assets/img/hotels/nombre-corto.jpg]   # opcional; fotos del censo, una o varias
 
 - id: bolivar
   name: Hotel Bolívar
@@ -19,6 +20,7 @@
   address: Av. Bolívar con calle 10, frente a Banesco
   phone: 0412-1967656
   priceUsd: 38
+  photos: [../assets/img/hotels/bolivar.jpg]
 
 - id: the-view
   name: Hotel The View
@@ -26,6 +28,7 @@
   address: Av. Bolívar, diagonal a Aganaco
   phone: 0414-7496813
   priceUsd: 38
+  photos: [../assets/img/hotels/the-view.jpg]
 
 - id: bologna
   name: Hotel Bologna
@@ -34,6 +37,7 @@
   phone: 0414-2280691
   priceUsd: 20
   status: reopening
+  photos: [../assets/img/hotels/bologna.jpg]
 
 - id: rincon-andino
   name: Hotel El Rincón Andino
@@ -41,6 +45,7 @@
   address: Av. 9, casa n.º 12B-31, sector Las Torres
   phone: 0275-5553047
   priceUsd: 20
+  photos: [../assets/img/hotels/rincon-andino.jpg]
 
 - id: manantial
   name: Hotel Manantial
@@ -54,6 +59,7 @@
   town: Santa Bárbara del Zulia
   address: Av. 8 n.º 1-71, frente a la plaza Urdaneta
   phone: 0414-7566666
+  photos: [../assets/img/hotels/santa-barbara-suite.jpg]
 
 - id: el-valle
   name: Hotel El Valle
@@ -89,6 +95,7 @@
   address: Av. 10 (antes 5 de Julio) con calle 5
   phone: 0424-7019865
   priceUsd: 20
+  photos: [../assets/img/hotels/genesis.jpg]
 
 - id: las-veguitas
   name: Hospedaje Las Veguitas
@@ -117,3 +124,4 @@
   address: Km 29 de la vía a El Vigía, sector El Paraíso
   phone: 0414-5223619
   priceUsd: 10
+  photos: [../assets/img/hotels/paraiso-de-colon.jpg]

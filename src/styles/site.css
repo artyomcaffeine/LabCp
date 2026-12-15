@@ -229,6 +229,12 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .prose .tours p { margin: 0 0 6px; }
 .prose .tour-meta { font: var(--size-small)/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 
+/* Foto de cada hotel, bajo su dirección y teléfono. Todas del mismo alto; el ancho sale de la proporción
+   de la foto y, si no cabe, se recorta por los lados. Mismo tratamiento de color que las fotos de las páginas. */
+.prose .hotel-photo { margin: 14px 0 0; }
+.prose .hotel-photo img { display: block; height: 280px; width: auto; max-width: 100%; object-fit: cover; background: var(--photo-ground); filter: saturate(.7); }
+.prose .hotel-photo figcaption { margin-top: 8px; color: var(--text-meta); }
+
 /* Tiempo y localización (Today.astro): arriba el mapa; debajo, el panel de esta noche y la lista de las noches siguientes. */
 .today-weather { margin-top: 64px; }
 .today-weather + .ct-panel { margin-top: 30px; }
