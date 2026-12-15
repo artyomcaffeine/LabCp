@@ -11,7 +11,7 @@ photoCredit:
   url: https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2827335885792%29.jpg
 ---
 
-## A storm that returns almost every night
+## Almost every night
 
 The Catatumbo Lightning is a thunderstorm that forms at night over the south-west of Lake Maracaibo and the wetlands near the mouth of the Catatumbo river. From the shore it looks like an almost continuous glow in the clouds, often with no audible thunder because the storm is far away.
 
@@ -20,7 +20,7 @@ Every night is different. Some nights are very active, others are calm. Activity
 ![A lightning bolt drops from the storm onto the lake](../../../assets/img/bolt-over-lake.jpg)
 *[Fernando Flores · Wikimedia Commons · CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2825385580334%29.jpg)*
 
-| Figure | What it means |
+|  |  |
 | --- | --- |
 | 140–160 | Nights with activity per year |
 | 16–40 | Flashes per minute |
@@ -28,7 +28,7 @@ Every night is different. Some nights are very active, others are calm. Activity
 | 12–15 km | Height reached by the storm clouds |
 | 232.5 | Flashes per km² per year (NASA LIS, 2016) |
 
-## Many storms, one name
+## Many storms
 
 Researchers at the University of Zulia prefer to speak of the Catatumbo *lightnings*, because each night several storm cells form at different points of the delta and the south-west of the lake. From far away they merge into one glow.
 

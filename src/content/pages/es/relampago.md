@@ -11,7 +11,7 @@ photoCredit:
   url: https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2827335885792%29.jpg
 ---
 
-## Una tormenta que vuelve casi cada noche
+## Casi cada noche
 
 El Relámpago del Catatumbo es una tormenta eléctrica que se forma de noche sobre el suroeste del Lago de Maracaibo y las ciénagas cercanas a la desembocadura del río Catatumbo. Desde la orilla se ve como un resplandor casi continuo en las nubes, a veces sin trueno audible porque la tormenta está lejos.
 
@@ -20,7 +20,7 @@ Cada noche es distinta. Hay noches muy activas y noches tranquilas. La actividad
 ![Un rayo cae de la tormenta sobre el lago](../../../assets/img/bolt-over-lake.jpg)
 *[Fernando Flores · Wikimedia Commons · CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_%2825385580334%29.jpg)*
 
-| Cifra | Qué significa |
+|  |  |
 | --- | --- |
 | 140–160 | Noches con actividad al año |
 | 16–40 | Destellos por minuto |
@@ -28,7 +28,7 @@ Cada noche es distinta. Hay noches muy activas y noches tranquilas. La actividad
 | 12–15 km | Altura que alcanzan las nubes de tormenta |
 | 232,5 | Destellos por km² al año (NASA LIS, 2016) |
 
-## Muchas tormentas, un solo nombre
+## Muchas tormentas
 
 Los investigadores de la Universidad del Zulia prefieren hablar de *los relámpagos* del Catatumbo, porque cada noche se forman varias células de tormenta en distintos puntos del delta y del suroeste del lago. De lejos se funden en un solo resplandor.
 
