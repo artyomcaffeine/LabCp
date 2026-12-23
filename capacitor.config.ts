@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
   appName: 'Catatumbo',
   webDir: 'dist',
   /* Color de fondo mientras carga la página: el mismo que theme-color. */
-  backgroundColor: '#142d31',
+  backgroundColor: '#0a1538',
 };
 
 export default config;

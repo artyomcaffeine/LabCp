@@ -80,12 +80,15 @@ describe('credit links', () => {
 });
 
 describe('site photos', () => {
-  test('the home welcome photo has a credit', async () => {
+  test('every home welcome photo has a credit', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(Home as unknown as Component, { params: { lang: 'es' } });
-    const welcome = /<figure class="welcome-photo[^"]*">[\s\S]*?<\/figure>/.exec(html)?.[0] ?? '';
+    const postcards = html.match(/<figure class="postcard[^"]*">[\s\S]*?<\/figure>/g) ?? [];
 
-    expect(welcome).toContain('<figcaption');
+    expect(postcards.length).toBeGreaterThan(0);
+    for (const postcard of postcards) {
+      expect(postcard).toContain('<figcaption');
+    }
   });
 
   /* The site has no single licence: each photo carries its own. */

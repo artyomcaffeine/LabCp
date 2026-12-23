@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { GROUPS } from '../src/lib/groups';
 
 /* Text colours against every background they sit on, in light and dark mode: WCAG AA asks 4.5:1 for normal text.
-   Logos (.ct-brand-mark) and borders use --rust, not text tokens, and are not checked here. */
+   Borders and decoration are not text tokens, and are not checked here. */
 const AA = 4.5;
 
 /* WCAG 1.4.11: focus rings need 3:1 against what they sit on. */
@@ -10,7 +11,7 @@ const NON_TEXT = 3;
 
 const css = readFileSync('src/styles/tokens.css', 'utf8');
 
-/* The custom properties declared in the first block that starts with `selector`. Ej.: { paper: '#e9e4d4', … } */
+/* The custom properties declared in the first block that starts with `selector`. Ej.: { ink: '#0b1b45', … } */
 function block(selector: string) {
   const start = css.indexOf(`${selector} {`);
   const body = css.slice(start, css.indexOf('}', start));
@@ -47,31 +48,22 @@ function ratio(a: string, b: string) {
 }
 
 const SURFACES = ['surface', 'surface-sunk', 'surface-panel'];
-const TEXT = ['text', 'text-body', 'text-muted', 'text-meta', 'text-index', 'rust-text', 'link', 'warning'];
+const TEXT = ['text', 'text-body', 'text-muted', 'text-meta', 'text-index', 'accent-text', 'link', 'warning'];
 
-/* Place cards show a photo under a dark veil, in both modes. Worst case: the veil's lighter end over a white patch
-   of the photo. Ej.: rgba(14, 30, 34, .72) over #ffffff → #4e5c5f. */
-const PLACES = ['place-worst'];
-const PLACE_TEXT = ['place-text', 'place-muted', 'place-link', 'place-type', 'place-number'];
-const WHITE = 255;
+/* Each menu group has its own colour, the same in both modes: text and focus rings on it use --on-<group>. */
+const ON_GROUP = GROUPS.map((group) => ({ text: `on-${group}`, bg: group }));
 
-function overWhite(rgba: string) {
-  const [r, g, b, a] = /rgba\(([^)]+)\)/.exec(rgba)![1]!.split(',').map(Number);
-  const hex = [r, g, b].map((c) => Math.round(WHITE * (1 - a!) + c! * a!).toString(16).padStart(2, '0'));
-  return `#${hex.join('')}`;
-}
-
-light['place-worst'] = overWhite(light['place-veil-top']!);
-dark['place-worst'] = light['place-worst'];
+/* Buttons and calls to action. */
+const ACTIONS = [{ text: 'on-action', bg: 'action' }, { text: 'on-action', bg: 'action-hover' }, { text: 'ink', bg: 'sun' }];
 
 const pairs = (texts: string[], backgrounds: string[]) => texts.flatMap((text) => backgrounds.map((bg) => ({ text, bg })));
 
 describe.each([['light', light], ['dark', dark]] as const)('%s mode', (_, tokens) => {
-  test.each([...pairs(TEXT, SURFACES), ...pairs(PLACE_TEXT, PLACES)])('--$text on --$bg reaches 4.5:1', ({ text, bg }) => {
+  test.each([...pairs(TEXT, SURFACES), ...ON_GROUP, ...ACTIONS])('--$text on --$bg reaches 4.5:1', ({ text, bg }) => {
     expect(ratio(colour(tokens, text), colour(tokens, bg))).toBeGreaterThanOrEqual(AA);
   });
 
-  test.each([...pairs(['focus'], SURFACES), ...pairs(['place-focus'], PLACES)])('--$text ring on --$bg reaches 3:1', ({ text, bg }) => {
+  test.each(pairs(['focus'], SURFACES))('--$text ring on --$bg reaches 3:1', ({ text, bg }) => {
     expect(ratio(colour(tokens, text), colour(tokens, bg))).toBeGreaterThanOrEqual(NON_TEXT);
   });
 });
@@ -82,4 +74,15 @@ test('site.css leaves the colour of notes to bundle.css', () => {
   const site = readFileSync('src/styles/site.css', 'utf8');
 
   expect(site).not.toMatch(/(^|[,}\s])\.ct-note\s*\{[^}]*\bcolor:/);
+});
+
+/* Opacity dims text below the contrast its token promises. Allowed only where nothing is meant to be read:
+   disabled buttons, decoration and animations. */
+const DIM_ALLOWED = /:disabled|halo|dot-ring|data-hidden|^(from|to)$/;
+
+test.each(['bundle.css', 'site.css'])('%s dims no text with opacity', (file) => {
+  const source = readFileSync(`src/styles/${file}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const dimmed = [...source.matchAll(/([^{}]+)\{[^{}]*\bopacity:\s*(0?\.\d+|0)\b[^{}]*\}/g)].map(([, selector]) => selector!.trim());
+
+  expect(dimmed.filter((s) => !DIM_ALLOWED.test(s))).toEqual([]);
 });

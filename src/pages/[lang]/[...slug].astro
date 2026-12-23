@@ -28,11 +28,11 @@ const { Content } = await render(page);
   {photo && photoCredit && (
     <figure class="ct-photo">
       <Image src={photo} alt={photoAlt ?? ''} widths={FULL_WIDTHS} sizes="100vw" format="webp" />
-      <figcaption class="mono-credit"><PhotoCredit credit={photoCredit} /></figcaption>
+      <figcaption class="label-credit"><PhotoCredit credit={photoCredit} /></figcaption>
     </figure>
   )}
   {key === 'today' && <Today lang={lang} />}
-  <article class="ct-section prose">
+  <article class:list={['ct-section', 'prose', { shore: !photo && key !== 'today' }]}>
     <Content />
     {key === 'lodging' && <HotelList lang={lang} />}
   </article>

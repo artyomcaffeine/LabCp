@@ -14,6 +14,13 @@ export const HERO_PHOTO: Credit = { text: FLORES, url: `${COMMONS_FILE}.jpg` };
 /* catatumbo-02.jpg: la bienvenida (y el banner de Historia, que lo dice en su Markdown). */
 export const WELCOME_PHOTO: Credit = { text: FLORES, url: `${COMMONS_FILE}_%2826524724696%29.jpg` };
 
+/* sunset-congo-mirador.jpg y congo-mirador-houses.jpg: las otras dos postales de la bienvenida. */
+export const SUNSET_PHOTO: Credit = { text: FLORES, url: 'https://commons.wikimedia.org/wiki/File:Sunset_at_Congo_Mirador_%2823978940929%29.jpg' };
+export const HOUSES_PHOTO: Credit = {
+  text: 'Yinette Bracho Padilla · Wikimedia Commons · CC BY-SA 4.0',
+  url: 'https://commons.wikimedia.org/wiki/File:Palafitos_de_Congo_Mirador.jpg',
+};
+
 /* Las licencias CC piden enlazar su texto, no solo nombrarla. El dominio público no tiene ficha: no se enlaza. */
 const LICENCES: Record<string, string> = {
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',

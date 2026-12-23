@@ -1,152 +1,145 @@
-/* Catatumbo Field Guide — generated from tokens.json */
-@font-face { font-family: 'Fraunces'; src: url('../assets/fonts/Fraunces-Variable.woff2') format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; }
+/* Catatumbo, guía turística: colores, medidas y letra.
+   Los colores salen del lago: el azul y el sol de la bandera del Zulia, el naranja del atardecer y el turquesa
+   de la laguna. Cada grupo del menú tiene el suyo (--discover, --do, --places, --tips), como los palafitos. */
+@font-face { font-family: 'Gabarito'; src: url('../assets/fonts/Gabarito-Variable.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url('../assets/fonts/DMSans-Variable.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'DM Mono'; src: url('../assets/fonts/DMMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'DM Mono'; src: url('../assets/fonts/DMMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 /* Federo (SIL Open Font License 1.1, ver Federo-OFL.txt): solo el título de la marca. */
 @font-face { font-family: 'Federo'; src: url('../assets/fonts/Federo-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
-  --ink: #192c30;
-  --deep: #142d31;
-  --teal: #285d60;
-  --paper: #e9e4d4;
-  --gold: #d4ac50;
-  --gold-soft: #ebc96e;
-  --rust: #b3654b;
-  /* --rust con contraste de texto (4.5:1, WCAG AA): --rust queda para la marca, bordes y el foco. */
-  --rust-text: #894d3a;
-  --cream: #f0eadb;
-  --line: rgba(25, 44, 48, .28);
-  --surface: var(--paper);
-  --surface-sunk: #e2dece;
-  --surface-panel: #dcd8c8;
+  --ink: #0b1b45;
+  --night: #0a1538;
+  --azure: #0b5bd3;
+  --sunset: #ff7043;
+  --lagoon: #12c2b0;
+  --sun: #ffcc1a;
+  --wood: #b5703a;
+  --line: rgba(11, 27, 69, .2);
+  /* Color de cada grupo del menú (lib/groups.ts) y del texto encima: 4.5:1 o más (tests/contrast.test.ts). */
+  --discover: var(--azure);
+  --on-discover: #ffffff;
+  --do: var(--sunset);
+  --on-do: var(--ink);
+  --places: var(--lagoon);
+  --on-places: var(--ink);
+  --tips: var(--sun);
+  --on-tips: var(--ink);
+  --surface: #ffffff;
+  --surface-sunk: #e2f6f4;
+  --surface-panel: #e2f6f4;
   --text: var(--ink);
-  --text-body: #354649;
-  --text-muted: #545f61;
-  --text-meta: #535f61;
-  --text-index: #8b4c39;
-  --link: #315e5e;
-  --warning: #874a38;
+  --text-body: #2b3a63;
+  --text-muted: #44517a;
+  --text-meta: #44517a;
+  --text-index: #b0330f;
+  --accent-text: #b0330f;
+  --link: #0a4fbd;
+  --warning: #a02b0b;
   --rule: var(--line);
-  --rule-soft: rgba(25, 44, 48, .14);
-  --action: var(--teal);
-  --action-hover: #397377;
-  --on-action: #f5edd7;
-  --focus: var(--rust);
-  --selection: var(--gold);
-  --panel-accent: var(--teal);
-  --meter-track: #c5c6b7;
-  --meter-fill: var(--rust);
-  --skeleton: #d0cebf;
-  /* Las fichas llevan una foto bajo un velo oscuro, en los dos modos: texto claro. Arriba el velo es más ligero;
-     aun sobre una zona blanca de la foto, el texto llega a 4.5:1 (tests/contrast.test.ts). */
-  --place-veil-top: rgba(14, 30, 34, .72);
-  --place-veil-bottom: rgba(14, 30, 34, .88);
-  --place-text: var(--on-photo);
-  --place-muted: var(--on-photo);
-  --place-link: var(--on-photo-link);
-  --place-type: var(--on-photo-link);
-  --place-number: var(--on-photo);
-  --place-focus: var(--on-photo-link);
-  --photo-ground: #1b343b;
-  --on-photo: var(--cream);
-  --on-photo-body: rgba(247, 240, 222, .87);
-  --on-photo-dim: rgba(247, 240, 222, .75);
-  --on-photo-eyebrow: #dfbf74;
-  --on-photo-link: #f4d47f;
-  --map-sheet: #cfcbb8;
-  --map-land: #dfd7b7;
-  --map-pin: #a8503d;
-  --map-user: #bd442c;
-  --map-user-ring: #fff4d7;
-  --map-label: #1c3536;
-  --map-controls: #d8d3bf;
-  --map-controls-text: #435854;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-brand: 'Federo', 'Fraunces', Georgia, serif;
+  --action: var(--azure);
+  --action-hover: #08409a;
+  --on-action: #ffffff;
+  --focus: #0a4fbd;
+  --selection: var(--sun);
+  --panel-accent: #0a4fbd;
+  --meter-track: #b9dedb;
+  --meter-fill: var(--sunset);
+  --skeleton: #b9dedb;
+  --photo-ground: #14306b;
+  /* Fotos con el color un poco subido. */
+  --photo-filter: saturate(1.25) contrast(1.03);
+  --on-photo: #ffffff;
+  --map-sheet: #cfeeea;
+  --map-land: #ffffff;
+  --map-pin: #c93a12;
+  --map-user: #c93a12;
+  --map-user-ring: #ffffff;
+  --map-label: var(--ink);
+  --font-display: 'Gabarito', system-ui, sans-serif;
+  --font-brand: 'Federo', 'Gabarito', system-ui, sans-serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, monospace;
-  /* Letra mínima: créditos, rótulos y marcas (--size-fine); lo que hay que leer, como avisos y datos (--size-small). */
-  --size-fine: 10px;
-  --size-small: 12px;
-  --topbar-height: 70px;
-  --topbar-height-sm: 60px;
-  --section-pad: 96px;
-  --section-pad-sm: 70px;
-  --gutter-min: 24px;
-  --gutter-max: 164px;
-  --gutter-sm: 23px;
-  --index-gap: 35px;
-  --title-gap: 24px;
-  --column-gap: 30px;
-  --card-pad-y: 25px;
-  --card-pad-x: 27px;
-  --panel-pad: 24px;
+  /* Letra mínima: créditos y rótulos (--size-fine); lo que hay que leer, como avisos y datos (--size-small). */
+  --size-fine: 13px;
+  --size-small: 14px;
+  --topbar-height: 76px;
+  --topbar-height-sm: 64px;
+  --section-pad: 104px;
+  --section-pad-sm: 72px;
+  --gutter: max(5vw, 20px, calc((100vw - 1240px) / 2));
+  --index-gap: 10px;
+  --title-gap: 32px;
+  --column-gap: 24px;
+  --panel-pad: 28px;
   --row-gap: 14px;
   --label-gap: 8px;
-  --control-pad-y: 11px;
-  --control-pad-x: 14px;
-  --radius-none: 0;
+  --control-pad-y: 13px;
+  --control-pad-x: 22px;
+  --radius: 20px;
+  --radius-small: 12px;
+  --radius-pill: 999px;
+  --wave-height: 26px;
   --border-hairline: 1px;
-  --border-note: 2px;
-  --border-panel: 3px;
-  --focus-offset: 4px;
-  --flag-edge: 0 0 0 1px rgba(25, 44, 48, .22);
+  --border-note: 4px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --shadow: 0 14px 34px rgba(11, 27, 69, .16);
+  --flag-edge: 0 0 0 1px rgba(11, 27, 69, .22);
 }
 /* Night band: a section with data-theme="night", or the whole page in dark mode. */
 [data-theme="night"] {
-  --surface: #183438;
-  --surface-sunk: var(--deep);
-  --surface-panel: #244a4d;
-  --text: var(--paper);
-  --text-body: #bdc9bf;
-  --text-muted: #c3c7ba;
-  --text-meta: #c3c7ba;
-  --text-index: #d8b761;
-  --rust-text: #d5a99a;
-  --focus: var(--rust-text);
-  --link: #e4c975;
-  --warning: #f3bd96;
-  --rule: rgba(234, 227, 206, .3);
-  --rule-soft: rgba(230, 223, 202, .22);
-  --panel-accent: #e4c975;
+  --surface: #0d1a42;
+  --surface-sunk: var(--night);
+  --surface-panel: #17295f;
+  --text: #ffffff;
+  --text-body: #d5def6;
+  --text-muted: #bccaec;
+  --text-meta: #bccaec;
+  --text-index: var(--sun);
+  --accent-text: #ffb59c;
+  --focus: var(--sun);
+  --link: #93c8ff;
+  --warning: #ffc6b2;
+  --rule: rgba(255, 255, 255, .26);
+  --panel-accent: var(--sun);
+  --meter-track: #34477f;
+  --skeleton: #34477f;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="paper"]) {
-    --surface: #183438;
-    --surface-sunk: var(--deep);
-    --surface-panel: #244a4d;
-    --text: var(--paper);
-    --text-body: #bdc9bf;
-    --text-muted: #c3c7ba;
-    --text-meta: #c3c7ba;
-    --text-index: #d8b761;
-    --rust-text: #d5a99a;
-    --focus: var(--rust-text);
-    --link: #e4c975;
-    --warning: #f3bd96;
-    --rule: rgba(234, 227, 206, .3);
-    --rule-soft: rgba(230, 223, 202, .22);
-    --panel-accent: #e4c975;
+    --surface: #0d1a42;
+    --surface-sunk: var(--night);
+    --surface-panel: #17295f;
+    --text: #ffffff;
+    --text-body: #d5def6;
+    --text-muted: #bccaec;
+    --text-meta: #bccaec;
+    --text-index: var(--sun);
+    --accent-text: #ffb59c;
+    --focus: var(--sun);
+    --link: #93c8ff;
+    --warning: #ffc6b2;
+    --rule: rgba(255, 255, 255, .26);
+    --panel-accent: var(--sun);
+    --meter-track: #34477f;
+    --skeleton: #34477f;
     color-scheme: dark;
   }
 }
 :root[data-theme="night"] { color-scheme: dark; }
-.display-hero { font-family: var(--font-display); font-size: 119px; line-height: 0.91; font-weight: 500; letter-spacing: -0.058em; font-optical-sizing: auto; }
-.display-section { font-family: var(--font-display); font-size: 69px; line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; font-optical-sizing: auto; }
-.display-figure { font-family: var(--font-display); font-size: 62px; line-height: 0.95; font-weight: 500; letter-spacing: -0.06em; font-optical-sizing: auto; }
-.display-panel { font-family: var(--font-display); font-size: 29px; line-height: 1.1; font-weight: 500; font-optical-sizing: auto; }
-.display-card { font-family: var(--font-display); font-size: 28px; line-height: 1.12; font-weight: 500; font-optical-sizing: auto; }
-.display-brand { font-family: var(--font-display); font-size: 28px; line-height: 0.9; font-weight: 500; font-optical-sizing: auto; }
-.display-list { font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 500; font-optical-sizing: auto; }
-.copy-lead { font-family: var(--font-sans); font-size: 16px; line-height: 1.7; font-weight: 400; }
-.copy-body { font-family: var(--font-sans); font-size: 15px; line-height: 1.86; font-weight: 400; }
-.copy-small { font-family: var(--font-sans); font-size: 14px; line-height: 1.85; font-weight: 400; }
-.copy-card { font-family: var(--font-sans); font-size: 12px; line-height: 1.7; font-weight: 400; }
-.mono-eyebrow { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
-.mono-nav { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-.mono-action { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
-.mono-brand { font-family: var(--font-mono); font-size: 11px; line-height: 1.05; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; }
-.mono-data { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; font-weight: 400; }
-.mono-credit { font-family: var(--font-mono); font-size: var(--size-fine); line-height: 1.5; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.display-hero { font-family: var(--font-display); font-size: 104px; line-height: .98; font-weight: 800; letter-spacing: -.02em; }
+.display-section { font-family: var(--font-display); font-size: 60px; line-height: 1.04; font-weight: 800; letter-spacing: -.015em; }
+.display-figure { font-family: var(--font-display); font-size: 62px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.display-panel { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 700; }
+.display-card { font-family: var(--font-display); font-size: 26px; line-height: 1.12; font-weight: 700; }
+.display-brand { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; }
+.display-list { font-family: var(--font-display); font-size: 23px; line-height: 1.2; font-weight: 700; }
+.copy-lead { font-family: var(--font-sans); font-size: 19px; line-height: 1.55; font-weight: 400; }
+.copy-body { font-family: var(--font-sans); font-size: 18px; line-height: 1.65; font-weight: 400; }
+.copy-small { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; }
+.copy-card { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 400; }
+.label-eyebrow { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 700; }
+.label-nav { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 600; }
+.label-action { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 700; }
+.label-brand { font-family: var(--font-sans); font-size: 16px; line-height: 1.1; font-weight: 700; }
+.label-data { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 500; }
+.label-credit { font-family: var(--font-sans); font-size: var(--size-fine); line-height: 1.5; font-weight: 400; }

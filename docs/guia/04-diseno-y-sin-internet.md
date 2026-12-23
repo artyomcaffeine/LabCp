@@ -6,7 +6,7 @@ Los estilos se cargan siempre en este orden (`Base.astro`):
 
 | Archivo | Qué contiene | ¿Se edita? |
 |---|---|---|
-| `src/styles/tokens.css` | Variables de diseño (colores, tamaños) y clases tipográficas (`display-*`, `copy-*`, `mono-*`), y las `@font-face`. | No a mano: viene del sistema de diseño. |
+| `src/styles/tokens.css` | Variables de diseño (colores, tamaños) y clases tipográficas (`display-*`, `copy-*`, `label-*`), y las `@font-face`. | No a mano: viene del sistema de diseño. |
 | `src/styles/bundle.css` | Los componentes del sistema de diseño (`ct-topbar`, `ct-place`, `ct-footer`…). | No. |
 | `src/styles/site.css` | Todo lo propio del sitio: ajustes, estilos del Markdown (`.prose`), piezas nuevas. | Sí: aquí va todo lo nuevo. |
 

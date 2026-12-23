@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<a class="to-top mono-nav" href="#top" data-to-top>
+<a class="to-top label-nav" href="#top" data-to-top>
   <Icon name="chevronUp" size={22} />
   {t('top.label')}
 </a>

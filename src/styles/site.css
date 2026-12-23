@@ -1,8 +1,7 @@
-/* Capa de la página, encima de tokens.css y del bundle.css del sistema de diseño (clases ct-*).
+/* Capa de la página, encima de tokens.css y de bundle.css (clases ct-*).
    Todo el CSS propio del sitio va aquí. */
 
-/* Esquinas rectas en todas partes: es parte del diseño. */
-*, *::before, *::after { border-radius: 0 !important; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-padding-top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
 
@@ -16,386 +15,469 @@ img { max-width: 100%; }
    Los fondos de las franjas también, como hace Safari sin viewport-fit=cover. En vertical y en la web, env() vale 0. */
 body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 
+/* El color de cada grupo del menú (tokens.css): lo usan su casa en la portada, su sección, su menú y el banner de
+   sus páginas. --group es el fondo; --on-group, el texto y el anillo de foco encima. Sin grupo, el azul. */
+:root, .group-discover { --group: var(--discover); --on-group: var(--on-discover); }
+.group-do { --group: var(--do); --on-group: var(--on-do); }
+.group-places { --group: var(--places); --on-group: var(--on-places); }
+.group-tips { --group: var(--tips); --on-group: var(--on-tips); }
+
+/* Orilla: el borde ondulado de una franja, que sube sobre la franja de encima.
+     ▒▒▒▒▒▒▒▒▒▒▒▒  franja de encima
+     ▁▂▃▂▁▂▃▂▁▂▃▂  ::before, del color de la franja (--shore)
+     ████████████  la franja */
+.shore { position: relative; }
+.shore::before, .hero-water::before, .house::after { content: ''; height: var(--wave-height); background: var(--shore);
+  -webkit-mask: var(--wave) 0 100% / 160px 100% repeat-x; mask: var(--wave) 0 100% / 160px 100% repeat-x; }
+.shore::before { position: absolute; bottom: calc(100% - 1px); left: 0; right: 0; z-index: 1; pointer-events: none; }
+:root { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 2 60 2 80 14S140 26 160 14V26H0Z'/%3E%3C/svg%3E"); }
+
 /* Barra superior. Con viewport-fit=cover (la app y los iPhone con muesca) la página llega bajo la barra de estado
    del teléfono: la barra superior crece lo que mida esta, y el pie deja sitio a la barra de gestos. En la web
    sin muesca, env() vale 0 y nada cambia. */
 .ct-topbar { z-index: 1000; height: calc(var(--topbar-height) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 
-/* Barra semitransparente: deja entrever la página que pasa por debajo. 90 % de opacidad, en claro y en oscuro. */
-.ct-topbar { background: color-mix(in srgb, var(--surface) 90%, transparent); }
-.ct-nav a[aria-current="page"] { color: var(--rust-text); }
-
 /* Menú por grupos (Topbar.astro), como kyoto.travel: cada grupo es un <details> que abre la lista de sus páginas
-   bajo la barra, con el mismo aspecto que el selector de idioma. En teléfonos (≤ 650 px, más abajo) es un acordeón
-   dentro del menú desplegable.
-     DESCUBRE ⌄   QUÉ HACER ⌄   LUGARES ⌄   CONSEJOS DE VIAJE ⌄
+   bajo la barra, con el mismo aspecto que el selector de idioma. En pantallas estrechas (≤ 900 px, más abajo) es un
+   acordeón dentro del menú desplegable. La raya de debajo, del color del grupo, marca el de la página actual.
+     Descubre ⌄   Qué hacer ⌄   Lugares ⌄   Consejos de viaje ⌄
+     ━━━━━━━━
      ┌───────────────────┐
      │ El relámpago      │
      │ Historia y mito   │
      └───────────────────┘ */
 .nav-group { position: relative; }
-.ct-nav .nav-group summary { display: flex; align-items: center; gap: 5px; padding: 10px 0; font-size: 12px; list-style: none; cursor: pointer; }
+.nav-group summary { position: relative; display: flex; align-items: center; gap: 5px; padding: 12px 0; list-style: none; cursor: pointer; white-space: nowrap; }
 .nav-group summary::-webkit-details-marker { display: none; }
-.nav-group summary:hover, .nav-group[open] summary, .nav-group summary[data-current] { color: var(--rust-text); }
+.nav-group summary::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 5px; border-radius: var(--radius-pill); background: var(--group); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.nav-group summary:hover::after, .nav-group[open] summary::after, .nav-group summary[data-current]::after { transform: none; }
 .nav-group summary svg { flex: none; transition: transform .2s; }
 .nav-group[open] summary svg { transform: rotate(180deg); }
-.nav-group ul { position: absolute; top: 100%; left: -16px; z-index: 1001; width: max-content; min-width: 220px; max-width: 340px; margin: 6px 0 0; padding: 6px 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--rule); box-shadow: 0 10px 24px rgba(10, 25, 31, .14); }
+.nav-group ul, .lang-menu ul { z-index: 1001; margin: 8px 0 0; padding: 8px; list-style: none; border-radius: var(--radius-small); background: var(--surface); box-shadow: var(--shadow), var(--flag-edge); }
+.nav-group ul { position: absolute; top: 100%; left: -16px; width: max-content; min-width: 230px; max-width: 340px; }
 /* El último grupo queda cerca del borde derecho: su lista se alinea a la derecha para no salirse. */
 .nav-group:last-child ul { left: auto; right: -16px; }
-.ct-nav .nav-group ul a { display: block; padding: 11px 16px; color: var(--text); line-height: 1.5; }
-.ct-nav .nav-group ul a:hover, .ct-nav .nav-group ul a:focus-visible { background: var(--surface-sunk); color: var(--rust-text); }
-.ct-nav .nav-group ul a[aria-current="page"] { color: var(--rust-text); }
+.nav-group ul a { display: block; padding: 11px 14px; border-radius: 8px; color: var(--text); }
+.nav-group ul :is(a:hover, a:focus-visible, a[aria-current="page"]) { background: var(--group); color: var(--on-group); }
 .nav-group[open] ul { animation: menu-drop .25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .nav-group[open] ul { animation: none; } }
-@media (max-width: 850px) { .ct-nav .nav-group summary { font-size: 10px; } }
 
-/* Título de la marca en Federo, letra art déco de carteles de viaje. El lema de debajo sigue en la mono.
-   Solo en la barra superior: el pie usa .mono-brand para su propio logo.
+/* Título de la marca en Federo, letra art déco de carteles de viaje. El lema de debajo, en la letra del texto.
+   Solo en la barra superior: el pie usa .label-brand para su propio logo.
    Las medidas viven aquí, para que la bandera mida lo mismo que título + lema:
      ┌──────┐ CATATUMBO          │                      ← --brand-title
-     │ flag │   (hueco)          │ ◈ CATATUMBO DIGITAL  ← --brand-gap; logo y nombre: --brand-credit
-     └──────┘ EL FARO DEL ZULIA  │                      ← --brand-tagline
+     │ flag │   (hueco)          │ ◈ Catatumbo Digital  ← --brand-gap; logo y nombre: --brand-credit
+     └──────┘ El Faro del Zulia  │                      ← --brand-tagline
    Donde falta sitio (menú en línea estrecho, teléfonos), logo y nombre bajan bajo el lema. */
-.ct-topbar .ct-brand { --brand-title: 22px; --brand-gap: 4px; --brand-tagline: var(--size-fine); --brand-credit: 22px; }
+.ct-topbar .ct-brand { --brand-title: 24px; --brand-gap: 2px; --brand-tagline: var(--size-fine); --brand-credit: 24px; }
 .ct-topbar .ct-brand-text { display: flex; align-items: center; gap: 14px; }
-.ct-topbar .ct-brand .mono-brand { font-family: var(--font-brand); font-size: var(--brand-title); font-weight: 400; letter-spacing: .06em; line-height: 1; }
-.ct-topbar .ct-brand .mono-brand small { font-family: var(--font-mono); font-weight: 400; font-size: var(--brand-tagline); margin-top: var(--brand-gap); }
+.ct-topbar .ct-brand .label-brand { font-family: var(--font-brand); font-size: var(--brand-title); font-weight: 400; letter-spacing: .06em; line-height: 1; }
+.ct-topbar .ct-brand .label-brand small { font-family: var(--font-sans); font-weight: 500; font-size: var(--brand-tagline); letter-spacing: 0; margin-top: var(--brand-gap); }
 
 /* La bandera del Zulia, del alto de título + lema; el ancho sale de su proporción 3:2. */
 .ct-topbar .ct-brand .ct-flag { height: calc(var(--brand-title) + var(--brand-gap) + var(--brand-tagline)); width: auto; }
 
 /* El logo de "Catatumbo Digital" y su nombre, tras una raya fina. El ancho del logo sale de su proporción. */
-.ct-topbar .ct-brand-credit { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: var(--border-hairline) solid var(--rule); }
+.ct-topbar .ct-brand-credit { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: var(--border-hairline) solid var(--rule); white-space: nowrap; }
 .ct-topbar .ct-brand .ct-logo { display: block; height: var(--brand-credit); width: auto; }
-.ct-topbar .ct-brand-credit small { margin: 0; font-family: var(--font-mono); font-size: var(--size-fine); line-height: 1; }
+.ct-topbar .ct-brand-credit small { margin: 0; font-weight: 500; line-height: 1; }
 
 /* Debajo del lema, sin raya: logo y nombre en una línea pequeña. */
-@media (max-width: 1040px) {
-  .ct-topbar .ct-brand { align-items: flex-start; }
-  .ct-topbar .ct-brand-text { flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (max-width: 1160px) {
+  .ct-topbar .ct-brand { --brand-title: 20px; --brand-tagline: 12px; --brand-credit: 12px; }
+  .ct-topbar .ct-brand-text { flex-direction: column; align-items: flex-start; gap: 4px; }
   .ct-topbar .ct-brand-credit { gap: 5px; padding-left: 0; border-left: 0; }
+  .ct-topbar .ct-brand-credit small { font-size: var(--brand-tagline); }
 }
 
-/* Entre 651 y 1040 px el menú en línea deja poco sitio: la marca encoge. En teléfonos la barra mide 60 px. */
-@media (min-width: 651px) and (max-width: 1040px) {
-  .ct-topbar .ct-brand { --brand-title: 13px; --brand-tagline: var(--size-fine); --brand-credit: 9px; }
-}
-
-@media (max-width: 650px) {
-  .ct-topbar .ct-brand { --brand-title: 19px; --brand-gap: 3px; --brand-tagline: var(--size-fine); --brand-credit: 10px; }
-  .ct-topbar .ct-brand-text { gap: 4px; }
-}
+/* En los teléfonos más estrechos, una bandera menor deja el lema en una línea. */
+@media (max-width: 360px) { .ct-topbar .ct-brand .ct-flag { height: 24px; } }
 
 .ct-menu-button .i-x { display: none; }
 .ct-menu-button.is-open .i-x { display: inline; }
 .ct-menu-button.is-open .i-menu { display: none; }
 
-/* Selector de idioma: el globo abre una lista con todos los idiomas, centrada bajo el globo.
-   El botón lleva relleno solo a la izquierda: la lista se corre la mitad para quedar centrada en el icono. */
-.lang-menu { position: relative; --summary-pad: 7px; --icon-half: 9px; --edge-gap: 8px; --bar-pad: clamp(19px, 5vw, 76px); }
-.lang-menu summary { display: flex; align-items: center; gap: 6px; padding: 10px 0 10px var(--summary-pad); list-style: none; }
+/* Selector de idioma: el globo abre una lista con todos los idiomas, alineada con el borde derecho de la barra. */
+.lang-menu { position: relative; }
+.lang-menu summary { display: flex; align-items: center; gap: 6px; padding: 12px; margin-right: -12px; list-style: none; border-radius: var(--radius-pill); }
 .lang-menu summary::-webkit-details-marker { display: none; }
-.lang-menu summary:hover, .lang-menu[open] summary { color: var(--rust-text); }
+.lang-menu summary:hover, .lang-menu[open] summary { background: var(--surface-panel); }
+.lang-menu ul { position: absolute; top: 100%; right: -12px; min-width: 190px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+.lang-menu a { display: flex; justify-content: space-between; gap: 18px; padding: 11px 14px; border-radius: 8px; color: var(--text); text-decoration: none; }
+.lang-menu a small { color: inherit; font: inherit; }
+.lang-menu :is(a:hover, a:focus-visible, a[aria-current="true"]) { background: var(--group); color: var(--on-group); }
 
-/* Widget flotante de hora y tiempo: cristal oscuro sobre la foto o el banner, arriba a la derecha.
-   Se desplaza con la página y pasa bajo la barra superior. */
-.now { position: absolute; top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px) + 22px); right: calc(clamp(19px, 5vw, 76px) + env(safe-area-inset-right, 0px)); z-index: 20; display: flex; align-items: center; padding: 11px 6px; background: rgba(20, 45, 49, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--on-photo); font-size: 13px; letter-spacing: .04em; box-shadow: 0 8px 24px rgba(10, 25, 31, .18); }
-/* Única excepción a las esquinas rectas: píldora, como el widget de kyoto.travel. !important para ganar a la regla global. */
-.now { border-radius: 999px !important; }
-.now[hidden], .now [hidden] { display: none; }
-.now-part { display: flex; align-items: center; gap: 9px; padding: 0 16px; }
-.now-part + .now-part { border-left: 1px solid var(--on-photo-dim); }
-.now-sky { color: var(--on-photo-eyebrow); }
-.lang-menu ul { position: absolute; top: 100%; left: calc(50% + var(--summary-pad) / 2); transform: translateX(-50%); z-index: 1001; min-width: 170px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; margin: 6px 0 0; padding: 6px 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--rule); box-shadow: 0 10px 24px rgba(10, 25, 31, .14); }
-.lang-menu a { display: flex; justify-content: space-between; gap: 18px; padding: 11px 16px; color: var(--text); text-decoration: none; }
-.lang-menu a small { color: var(--text-meta); font: inherit; }
-.lang-menu a:hover, .lang-menu a:focus-visible { background: var(--surface-sunk); color: var(--rust-text); }
-.lang-menu a[aria-current="true"], .lang-menu a[aria-current="true"] small { color: var(--rust-text); }
-
-/* Desde 1025 px la lista se ajusta a su contenido y, si centrada no cabe (el globo está a solo 60–85 px del borde),
-   se corre a la izquierda lo justo para quedar a 8 px del borde. Distancia libre a la derecha del centro del globo:
-   el relleno de .ct-topbar (--bar-pad, igual que en bundle.css) + medio icono − el margen. */
-@media (min-width: 1025px) {
-  .lang-menu ul { min-width: 0; width: max-content; transform: translateX(min(-50%, calc(var(--bar-pad) + var(--icon-half) - var(--edge-gap) - 100%))); }
-}
-
-/* Hasta 1024 px la lista es igual que el menú desplegable de teléfonos (.ct-nav en bundle.css): a todo el ancho,
-   justo bajo la línea de la barra superior (que es su referencia de posición), con el texto centrado. */
-@media (max-width: 1024px) {
+/* Hasta 900 px la lista es igual que el menú desplegable (.ct-nav en bundle.css): a todo el ancho, justo bajo la
+   barra superior (que es su referencia de posición), hasta el borde inferior de la pantalla, y se desplaza por dentro. */
+@media (max-width: 900px) {
   .lang-menu { position: static; }
-  .lang-menu ul { top: calc(100% + var(--border-hairline)); left: 0; right: 0; transform: none; min-width: 0; margin: 0; padding: 12px 20px 21px; display: flex; flex-direction: column; gap: 15px; border: 0; border-bottom: var(--border-hairline) solid var(--rule); box-shadow: none; }
-  .lang-menu a { justify-content: center; text-align: center; font-size: 12px; padding: 12px 0; border-bottom: var(--border-hairline) solid var(--rule); }
-  .lang-menu a:hover, .lang-menu a:focus-visible { background: none; }
-
-  /* Como el menú: llega hasta el borde inferior de la pantalla y se desplaza por dentro. */
-  .lang-menu ul { max-height: calc(100dvh - var(--topbar-height) - env(safe-area-inset-top, 0px)); }
+  .lang-menu ul { left: 0; right: 0; min-width: 0; margin: 0; padding: 8px 20px 24px; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); max-height: calc(100dvh - var(--topbar-height-sm) - env(safe-area-inset-top, 0px)); }
+  .lang-menu a { padding: 14px; }
 }
 
-/* Una palabra enorme detrás de una sección. Decorativa (aria-hidden). */
-.watermark {
-  position: absolute; z-index: 0; margin: 0; pointer-events: none; user-select: none; white-space: nowrap;
-  font-family: var(--font-display); font-weight: 500; line-height: .78; letter-spacing: -.05em;
-  color: color-mix(in srgb, var(--text) 7%, transparent);
+/* Widget flotante de hora y tiempo: píldora sobre la foto o el banner, arriba a la derecha.
+   Se desplaza con la página y pasa bajo la barra superior. */
+.now { position: absolute; top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px) + 20px); right: calc(var(--gutter) + env(safe-area-inset-right, 0px)); z-index: 20; display: flex; align-items: center; padding: 10px 4px; border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font-size: 15px; box-shadow: var(--shadow); }
+.now[hidden], .now [hidden] { display: none; }
+.now-part { display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.now-part + .now-part { border-left: 1px solid var(--rule); }
+
+/* Portada: el texto y, abajo, una casa por grupo del menú (Houses.astro), de pie en el agua. */
+.hero-copy { margin-block: auto; padding-bottom: 24px; }
+.hero-credit { align-self: flex-end; margin-bottom: 18px; padding: 5px 14px; border-radius: var(--radius-pill); background: rgba(10, 21, 56, .78); color: var(--on-photo); }
+.hero-credit a { color: inherit; }
+/* El agua tapa el pie de los pilotes: la laguna y, encima, la orilla de la bienvenida (.shore). */
+.hero-water { position: relative; margin: -50px calc(-1 * var(--gutter)) 0; height: 76px; background: linear-gradient(var(--lagoon) 0 0) 0 100% / 100% calc(100% - var(--wave-height) + 1px) no-repeat; --shore: var(--lagoon); }
+.hero-water::before { display: block; }
+
+/* Cada tejado, del color de otra casa. */
+.house { --roof: var(--sun); }
+.house.group-do { --roof: var(--azure); }
+.house.group-places { --roof: var(--sunset); }
+.house.group-tips { --roof: var(--lagoon); }
+
+/* Palafito: tejado de zinc, pared de tablas pintada del color del grupo, ventana con su icono y pilotes.
+       ▁▂▂▂▂▂▂▂▁     li::before   tejado
+       │▣ Lugares│    .house-wall
+       ┯━┯━━━┯━┯      a::after     tablado y pilotes
+     ~~~~~~~~~~~~~    li::after    el agua a sus pies (en teléfonos, donde hay dos filas de casas) */
+.houses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 30px); margin: 0; padding: 0; list-style: none; }
+.house { --focus: #ffffff; position: relative; display: flex; }
+.house a { flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--on-group); text-decoration: none; }
+.house a::before { content: ''; height: 50px; background: repeating-linear-gradient(90deg, rgba(11, 27, 69, .28) 0 2px, transparent 2px 12px), var(--roof); clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); }
+.house-wall { flex: 1; display: flex; align-items: center; gap: 14px; margin: 0 4.5%; padding: 18px; background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(11, 27, 69, .1) 18px 19px), var(--group); }
+.house-window { flex: none; display: grid; place-items: center; width: 50px; height: 54px; border: 4px solid var(--ink); border-radius: 6px; background: #ffffff; color: var(--ink); transition: background-color .2s; }
+.house a::after { content: ''; height: 88px; margin: 0 1.5%; background:
+  linear-gradient(var(--wood) 0 0) 0 0 / 100% 10px no-repeat,
+  linear-gradient(90deg, var(--wood) 0 0) 6% 0 / 9px 100% no-repeat,
+  linear-gradient(90deg, var(--wood) 0 0) 35% 0 / 9px 100% no-repeat,
+  linear-gradient(90deg, var(--wood) 0 0) 65% 0 / 9px 100% no-repeat,
+  linear-gradient(90deg, var(--wood) 0 0) 94% 0 / 9px 100% no-repeat; }
+.house::after { display: none; }
+/* Casa estrecha: el nombre, bajo la ventana. */
+@media (max-width: 1100px) {
+  .house-wall { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
 }
+/* La ventana se enciende. */
+.house a:hover .house-window, .house a:focus-visible .house-window { background: var(--sun); }
 
-/* Inicio: bienvenida. Título a la izquierda, foto vertical en el centro, texto abajo a la derecha. */
-.welcome { position: relative; overflow: hidden; }
-.welcome-mark { top: clamp(40px, 6vw, 90px); right: -2vw; font-size: clamp(120px, 21vw, 330px); }
-.welcome-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .9fr 1fr; gap: calc(var(--column-gap) * 1.5); align-items: start; }
-.welcome-head { padding-top: clamp(40px, 8vw, 140px); }
-.welcome-head .ct-header-title { margin: 0; }
-.welcome-photo { margin: 0; aspect-ratio: 4 / 5; background: var(--photo-ground); overflow: hidden; }
-.welcome-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; filter: saturate(.8); }
-.welcome-copy { align-self: end; }
+/* Inicio: bienvenida. Texto a la izquierda; a la derecha, tres postales con su crédito en el margen blanco. */
+.welcome { --shore: var(--surface); }
+.welcome-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.welcome .ct-header-title { margin-bottom: 20px; }
+.postcards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.postcard { margin: 0; padding: 12px 12px 10px; border-radius: 6px; background: #ffffff; color: var(--ink); box-shadow: var(--shadow), 0 0 0 1px rgba(11, 27, 69, .08); }
+.postcard:first-child { grid-column: 1 / -1; transform: rotate(1.2deg); }
+.postcard:nth-child(2) { transform: rotate(-2deg); }
+.postcard:nth-child(3) { transform: rotate(1.6deg); }
+.postcard img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--photo-ground); filter: var(--photo-filter); }
+.postcard:first-child img { aspect-ratio: 16 / 8.4; object-position: center 70%; }
+.postcard figcaption { margin-top: 8px; }
+.postcard a { --focus: #0a4fbd; color: inherit; }
 
-/* Inicio: tarjetas de las páginas */
-.ct-place .card-icon { color: var(--place-type); }
-/* Foco visible sobre la foto oscurecida de la ficha (WCAG 1.4.11). */
-.ct-place { --focus: var(--place-focus); }
+/* Inicio: una franja por grupo, de su color. */
+.group-band { --shore: var(--group); --focus: var(--on-group); background: var(--group); color: var(--on-group); }
+.group-band > .ct-index, .group-band > .ct-header-title { color: inherit; }
 
-/* La foto llena la ficha, detrás del texto; el velo (::before) la oscurece para que el texto claro se lea. */
-.ct-place { isolation: isolate; overflow: hidden; background: var(--photo-ground); }
-.ct-place-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.ct-place::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--place-veil-bottom), var(--place-veil-top)); }
-.ct-place .ct-place-credit { margin: 14px 0 0; color: var(--place-number); }
-.ct-place-credit a { color: inherit; }
-.ct-place h3 { margin-top: 30px; }
+/* Inicio: tarjetas de las páginas. Dentro, los colores de la página, no los de la franja. */
+.ct-place { --focus: var(--link); }
+.ct-place:hover { transform: translateY(-6px); }
+.ct-place:hover .place-go span { transform: translateX(4px); }
+/* El icono, en una insignia del color del grupo a caballo entre la foto y el texto. */
+.card-icon { position: absolute; top: -30px; left: 22px; display: grid; place-items: center; width: 58px; height: 58px; border: 4px solid var(--surface); border-radius: 50%; background: var(--group); color: var(--on-group); }
+/* El enlace cubre toda la tarjeta; los del crédito quedan por encima. */
+.place-go { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--link); text-decoration: none; }
+.place-go span { transition: transform .2s; }
+.ct-place:hover .place-go { text-decoration: underline; text-underline-offset: 4px; }
+.ct-place { isolation: isolate; }
+.ct-place-copy { flex: 1 0 auto; }
+.place-go { margin-top: auto; }
+.place-go::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.ct-place .ct-place-credit { margin: 0; color: var(--text-meta); }
+.ct-place-credit a { position: relative; z-index: 2; color: inherit; }
 /* Una palabra larga (alemán: "Verantwortungsvoll") no cabe en 320 px y ensanchaba toda la página: se parte con guion. */
 .ct-place h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
-/* Si el número de tarjetas es impar, la última ocupa toda la fila. */
-.ct-place:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-/* Inicio: consejos de viaje, una fila de iconos enmarcados. */
-.tips { list-style: none; margin: 46px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--column-gap); }
+/* Con cuatro tarjetas, la franja azul no lleva cuatro columnas: la primera (El relámpago) manda.
+     ┌───────────┬─────┬─────┐
+     │     1     │  2  │  3  │
+     │           ├─────┴─────┤
+     │           │     4     │
+     └───────────┴───────────┘ */
+@media (min-width: 1000px) {
+  .group-discover .ct-places:has(> :nth-child(4):last-child) { grid-template-columns: 2fr 1fr 1fr; }
+  .group-discover .ct-place:first-child:nth-last-child(4) { grid-row: span 2; }
+  /* Encuadrada en el rayo, a la derecha de la foto. */
+  .group-discover .ct-place:first-child:nth-last-child(4) .ct-place-photo { flex: 1 1 0; object-position: 82% 50%; }
+  .group-discover .ct-place:first-child:nth-last-child(4) h3 { font-size: 40px; }
+  .group-discover .ct-place:first-child:nth-last-child(4) .ct-place-copy { flex: none; }
+  .group-discover .ct-place:last-child:nth-child(4) { grid-column: span 2; }
+  .group-discover .ct-place:last-child:nth-child(4) .ct-place-photo { object-position: center 15%; }
+}
+
+/* Inicio: consejos de viaje, una fila de fichas. */
+.tips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--column-gap); }
 .tips li { display: flex; }
 /* Cada consejo es un enlace a su página. */
-.tip-link { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: inherit; text-decoration: none; }
-.tip-icon { display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 78px; margin-bottom: 6px; background: var(--surface-panel); color: var(--text-index); transition: color .2s; }
+.tip-link { --focus: var(--on-group); flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; border-radius: var(--radius); background: var(--surface); color: inherit; text-decoration: none; box-shadow: var(--shadow); transition: transform .25s; }
+.tip-link:hover { transform: translateY(-6px); }
+.tip-icon { display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 8px; border-radius: 50%; background: var(--group); color: var(--on-group); }
 .tip-title { color: var(--text); }
-.tip-body { color: var(--text-muted); }
-.tip-link:hover .tip-title, .tip-link:hover .tip-icon, .tip-link:focus-visible .tip-title { color: var(--rust-text); }
+.tip-body { color: var(--text-body); }
+.tip-link:hover .tip-title { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Las páginas de contenido empiezan con un banner: ruta de navegación, h1, resumen y título como marca de agua. */
-.page-head { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 92px) clamp(var(--gutter-min), 10.7vw, var(--gutter-max)) clamp(44px, 6vw, 80px); background: var(--surface); color: var(--text); }
-.page-mark { right: -1vw; bottom: -.06em; font-size: clamp(110px, 17vw, 260px); }
-.page-head > :not(.watermark) { position: relative; z-index: 1; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 0; list-style: none; color: var(--text-muted); }
-.crumbs li + li::before { content: "/"; padding: 0 10px; opacity: .6; }
-.crumbs a { color: var(--link); text-decoration: none; }
-.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.page-title { max-width: 900px; margin: 30px 0 18px; font-size: clamp(46px, 6.4vw, 92px); color: var(--text); text-wrap: balance; }
-.page-lead { max-width: 640px; margin: 0; color: var(--text-body); }
+/* Las páginas de contenido empiezan con un banner del color de su grupo: ruta de navegación, h1 y resumen. */
+.page-head { --focus: var(--on-group); position: relative; padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(48px, 6vw, 84px); background: var(--group); color: var(--on-group); }
+.crumbs { max-width: calc(100% - 230px); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
+.crumbs li + li::before { content: "/"; padding: 0 10px; }
+.crumbs a { color: inherit; text-underline-offset: 3px; }
+.crumbs a:hover { text-decoration-thickness: 2px; }
+.page-title { max-width: 15ch; margin: 26px 0 16px; font-size: clamp(44px, 7vw, 92px); text-wrap: balance; -webkit-hyphens: auto; hyphens: auto; }
+.page-lead { max-width: 34em; margin: 0; }
+
+/* La foto de la página monta sobre el banner: la franja de color sigue por detrás de su mitad de arriba. */
+.page-head:has(+ .ct-photo) { padding-bottom: clamp(140px, 20vw, 270px); }
+.page-head + .ct-photo { position: relative; margin: calc(-1 * clamp(100px, 16vw, 220px)) var(--gutter) 0; }
+.page-head + .ct-photo + .ct-section { padding-top: 56px; }
+/* Sin foto, el texto empieza en una orilla. */
+.page-head + .ct-section { --shore: var(--surface); position: relative; }
 
 /* Texto Markdown, con los estilos tipográficos de la guía. */
-.prose > * { max-width: 680px; }
+.prose > * { max-width: 720px; }
 .prose > :first-child { margin-top: 0; }
-.prose h2 { margin: 72px 0 22px; font: 500 clamp(34px, 4vw, 52px)/1.05 var(--font-display); letter-spacing: -.045em; color: var(--text); text-wrap: balance; }
-.prose h3 { margin: 40px 0 10px; font: 500 22px/1.2 var(--font-display); color: var(--text); }
-.prose p, .prose li { font: 15px/1.86 var(--font-sans); color: var(--text-body); }
-.prose p { margin: 0 0 16px; }
-.prose ul, .prose ol { margin: 0 0 16px; padding-left: 20px; }
-.prose li + li { margin-top: 6px; }
-.prose strong { color: var(--text); font-weight: 600; }
+.prose h2 { margin: 80px 0 20px; font: 800 clamp(32px, 4vw, 50px)/1.08 var(--font-display); letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
+.prose h3 { margin: 40px 0 8px; font: 700 26px/1.2 var(--font-display); color: var(--text); }
+.prose p, .prose li { font: 18px/1.65 var(--font-sans); color: var(--text-body); }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; }
+.prose li + li { margin-top: 8px; }
+.prose li::marker { color: var(--accent-text); font-weight: 700; }
+.prose strong { color: var(--text); font-weight: 700; }
 .prose a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.prose blockquote { margin: 28px 0; padding: 3px 0 3px 17px; border-left: var(--border-note) solid var(--rust); }
-.prose blockquote p { color: var(--text-muted); font-size: 13px; line-height: 1.7; margin: 0; }
-.prose h3 + p > em:only-child { font: var(--size-small)/1.4 var(--font-mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); }
-.prose hr { margin: 56px 0; border: 0; border-top: var(--border-hairline) solid var(--rule); }
-.prose table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; }
-.prose th, .prose td { padding: 14px 16px 14px 0; border-bottom: var(--border-hairline) solid var(--rule); text-align: left; vertical-align: top; font: 14px/1.6 var(--font-sans); color: var(--text-body); }
-.prose th { font: var(--size-small)/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-index); font-weight: 400; }
+.prose a:hover { text-decoration-thickness: 3px; }
+.prose blockquote { margin: 28px 0; padding: 20px 24px; border-radius: var(--radius-small); background: var(--surface-panel); }
+.prose blockquote p { color: var(--text-body); font-size: 17px; line-height: 1.6; margin: 0; }
+.prose blockquote p + p { margin-top: 12px; }
+.prose h3 + p > em:only-child { font: 700 16px/1.4 var(--font-sans); font-style: normal; color: var(--text-index); }
+.prose hr { margin: 56px 0; border: 0; height: 26px; background: var(--lagoon); -webkit-mask: var(--wave) 0 0 / 80px 100% repeat-x; mask: var(--wave) 0 0 / 80px 100% repeat-x; }
+.prose table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; }
+.prose th, .prose td { padding: 16px 18px 16px 0; border-bottom: 2px solid var(--rule); text-align: left; vertical-align: baseline; font: 17px/1.5 var(--font-sans); color: var(--text-body); }
+.prose th { font: 700 16px/1.4 var(--font-sans); color: var(--text-index); }
 /* Tabla sin títulos de columna (cabecera vacía en el Markdown, que la exige): la cabecera no se muestra. */
 .prose thead:not(:has(th:not(:empty))) { display: none; }
-.prose td:first-child { font: 500 24px/1.15 var(--font-display); color: var(--text); white-space: nowrap; }
+.prose td:first-child { font: 800 30px/1.1 var(--font-display); color: var(--link); white-space: nowrap; }
+/* Con títulos de columna, la primera celda es texto ("Puerto Concha"), no una cifra. */
+.prose table:has(th:not(:empty)) td:first-child { font: 700 17px/1.5 var(--font-sans); color: var(--text); white-space: normal; }
+
+/* En pantallas anchas, los títulos van a la izquierda y su texto a la derecha. Lo que necesita sitio (filas con
+   foto, hoteles) ocupa todo el ancho, y el título que lo presenta también.
+     Muchas        │ Los investigadores de la Universidad…
+     tormentas     │ Las nubes son cumulonimbos…            */
+@media (min-width: 1025px) {
+  .prose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: clamp(32px, 5vw, 72px); }
+  .prose > * { grid-column: 2; }
+  .prose > h2 { grid-column: 1; grid-row: span 3; margin-bottom: 0; font-size: 40px; -webkit-hyphens: auto; hyphens: auto; }
+  .prose > h2:not(:first-child) + * { margin-top: 88px; }
+  .prose > h2:first-child + * { margin-top: 0; }
+  .prose > :is(.photo-row, .tours, hr) { grid-column: 1 / -1; }
+  /* Una página sin títulos (Qué llevar) empieza a la izquierda. */
+  .prose:not(:has(> h2)) > * { grid-column: 1 / -1; }
+  .prose > h2:has(+ .photo-row, + .tours) { grid-column: 1 / -1; grid-row: auto; margin-bottom: 24px; font-size: 50px; }
+  .prose > h2 + :is(.photo-row, .tours) { margin-top: 0 !important; }
+}
 
 /* Foto dentro del texto: la imagen y, en la línea siguiente, su crédito en cursiva con enlace.
    ![Palafitos de Ologá](../../../assets/img/ologa-stilt-houses.jpg)
    *[Autora · Wikimedia Commons · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:…)*
-   El crédito usa la letra de .mono-credit, como el de la foto del banner. */
+   El crédito usa la letra de .label-credit, como el de la foto del banner. */
 .prose p:has(> img) { margin: 36px 0; }
-.prose p > img { display: block; height: auto; background: var(--photo-ground); filter: saturate(.7); }
-.prose p > img + em { display: block; margin-top: 10px; font: var(--size-fine)/1.5 var(--font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.prose p > img { display: block; height: auto; border-radius: var(--radius); background: var(--photo-ground); filter: var(--photo-filter); }
+.prose p > img + em { display: block; margin-top: 10px; font: var(--size-fine)/1.5 var(--font-sans); font-style: normal; color: var(--text-meta); }
 .prose p > img + em a { color: inherit; }
 
 /* Fila de texto y foto, como en kyoto.travel: lib/photo-rows.ts la arma y la foto alterna de lado,
    derecha (.photo-right) e izquierda (.photo-left). La foto se lleva la columna más ancha.
    Hasta 1024 px la fila se deshace: la foto va debajo del texto, como antes. */
-.prose > .photo-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 1120px; margin: 40px 0; }
-.prose > .photo-left { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.prose > .photo-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: none; margin: 40px 0; }
+.prose > .photo-left { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .prose > .photo-left > p { order: -1; }
 .prose .photo-row > p { margin: 0; }
 .photo-row-text > :first-child { margin-top: 0; }
 .photo-row-text > :last-child { margin-bottom: 0; }
 @media (max-width: 1024px) {
-  .prose > .photo-row { display: block; max-width: 680px; }
+  .prose > .photo-row { display: block; max-width: 720px; }
   .prose .photo-row > p { margin-top: 36px; }
 }
 
 /* Lista de hoteles (HotelList.astro). La clase .tours viene de la antigua lista de operadores. */
-.prose .tours { list-style: none; margin: 8px 0 28px; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
-.prose .tours li { margin: 0; padding: 20px 0; border-bottom: var(--border-hairline) solid var(--rule); }
+.prose .tours { list-style: none; max-width: none; margin: 8px 0 32px; padding: 0; columns: 340px; column-gap: var(--column-gap); }
+.prose .tours li { break-inside: avoid; margin: 0 0 var(--column-gap); padding: 24px; border-radius: var(--radius); background: var(--surface-panel); }
 .prose .tours h3 { margin: 0 0 6px; }
-.prose .tours p { margin: 0 0 6px; }
-.prose .tour-meta { font: var(--size-small)/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.prose .tours p { margin: 0 0 6px; font-size: 17px; }
+.prose .tours .tour-meta { font-weight: 700; color: var(--text); }
+.tour-meta span { display: block; }
 
-/* Foto de cada hotel, bajo su dirección y teléfono. Todas del mismo alto; el ancho sale de la proporción
-   de la foto y, si no cabe, se recorta por los lados. Mismo tratamiento de color que las fotos de las páginas. */
+/* Foto de cada hotel, bajo su dirección y teléfono. Todas del mismo alto. */
 .prose .hotel-photo { margin: 14px 0 0; }
-.prose .hotel-photo img { display: block; height: 280px; width: auto; max-width: 100%; object-fit: cover; background: var(--photo-ground); filter: saturate(.7); }
+.prose .hotel-photo img { display: block; height: 220px; width: 100%; object-fit: cover; border-radius: var(--radius-small); background: var(--photo-ground); filter: var(--photo-filter); }
 .prose .hotel-photo figcaption { margin-top: 8px; color: var(--text-meta); }
 
+/* Entre los paneles y el texto de la página, un solo margen de sección. */
+.today + .prose { padding-top: 0; }
+
 /* Tiempo y localización (Today.astro): arriba el mapa; debajo, el panel de esta noche y la lista de las noches siguientes. */
-.today-weather { margin-top: 64px; }
-.today-weather + .ct-panel { margin-top: 30px; }
-.today .ct-reading .display-figure { font-size: clamp(38px, 4.4vw, 58px); line-height: 1; }
-.today .storm-high .display-figure, .nights .storm-high { color: var(--rust-text); }
+.today-weather, .today-year { margin-top: 72px; font-size: 18px; }
+.today .ct-reading .display-figure { font-size: clamp(42px, 5vw, 64px); }
+.today .storm-high .display-figure, .nights .storm-high { color: var(--accent-text); }
 .today .storm-low .display-figure { color: var(--text-muted); }
 .today-offline { margin: 0 0 16px; }
 /* El mapa: MapLibre, con el estilo Liberty de OpenFreeMap y sus controles por defecto, dentro del .ct-map del sistema
    de diseño, con su barra de controles y su leyenda. Los marcadores usan las clases SVG del sistema (ct-map-dot, ct-map-user). */
-.today-map-canvas { height: clamp(320px, 38vw, 460px); }
+.today-map-canvas { height: clamp(340px, 42vw, 520px); }
 .today-map-canvas > p { margin: 0; padding: 20px; color: var(--text-muted); }
-.today-map .ct-legend { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
-.today-map .ct-legend ol { grid-template-columns: 1fr; }
-.today-map .ct-legend p { margin: 0; }
-/* El texto del lugar va en un <span> (un <button> no admite <p>): sin el estilo de número de .ct-legend li span. */
-.today-map .ct-legend .legend-text { font: inherit; color: inherit; }
+.today-map .ct-legend { margin-top: 24px; }
+.today-map .ct-legend ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 4px 24px; }
+.today-map .ct-legend p { margin: 0 0 8px; }
 /* Cada lugar de la leyenda es un botón que centra el mapa en él. */
-.today-map .ct-legend li { display: block; }
-.today-map .ct-legend button { display: flex; gap: 11px; align-items: baseline; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.today-map .ct-legend button:hover strong, .today-map .ct-legend button[aria-current] strong { color: var(--rust-text); }
-.today-map .ct-legend button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.today-map .ct-legend small { display: block; margin-top: 3px; font: var(--size-small) var(--font-mono); color: var(--text-meta); }
+.today-map .ct-legend button { display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 9px 0; border: 0; background: none; color: inherit; font: var(--size-small)/1.5 var(--font-sans); font-size: 16px; text-align: left; cursor: pointer; }
+.today-map .ct-legend button > span:first-child { color: var(--text-index); font-weight: 700; }
+.today-map .ct-legend button:hover strong, .today-map .ct-legend button[aria-current] strong { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.today-map .ct-legend small { display: block; margin-top: 2px; font-size: var(--size-small); color: var(--text-meta); }
 .today-map .ct-legend small:empty { display: none; }
 .map-pin { display: flex; align-items: center; gap: 4px; pointer-events: none; }
 /* .ct-map svg (del sistema de diseño) estira los SVG a todo el ancho: los de los marcadores tienen su propio tamaño. */
 .today-map .ct-map .map-pin svg { width: 22px; height: 22px; min-height: 0; overflow: visible; }
 .today-map .ct-map .map-user svg { width: 34px; height: 34px; min-height: 0; overflow: visible; }
-.map-pin-label { font: 10px var(--font-mono); letter-spacing: .04em; color: var(--map-label); white-space: nowrap;
+.map-pin-label { font: 700 13px var(--font-sans); color: var(--map-label); white-space: nowrap;
   text-shadow: 0 0 2px var(--map-land), 0 0 2px var(--map-land), 0 0 3px var(--map-land); }
 .nights-title { margin: 56px 0 16px; color: var(--text); }
 .nights-title:has(+ .nights:empty) { display: none; }
-.nights { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
-.nights li { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px var(--column-gap); align-items: end; padding: 16px 0; border-bottom: var(--border-hairline) solid var(--rule); font: 13px var(--font-mono); color: var(--text-body); }
-.nights small { display: block; margin-bottom: 5px; font: var(--size-fine) var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.nights { list-style: none; margin: 0; padding: 0; }
+.nights li { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px var(--column-gap); align-items: end; padding: 16px 0; border-bottom: 2px solid var(--rule); font: 600 17px/1.4 var(--font-sans); color: var(--text-body); }
+.nights small { display: block; margin-bottom: 2px; font: var(--size-small)/1.4 var(--font-sans); color: var(--text-meta); }
 .nights .night-date { color: var(--text); }
 
 /* El relámpago mes a mes: una fila por mes, con barra y nivel. El ancho de la barra sale del nivel (clase level-*):
    la CSP no deja poner estilos en línea. */
-.today-year { margin-top: 64px; }
-.today-year + .ct-panel { margin-top: 30px; }
-.year-months { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--rule); }
-.year-months li { display: grid; grid-template-columns: 4.5em minmax(0, 28em) 8em; gap: 14px; align-items: center; padding: 8px 0; border-bottom: var(--border-hairline) solid var(--rule); font: var(--size-small)/1.4 var(--font-mono); }
-.year-month { letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
-.year-bar { height: 8px; background: var(--meter-track); }
-.year-bar span { display: block; height: 100%; background: var(--meter-fill); }
-.level-low .year-bar span { width: 25%; }
-.level-medium .year-bar span { width: 50%; }
+.year-months { list-style: none; margin: 0; padding: 0; }
+.year-months li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 9.5em; gap: 14px; align-items: center; padding: 6px 0; font: 16px/1.4 var(--font-sans); }
+.year-month { font-weight: 700; color: var(--text); }
+.year-bar { height: 20px; border-radius: var(--radius-pill); background: var(--meter-track); overflow: hidden; }
+.year-bar span { display: block; height: 100%; border-radius: inherit; background: var(--meter-fill); }
+.level-low .year-bar span { width: 25%; background: var(--lagoon); }
+.level-medium .year-bar span { width: 50%; background: var(--sun); }
 .level-high .year-bar span { width: 75%; }
 .level-peak .year-bar span { width: 100%; }
 .year-level { color: var(--text-muted); }
 .year-level small { font-size: inherit; }
-.year-months li[aria-current] .year-month, .year-months li[aria-current] .year-level { color: var(--rust-text); }
-.year-note { margin: 16px 0 0; color: var(--text-muted); }
-.year-history { margin: 28px 0 10px; color: var(--text-index); font-weight: 400; }
-.year-events { list-style: none; margin: 0; padding: 0; color: var(--text-body); }
-.year-events time { display: block; font: var(--size-small) var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.year-months li[aria-current] .year-month, .year-months li[aria-current] .year-level { color: var(--accent-text); font-weight: 700; }
+.year-note { max-width: 42em; margin: 18px 0 0; color: var(--text-muted); }
+.year-history { margin: 30px 0 10px; font-size: 18px; color: var(--text-index); }
+.year-events { list-style: none; margin: 0; padding: 0; max-width: 42em; color: var(--text-body); font-size: 17px; line-height: 1.6; }
+.year-events time { display: block; font-weight: 700; color: var(--text); }
 
-/* Pie: el mapa del sitio en su propia fila con línea, una columna por grupo del menú, como kyoto.travel. */
-.ct-footer { flex-wrap: wrap; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
-.footer-nav { order: 1; flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px var(--column-gap); padding-top: 22px; border-top: var(--border-hairline) solid var(--rule); }
-.footer-group p { margin: 0 0 12px; color: var(--text-index); }
-.footer-group ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-.ct-footer .footer-nav a { color: var(--text); text-decoration: none; }
-.ct-footer .footer-nav a:hover { color: var(--link); }
-@media (max-width: 850px) { .footer-nav { grid-template-columns: 1fr 1fr; } }
+/* Pie: el mapa del sitio en su propia fila, una columna por grupo del menú, como kyoto.travel. */
+.ct-footer { --shore: var(--surface-sunk); flex-wrap: wrap; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+.footer-nav { order: 1; flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px var(--column-gap); padding-top: 32px; margin-top: 12px; border-top: var(--border-hairline) solid var(--rule); }
+/* Cada columna lleva arriba una raya del color de su grupo. */
+.footer-group::before { content: ''; display: block; width: 44px; height: 8px; margin-bottom: 14px; border-radius: var(--radius-pill); background: var(--group); }
+.footer-group p { margin: 0 0 8px; }
+.footer-group ul { margin: 0; padding: 0; list-style: none; }
+.ct-footer .footer-nav a { display: inline-block; padding: 6px 0; color: var(--text-body); font-weight: 500; text-decoration: none; }
+.ct-footer .footer-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .footer-nav { grid-template-columns: 1fr 1fr; } }
 
 /* Logo del pie: la insignia de Catatumbo Digital con su nombre y su lema. */
 .footer-logo { gap: 14px; }
-.footer-logo svg { display: block; flex: none; }
-.footer-logo b { display: block; font-weight: 500; }
-.footer-logo small { display: block; margin-top: 5px; color: var(--text-muted); }
+.footer-logo b { display: block; }
 
 /* Raíz del sitio: selector de idioma (solo se ve sin JavaScript). */
 .picker { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-.picker ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 18px; }
+.picker h1 { margin: 0; font-size: clamp(72px, 12vw, 140px); }
+.picker ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 22px; }
 .picker li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.picker .ct-text-link { min-width: 180px; color: var(--link); margin: 0; }
+.picker .ct-text-link { min-width: 180px; justify-content: space-between; margin: 0; }
 .picker small { color: var(--text-muted); }
 
-/* Volver arriba: círculo dorado abajo a la derecha, como en kyoto.travel. Oculto, baja 50 px y se desvanece;
+/* Volver arriba: círculo abajo a la derecha, como en kyoto.travel. Oculto, baja 50 px y se desvanece;
    visibility lo saca también del orden de tabulación. */
-.to-top { position: fixed; right: calc(25px + env(safe-area-inset-right, 0px)); bottom: calc(25px + env(safe-area-inset-bottom, 0px)); z-index: 900; width: 70px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--gold); color: var(--ink); font-size: 11px; text-decoration: none; transition: opacity .3s, transform .3s, visibility .3s, background-color .2s, color .2s; }
-.to-top { border-radius: 50% !important; }
-.to-top:hover, .to-top:focus-visible { background: var(--ink); color: var(--cream); }
+.to-top { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 900; width: 72px; height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid var(--ink); border-radius: 50%; background: var(--sun); color: var(--ink); font-size: 14px; text-decoration: none; transition: opacity .3s, transform .3s, visibility .3s, background-color .2s, color .2s; }
+.to-top:focus-visible { border-radius: 50%; }
+.to-top:hover, .to-top:focus-visible { background: var(--ink); color: #ffffff; }
 .to-top[data-hidden] { opacity: 0; transform: translateY(50px); visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .to-top[data-hidden] { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
 /* Los desplegables (menú en teléfonos e idioma) se despliegan hacia abajo desde la barra al abrirse. Se recorta
    en vez de moverse: así no tapa la barra. Sin relleno final, para no recortar la sombra del de idioma. */
 @keyframes menu-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 .ct-nav.is-open, .lang-menu[open] ul { animation: menu-drop .25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .ct-nav.is-open, .lang-menu[open] ul { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-place:hover, .tip-link:hover { transform: none; } }
 
-@media (max-width: 850px) {
-  .welcome-grid { grid-template-columns: 1fr 1fr; }
-  .welcome-head { grid-column: 1 / -1; padding-top: 30px; }
-  .tips { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-}
-@media (max-width: 650px) {
-  .lang-menu ul { max-height: calc(100dvh - var(--topbar-height-sm) - env(safe-area-inset-top, 0px)); }
+@media (max-width: 900px) {
   html { scroll-padding-top: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px)); }
   .ct-topbar { height: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px)); }
   /* El menú cuelga de la barra superior, que no se mueve: en horizontal (pantalla baja) no cabe entero.
      Se limita al alto que queda bajo la barra y se desplaza por dentro, sin mover la página de detrás. */
-  .ct-nav { top: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px)); max-height: calc(100dvh - var(--topbar-height-sm) - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; }
-  .ct-nav a { text-align: center; }
+  .ct-nav { top: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px)); max-height: calc(100dvh - var(--topbar-height-sm) - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
 
-  /* Grupos del menú: acordeón dentro del menú desplegable. Cada grupo es una fila con línea; al abrirse, sus
-     páginas aparecen debajo, sin línea entre ellas. */
+  /* Grupos del menú: acordeón dentro del menú desplegable. Cada grupo es una fila con una pastilla de su color;
+     al abrirse, sus páginas aparecen debajo. */
   .nav-group { position: static; border-bottom: var(--border-hairline) solid var(--rule); }
-  .ct-nav .nav-group summary { justify-content: center; padding: 14px 0; font-size: 12px; }
-  .nav-group ul, .nav-group:last-child ul { position: static; width: auto; min-width: 0; max-width: none; margin: 0 0 10px; padding: 0; border: 0; box-shadow: none; background: none; animation: none; }
-  .ct-nav .nav-group ul a { padding: 9px 0; border-bottom: 0; font-size: 11px; color: var(--text-muted); }
-  .ct-nav .nav-group ul a:hover, .ct-nav .nav-group ul a:focus-visible { background: none; }
-  .ct-footer { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
-  .now { top: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px) + 16px); right: calc(16px + env(safe-area-inset-right, 0px)); padding: 9px 2px; font-size: 12px; }
-  .now-part { padding: 0 12px; }
-  /* En teléfonos el widget ocupa el ancho de la ruta de navegación: el banner empieza debajo. */
-  .page-head { padding-top: 84px; }
+  .nav-group summary { gap: 12px; padding: 16px 0; font: 700 20px/1.3 var(--font-display); }
+  .nav-group summary::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--group); }
+  .nav-group summary::after { display: none; }
+  .nav-group summary svg { margin-left: auto; }
+  .nav-group ul, .nav-group:last-child ul { position: static; width: auto; min-width: 0; max-width: none; margin: 0 0 12px; padding: 0; box-shadow: none; background: none; animation: none; }
+  .nav-group ul a { padding: 12px 26px; }
+
+  .now { top: calc(var(--topbar-height-sm) + env(safe-area-inset-top, 0px) + 14px); }
   .welcome-grid { grid-template-columns: 1fr; }
-  .welcome-photo { aspect-ratio: 5 / 4; }
-  .welcome-mark { top: 22px; font-size: 34vw; }
-  .tips { gap: 34px 20px; }
-  .tip-icon { width: 64px; height: 64px; }
-  .nights li { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 650px) {
+  .now { padding: 8px 0; font-size: 14px; }
+  .now-part { padding: 0 12px; }
+  /* En teléfonos el widget ocupa el ancho de la ruta de navegación: el banner y la portada empiezan debajo. */
+  .page-head { padding-top: 76px; }
+  .crumbs { max-width: none; }
+  .hero-copy { padding-top: 44px; }
+
+  /* Dos filas de casas: cada una con el agua a sus pies. La última fila, en el agua de la portada. */
+  .houses { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .house a::before { height: 34px; }
+  .house-wall { padding: 14px; }
+  .house-window { width: 42px; height: 44px; border-width: 3px; }
+  .house a::after { height: 40px; }
+  .house:nth-child(-n + 2)::after { --shore: var(--lagoon); display: block; position: absolute; left: -12px; right: -12px; bottom: -4px; height: 18px; }
+  .house:nth-child(n + 3) a::after { height: 78px; }
+
+  .hero-credit { padding: 4px 10px; border-radius: 8px; font-size: 12px; }
+  .postcards { gap: 14px; }
+  .nights li { grid-template-columns: repeat(4, 1fr); gap: 10px 12px; }
   .nights .night-date { grid-column: 1 / -1; }
-  .page-mark { font-size: 30vw; }
-  .page-title { margin-top: 24px; }
-  .prose h2 { margin-top: 56px; }
-  .prose p, .prose li { font-size: 14px; }
-  .prose td:first-child { font-size: 20px; white-space: normal; }
-  .to-top { right: calc(5px + env(safe-area-inset-right, 0px)); width: 60px; height: 60px; }
+  .year-months li { grid-template-columns: 3em minmax(0, 1fr) 5.4em; gap: 10px; }
+  .prose h2 { margin-top: 60px; }
+  .prose p, .prose li { font-size: 17px; }
+  .prose th, .prose td { padding-right: 12px; font-size: 16px; -webkit-hyphens: auto; hyphens: auto; }
+  .prose td:first-child { font-size: 22px; white-space: normal; }
+  .to-top { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 62px; height: 62px; }
 }
 
-/* Aviso de traducción en borrador (DraftNotice.astro), bajo el resumen del banner o de la portada. */
-.draft-notice { margin-top: 18px; background: none; }
+/* Aviso de traducción en borrador (DraftNotice.astro), bajo el resumen del banner o de la portada. Con fondo propio:
+   se lee igual sobre la foto y sobre cualquier color de grupo. */
+.draft-notice { margin-top: 20px; padding: 10px 16px; border-radius: 8px; background: var(--surface); }
 
-/* Crédito de la foto de bienvenida, sobre la foto, como en .ct-photo (bundle.css). */
-.welcome-photo { position: relative; }
-.welcome-photo figcaption { position: absolute; bottom: 12px; right: 14px; left: 14px; text-align: right; color: var(--on-photo); }
-.welcome-photo figcaption a { color: var(--on-photo-link); }
 .credit-part { white-space: nowrap; }
-/* El crédito de la portada tiene dos enlaces (ficha y licencia): toman su color de .ct-hero-caption. */
-.ct-hero-caption a { color: inherit; text-decoration: none; }
-/* Enlaces de 8 px de letra, uno junto a otro: el relleno los lleva a 24 px de alto para el dedo (WCAG 2.5.8).
+@media (max-width: 360px) { .postcard .credit-part { white-space: normal; } }
+/* Enlaces de letra pequeña, uno junto a otro: el relleno los lleva a 24 px de alto o más para el dedo (WCAG 2.5.8).
    En un enlace en línea, el relleno vertical no mueve el texto. */
-.mono-credit a { padding-block: 8px; }
+.label-credit a { padding-block: 6px; }
 
 /* Solo para lectores de pantalla: fuera de la vista, pero se lee. */
 /* "Saltar al contenido": fuera de la pantalla hasta que el teclado llega a él, primero de la página (WCAG 2.4.1).
    <main> lo recibe con tabindex="-1" (Safari no mueve el foco a un destino que no lo acepta): sin anillo. */
-.skip-link { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; z-index: 1002; padding: 10px 16px; background: var(--action); color: var(--on-action); font: 500 14px var(--font-sans); transform: translateY(-200%); }
+.skip-link { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; z-index: 1002; padding: 12px 20px; border-radius: var(--radius-pill); background: var(--action); color: var(--on-action); font: 700 16px var(--font-sans); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 main:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

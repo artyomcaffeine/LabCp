@@ -3,6 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ForecastPanel from '../src/components/ForecastPanel.astro';
 import MapPanel from '../src/components/MapPanel.astro';
 import Topbar from '../src/components/Topbar.astro';
+import Footer from '../src/components/Footer.astro';
 import PlaceCard from '../src/components/PlaceCard.astro';
 import Base from '../src/layouts/Base.astro';
 import type { Page } from '../src/lib/pages';
@@ -58,14 +59,14 @@ describe('home page card', () => {
   /* Ten links all named "Abrir" tell a screen reader user nothing; the arrow is decoration, not text to read out. */
   test('names its link after its page, without the arrow', async () => {
     const page = { id: 'es/relampago', data: { key: 'lightning', title: 'El relámpago', description: '…' } } as unknown as Page;
-    const html = await render(PlaceCard, { lang: 'es', page, number: '01', photo: CARD_PHOTO_FALLBACK, icon: 'bolt' });
+    const html = await render(PlaceCard, { lang: 'es', page, photo: CARD_PHOTO_FALLBACK, icon: 'bolt' });
     const title = /<h3[^>]*id="([^"]+)"[^>]*>El relámpago<\/h3>/.exec(html);
     const link = /<a[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(html);
 
     expect(title, html).not.toBeNull();
     expect(link, html).not.toBeNull();
     expect(link![2]).toBe(`${link![1]} ${title![1]}`);
-    expect(link![3].replace(/<span aria-hidden="true">[^<]*<\/span>/g, '')).not.toContain('↘');
+    expect(link![3].replace(/<span aria-hidden="true">[^<]*<\/span>/g, '')).not.toContain('→');
   });
 });
 
@@ -78,5 +79,16 @@ describe('skip link', () => {
 
     expect(first).toMatch(/^<a [^>]*href="#main"[^>]*>Saltar al contenido$/);
     expect(body).toMatch(/<main id="main"/);
+  });
+});
+
+describe('brand links', () => {
+  /* Voice control users say what they see: an aria-label without the visible text breaks that (WCAG 2.5.3). */
+  test.each([['top bar', Topbar], ['footer', Footer]])('%s: named by its visible text', async (_, component) => {
+    const html = await render(component, { lang: 'es', alternates: [] });
+    const link = /<a class="ct-brand[^>]*>/.exec(html)?.[0] ?? '';
+
+    expect(link).not.toBe('');
+    expect(link).not.toContain('aria-label');
   });
 });

@@ -20,9 +20,9 @@ const monthOf = (ym: string) => Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice
 const span = (from: string, to: string) =>
   new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).formatRange(monthOf(from), monthOf(to));
 ---
-<div class="ct-index mono-eyebrow today-year">{t('year.index')}</div>
+<div class="ct-index label-eyebrow today-year">{t('year.index')}</div>
 <article class="ct-panel lightning-year">
-  <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('year.where')}</span><Icon name="calendar" size={20} /></div>
+  <div class="ct-panel-head"><span class="ct-eyebrow label-eyebrow">{t('year.where')}</span><Icon name="calendar" size={20} /></div>
   <h2 class="ct-panel-title display-panel">{t('year.title')}</h2>
   <ol class="year-months" data-months>
     {MONTHLY.map((level, i) => (
@@ -34,7 +34,7 @@ const span = (from: string, to: string) =>
     ))}
   </ol>
   <p class="copy-small year-note">{t('year.note')}</p>
-  <h3 class="year-history mono-eyebrow">{t('year.history')}</h3>
+  <h3 class="year-history label-eyebrow">{t('year.history')}</h3>
   <ul class="year-events">
     {EVENTS.map((e) => (
       <li><time datetime={e.from}>{span(e.from, e.to)}</time> {t(e.text)}</li>

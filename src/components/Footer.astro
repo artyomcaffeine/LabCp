@@ -9,23 +9,24 @@ const t = useTranslations(lang);
 const nav = await navIn(lang);
 const privacy = await urlOf('privacy', lang);
 ---
-<footer class="ct-footer" data-theme="night">
-  <a class="ct-brand footer-logo" href={homeUrl(lang)} aria-label={t('brand.aria')}>
+<footer class="ct-footer shore" data-theme="night">
+  <a class="ct-brand footer-logo" href={homeUrl(lang)}>
     <LogoMark height={48} />
-    <span><b class="mono-brand">{t('footer.logoName')}</b><small class="mono-credit">{t('footer.logoTagline')}</small></span>
+    <span><b class="label-brand">{t('footer.logoName')}</b><small class="label-credit">{t('footer.logoTagline')}</small></span>
+    <span class="sr-only">· {t('crumb.home')}</span>
   </a>
   <!-- Mapa del sitio, como el pie de kyoto.travel: una columna por grupo del menú. -->
   <nav class="footer-nav" id="site-map" aria-label={t('footer.nav')}>
     {nav.map(({ group, pages }) => (
-      <div class="footer-group">
-        <p class="mono-eyebrow">{t(`group.${group}`)}</p>
+      <div class={`footer-group group-${group}`}>
+        <p class="label-eyebrow">{t(`group.${group}`)}</p>
         <ul>
-          {pages.map((p) => <li><a class="mono-nav" href={pageUrl(p)}>{p.data.title}</a></li>)}
+          {pages.map((p) => <li><a class="label-nav" href={pageUrl(p)}>{p.data.title}</a></li>)}
         </ul>
       </div>
     ))}
   </nav>
-  <span class="mono-credit">{t('footer.credits')}</span>
-  <a class="mono-credit" href={privacy}>{t('footer.privacy')}</a>
-  <span class="ct-footer-end mono-credit">Zulia · VE</span>
+  <span class="label-credit">{t('footer.credits')}</span>
+  <a class="label-credit" href={privacy}>{t('footer.privacy')}</a>
+  <span class="ct-footer-end label-credit">Zulia · VE</span>
 </footer>

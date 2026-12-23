@@ -1,0 +1,27 @@
+---
+/* Cuatro palafitos pintados sobre el agua de la portada, uno por grupo del menú y de su color: cada uno lleva a su
+   sección de la página de inicio (#places). El dibujo es CSS (.house en site.css); el icono es la ventana. */
+import Icon, { type IconName } from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import type { Group } from '../lib/groups';
+import { navIn } from '../lib/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const nav = await navIn(lang);
+
+const GROUP_ICON: Record<Group, IconName> = { discover: 'bolt', do: 'boat', places: 'stilts', tips: 'backpack' };
+---
+<ul class="houses">
+  {nav.map(({ group }) => (
+    <li class={`house group-${group}`}>
+      <a href={`#${group}`}>
+        <span class="house-wall">
+          <span class="house-window"><Icon name={GROUP_ICON[group]} size={26} /></span>
+          <span class="display-list">{t(`group.${group}`)}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

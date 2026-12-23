@@ -1,22 +1,23 @@
 ---
 /* Página de inicio, una por idioma, ordenada como la de kyoto.travel: portada, bienvenida y una sección por grupo
    del menú (lib/groups.ts). Los grupos de contenido salen como tarjetas; los consejos de viaje, como una fila de
-   iconos.
+   iconos. Cada sección es una franja del color de su grupo.
 
      Portada ─ Bienvenida ─ Descubre ─ Qué hacer ─ Lugares ─ Consejos de viaje
                             (tarjetas) (tarjetas)  (tarjetas) (iconos)
 
    Cada sección lleva el id de su grupo (#places): la ruta de navegación de las páginas enlaza ahí. */
-import { Image } from 'astro:assets';
+import housesImage from '../../assets/img/congo-mirador-houses.jpg';
 import palmsImage from '../../assets/img/catatumbo-02.jpg';
+import sunsetImage from '../../assets/img/sunset-congo-mirador.jpg';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import PhotoCredit from '../../components/PhotoCredit.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
+import Postcard from '../../components/Postcard.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import { LANGS, useTranslations, type Lang, type UIKey } from '../../i18n/ui';
 import { CARD_PHOTO, CARD_PHOTO_FALLBACK } from '../../lib/card-photos';
-import { WELCOME_PHOTO } from '../../lib/credits';
+import { HOUSES_PHOTO, SUNSET_PHOTO, WELCOME_PHOTO } from '../../lib/credits';
 import { navIn, pageUrl, urlOf, type PageKey } from '../../lib/pages';
 
 export function getStaticPaths() {
@@ -30,6 +31,10 @@ const lightning = await urlOf('lightning', lang);
 
 /* Grupo que se muestra como fila de iconos en vez de tarjetas. */
 const TIPS_GROUP = 'tips';
+
+/* Anchos con que se ven las postales: la primera, a todo el ancho de su columna; las otras dos, a la mitad. */
+const WIDE_CARD = '(max-width: 900px) 90vw, 630px';
+const HALF_CARD = '(max-width: 900px) 45vw, 310px';
 
 /* Iconos de las tarjetas, por página. Sus fotos están en lib/card-photos.ts. */
 const CARD_ICON: Partial<Record<PageKey, IconName>> = {
@@ -57,26 +62,24 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
 <Base lang={lang} title={t('site.title')} description={t('site.desc')}>
   <Hero lang={lang} cta={lightning} />
 
-  <section class="ct-section welcome" id="bienvenida">
-    <p class="watermark welcome-mark" aria-hidden="true">Catatumbo</p>
+  <section class="ct-section welcome shore" id="bienvenida">
     <div class="welcome-grid">
-      <div class="welcome-head">
-        <div class="ct-index mono-eyebrow">{t('welcome.index')}</div>
+      <div>
+        <div class="ct-index label-eyebrow">{t('welcome.index')}</div>
         <h2 class="ct-header-title display-section">{t('welcome.title')}</h2>
-      </div>
-      <figure class="welcome-photo">
-        <Image src={palmsImage} alt={t('welcome.photoAlt')} widths={[420, 640, 900]} sizes="(max-width: 650px) 100vw, 34vw" format="webp" />
-        <figcaption class="mono-credit"><PhotoCredit credit={WELCOME_PHOTO} /></figcaption>
-      </figure>
-      <div class="welcome-copy">
         <p class="ct-body copy-body">{t('welcome.body')}</p>
+      </div>
+      <div class="postcards">
+        <Postcard src={sunsetImage} alt={t('welcome.sunsetAlt')} credit={SUNSET_PHOTO} sizes={WIDE_CARD} />
+        <Postcard src={housesImage} alt={t('welcome.housesAlt')} credit={HOUSES_PHOTO} sizes={HALF_CARD} />
+        <Postcard src={palmsImage} alt={t('welcome.photoAlt')} credit={WELCOME_PHOTO} sizes={HALF_CARD} />
       </div>
     </div>
   </section>
 
-  {nav.map(({ group, pages }, i) => (
-    <section class:list={['ct-section', { 'ct-section-sunk': i % 2 === 0 }]} id={group}>
-      <div class="ct-index mono-eyebrow">{t(`group.${group}`)}</div>
+  {nav.map(({ group, pages }) => (
+    <section class={`ct-section shore group-band group-${group}`} id={group}>
+      <div class="ct-index label-eyebrow">{t(`group.${group}`)}</div>
       <h2 class="ct-header-title display-section">{t(`group.${group}.title`)}</h2>
 
       {group === TIPS_GROUP ? (
@@ -96,11 +99,10 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
         </ul>
       ) : (
         <div class="ct-places">
-          {pages.map((p, n) => (
+          {pages.map((p) => (
             <PlaceCard
               lang={lang}
               page={p}
-              number={String(n + 1).padStart(2, '0')}
               photo={CARD_PHOTO[p.data.key] ?? CARD_PHOTO_FALLBACK}
               icon={CARD_ICON[p.data.key] ?? CARD_ICON_FALLBACK}
             />

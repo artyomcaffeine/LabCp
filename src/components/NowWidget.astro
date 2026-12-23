@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<aside class="now mono-nav" data-now data-lang={lang} aria-label={t('now.aria')} hidden>
+<aside class="now label-nav" data-now data-lang={lang} aria-label={t('now.aria')} hidden>
   <span class="now-part"><Icon name="clock" size={18} /><time data-clock></time></span>
   <span class="now-part" data-weather hidden>
     <span class="now-sky" data-sky="day" hidden><Icon name="sun" size={18} /></span>

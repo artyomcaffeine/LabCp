@@ -36,15 +36,15 @@ const PLACES: { name: string; role: UIKey; lat: number; lon: number }[] = [
 ];
 ---
 <article class="ct-panel today-map" data-map data-lang={lang} data-t={JSON.stringify(text)}>
-  <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('today.you')}</span><Icon name="compass" size={20} /></div>
+  <div class="ct-panel-head"><span class="ct-eyebrow label-eyebrow">{t('today.you')}</span><Icon name="compass" size={20} /></div>
   <h2 class="ct-panel-title display-panel">{t('today.distance')}</h2>
   <div class="ct-map"><div class="today-map-canvas" data-map-canvas><p class="copy-small">{t('today.mapNojs')}</p></div></div>
   <div class="ct-map-controls">
     <span role="status" data-map-status>{t('today.private')}</span>
-    <button class="ct-button mono-action" type="button" data-locate hidden>{t('today.locate')}</button>
+    <button class="ct-button label-action" type="button" data-locate hidden>{t('today.locate')}</button>
   </div>
   <div class="ct-legend">
-    <p class="ct-index mono-eyebrow">{t('today.places')}</p>
+    <p class="ct-index label-eyebrow">{t('today.places')}</p>
     <ol>
       {PLACES.map((p, i) => (
         <li data-lat={p.lat} data-lon={p.lon} data-name={p.name}>

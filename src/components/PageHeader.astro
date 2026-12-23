@@ -1,6 +1,6 @@
 ---
-/* El banner con el que empieza cada página de contenido: ruta de navegación (Inicio / grupo / página), el h1 de la
-   página y su resumen, sobre su propio título como marca de agua enorme en la franja nocturna. */
+/* El banner con el que empieza cada página de contenido, del color de su grupo: ruta de navegación
+   (Inicio / grupo / página), el h1 de la página y su resumen. */
 import { useTranslations, type Lang } from '../i18n/ui';
 import type { Group } from '../lib/groups';
 import { Lead } from '../lib/lead';
@@ -11,9 +11,8 @@ interface Props { lang: Lang; title: string; description: string; lead?: Lead; g
 const { lang, title, description, lead = Lead.Shown, group, translation } = Astro.props;
 const t = useTranslations(lang);
 ---
-<header class="page-head" data-theme="night">
-  <p class="watermark page-mark" aria-hidden="true">{title}</p>
-  <nav class="crumbs mono-eyebrow" aria-label={t('crumb.aria')}>
+<header class:list={['page-head', group && `group-${group}`]}>
+  <nav class="crumbs label-eyebrow" aria-label={t('crumb.aria')}>
     <ol>
       <li><a href={homeUrl(lang)}>{t('crumb.home')}</a></li>
       {group && <li><a href={groupUrl(lang, group)}>{t(`group.${group}`)}</a></li>}

@@ -23,7 +23,7 @@ const config: CapacitorConfig = {
   appId: 'com.tuempresa.tuapp',   // identificador único; NO se puede cambiar tras publicar
   appName: 'Mi app',
   webDir: 'dist',
-  backgroundColor: '#142d31',     // el color de fondo mientras carga la web
+  backgroundColor: '#0a1538',     // el color de fondo mientras carga la web
 };
 ```
 

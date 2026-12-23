@@ -24,13 +24,13 @@ const usd = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', ma
         {[
           data.priceUsd && `${t('hotels.price')}: ${usd.format(data.priceUsd)}`,
           data.phone && <a href={telUrl(data.phone)}>{data.phone}</a>,
-        ].filter(Boolean).map((item, i) => <>{i > 0 && ' · '}{item}</>)}
+        ].filter(Boolean).map((item) => <span>{item}</span>)}
       </p>
       <!-- Fotos del censo, bajo la dirección y el teléfono. Alto fijo, ancho según la foto (ver site.css). -->
       {data.photos?.map((photo) => (
         <figure class="hotel-photo">
           <Image src={photo} alt={data.name} widths={[520, 1040]} sizes="520px" format="webp" />
-          <figcaption class="mono-credit">{t('hotels.photoCredit')}</figcaption>
+          <figcaption class="label-credit">{t('hotels.photoCredit')}</figcaption>
         </figure>
       ))}
     </li>

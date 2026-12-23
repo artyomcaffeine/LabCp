@@ -24,8 +24,8 @@ const t = useTranslations('es');
     <ul>
       {LANGS.map((l) => (
         <li lang={l}>
-          <a class="ct-text-link mono-action" href={homeUrl(l)} hreflang={l}>{LANG_NAMES[l]} <span aria-hidden="true">↘</span></a>
-          <small class="mono-eyebrow">{useTranslations(l)('notFound.title')}</small>
+          <a class="ct-text-link label-action" href={homeUrl(l)} hreflang={l}>{LANG_NAMES[l]} <span aria-hidden="true">→</span></a>
+          <small class="label-eyebrow">{useTranslations(l)('notFound.title')}</small>
         </li>
       ))}
     </ul>

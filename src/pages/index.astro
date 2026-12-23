@@ -31,8 +31,8 @@ Astro.csp?.insertScriptHash(scriptHash(pickLang));
     <ul>
       {LANGS.map((l) => (
         <li lang={l}>
-          <a class="ct-text-link mono-action" href={homes[l]} hreflang={l}>{LANG_NAMES[l]} <span aria-hidden="true">↘</span></a>
-          <small class="mono-eyebrow">{useTranslations(l)('picker.title')}</small>
+          <a class="ct-text-link label-action" href={homes[l]} hreflang={l}>{LANG_NAMES[l]} <span aria-hidden="true">→</span></a>
+          <small class="label-eyebrow">{useTranslations(l)('picker.title')}</small>
         </li>
       ))}
     </ul>

@@ -16,9 +16,9 @@ const KEYS: UIKey[] = ['today.tonight', 'today.storm', 'today.rain', 'today.wind
   'today.loading', 'today.updated', 'today.offline', 'today.none'];
 const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
 ---
-<div class="ct-index mono-eyebrow today-weather">{t('today.index')}</div>
+<div class="ct-index label-eyebrow today-weather">{t('today.index')}</div>
 <article class="ct-panel" data-forecast data-lang={lang} data-t={JSON.stringify(text)}>
-  <div class="ct-panel-head"><span class="ct-eyebrow mono-eyebrow">{t('today.where')}</span><Icon name="bolt" size={20} /></div>
+  <div class="ct-panel-head"><span class="ct-eyebrow label-eyebrow">{t('today.where')}</span><Icon name="bolt" size={20} /></div>
   <h2 class="ct-panel-title display-panel" data-title>{t('today.tonight')}</h2>
   <div data-tonight>
     <div class="ct-skeleton"><i></i><i></i><i></i><span data-status>{t('today.nojs')}</span></div>
@@ -94,7 +94,7 @@ const text = Object.fromEntries(KEYS.map((k) => [k, t(k)]));
           <span class="ct-reading-label copy-small">${t['today.storm']}</span>
         </div>
         <div class="ct-meter" aria-hidden="true"><span></span></div>
-        <dl class="ct-reading-grid mono-data">
+        <dl class="ct-reading-grid label-data">
           <div><dt>${t['today.rain']}</dt><dd>${percent.format(first.rain / 100)}</dd></div>
           <div><dt>${t['today.wind']}</dt><dd>${speed.format(first.wind)}</dd></div>
           <div><dt>${t['today.sunset']}</dt><dd>${first.sunset}</dd></div>
